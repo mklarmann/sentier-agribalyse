@@ -1,9 +1,11 @@
 # AGRIBALYSE catalogue<span id="browse-agribalyse-32"></span>
 
-Search the foods in AGRIBALYSE 3.2 by French or English name, AGRIBALYSE code or CIQUAL code. Choose **ADEME impact results** for the published indicators per kilogram of food. Choose **Elementary flows** or **Parameters** to explore the foreground inventory. You can bookmark or share a search using the address in your browser.
+Search the foods of AGRIBALYSE by French or English name, AGRIBALYSE code or CIQUAL code. The catalogue opens on AGRIBALYSE 4.0; choose 3.2 under **Release**. Choose **ADEME impact results** for the published indicators per kilogram of food. Choose **Elementary flows** or **Parameters** to explore the foreground inventory, which only 3.2 publishes. You can bookmark or share a search using the address in your browser.
 
 <div id="catalogue"><span id="reference-results"></span>
 <form id="catalogue-controls" hidden>
+<label class="field" for="catalogue-release">Release
+<select id="catalogue-release" name="release"><option value="4.0">AGRIBALYSE 4.0</option><option value="3.2">AGRIBALYSE 3.2</option></select></label>
 <label class="field" for="catalogue-kind">Browse by
 <select id="catalogue-kind" name="kind"><option value="foods">Foods</option><option value="results">ADEME impact results</option><option value="flows">Elementary flows</option><option value="parameters">Parameters</option></select></label>
 <label class="field grow" for="catalogue-search">Search
@@ -12,8 +14,14 @@ Search the foods in AGRIBALYSE 3.2 by French or English name, AGRIBALYSE code or
 <select id="catalogue-indicator" name="indicator"></select></label>
 </form>
 <div id="reference-source" hidden>
+<div data-release="4.0">
+<p>ADEME’s AGRIBALYSE 4.0 food workbook gives the impact of one kilogram of each food. Search by food name or code and choose an indicator. Source: ADEME, <a href="https://doi.org/10.57745/8DDAKF">AGRIBALYSE 4.0</a>, last updated 2 December 2026, <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence">Licence Ouverte / Etalab Open Licence 2.0</a>.</p>
+<p>No rebuild of 4.0 has run yet: <a href="build.html">the build</a> says what it waits for.</p>
+</div>
+<div data-release="3.2" hidden>
 <p>ADEME’s AGRIBALYSE 3.2 food table gives the impact of one kilogram of each food. Search by food name or code and choose an indicator. Source: ADEME, <a href="https://data.ademe.fr/datasets/agribalyse-31-synthese">AGRIBALYSE – Synthèse</a>, version 3.2, data last updated 27 February 2025, <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence">Licence Ouverte / Etalab Open Licence 2.0</a>.</p>
 <p>The <a href="build-3.2.html">build record</a> compares the ecoinvent rebuild with ADEME’s release.</p>
+</div>
 </div>
 <p id="catalogue-status" role="status"></p>
 <ul id="catalogue-results" aria-label="Catalogue results"></ul>
@@ -51,8 +59,11 @@ Search the foods in AGRIBALYSE 3.2 by French or English name, AGRIBALYSE code or
 
 ## What the catalogue covers
 
-Foods come from ADEME’s public table of ready-to-eat foods. Some entries share a CIQUAL code. The AGRIBALYSE code distinguishes their preparation or product variant. Source: ADEME, [AGRIBALYSE – Synthèse](https://data.ademe.fr/datasets/agribalyse-31-synthese), version 3.2, data last updated 27 February 2025, [Licence Ouverte / Etalab Open Licence 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence).
+Foods come from ADEME’s public tables of ready-to-eat foods, one per release. Some entries share a CIQUAL code. The AGRIBALYSE code distinguishes their preparation or product variant.
 
-The flow list shows names, compartments and units used in AGRIBALYSE’s own foreground processes. Source: ADEME, AGRIBALYSE 3.2 SimaPro export of 8 November 2024, [Licence Ouverte / Etalab Open Licence 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence). A flow can occur in several compartments. Parameters are listed by name and by whether they are inputs or calculated. Full exchanges, parameter values and formulas can be inspected in the [local build](build-3.2.md). [AGRIBALYSE source and terms](../IMPORT.md#licence).
+- AGRIBALYSE 4.0: 2,452 foods, from the sheet “Synthese 4.0” of ADEME’s food workbook. Source: ADEME, [AGRIBALYSE 4.0](https://doi.org/10.57745/8DDAKF), last updated 2 December 2026, [Licence Ouverte / Etalab Open Licence 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence).
+- AGRIBALYSE 3.2: 2,451 foods. Source: ADEME, [AGRIBALYSE – Synthèse](https://data.ademe.fr/datasets/agribalyse-31-synthese), version 3.2, data last updated 27 February 2025, [Licence Ouverte / Etalab Open Licence 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence).
+
+The flows and parameters are those of AGRIBALYSE 3.2: ADEME’s public release of 4.0 holds no inventory. The flow list shows names, compartments and units used in AGRIBALYSE’s own foreground processes. Source: ADEME, AGRIBALYSE 3.2 SimaPro export of 8 November 2024, [Licence Ouverte / Etalab Open Licence 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence). A flow can occur in several compartments. Parameters are listed by name and by whether they are inputs or calculated. Full exchanges, parameter values and formulas can be inspected in the [local build](build-3.2.md). [AGRIBALYSE source and terms](../IMPORT.md#licence).
 
 If you find an unexpected value, look for the release in [Sources](sources.md) and check the [case register](cases.md) for an existing observation. Include the code or name and the release when you [report a finding](take-part.md#identify-a-finding).

@@ -346,8 +346,23 @@ class Site(unittest.TestCase):
         self.assertEqual(ids, [i["id"] for i in run["indicators"]])
         self.assertTrue(all(i["unit"] for i in ref["indicators"]))
         self.assertTrue(all(len(row) == len(ids) for row in ref["scores"].values()))
-        self.assertIn('href="browse.html?kind=results"', self.pages["before-after.html"])
+        # the comparison is of 3.2, so it opens the catalogue on 3.2's results
+        self.assertIn('href="browse.html?release=3.2&amp;kind=results"', self.pages["before-after.html"])
         self.assertFalse((self.out / "matrix.js").exists())
+
+    def test_the_catalogue_of_4_0_has_its_foods_and_the_same_indicators(self):
+        # AGRIBALYSE 4.0: foods and results only, from the committed sheet "Synthese 4.0"
+        ref = json.loads((self.out / "assets/ademe-reference-4.0.json").read_text())
+        ref_32 = json.loads((self.out / "assets/ademe-reference.json").read_text())
+        self.assertEqual((ref["edition"], ref["source"]), ("4.0", "https://doi.org/10.57745/8DDAKF"))
+        self.assertEqual(len(ref["foods"]), 2452)
+        self.assertEqual(set(ref["scores"]), {food[2] for food in ref["foods"]})
+        self.assertEqual([i["id"] for i in ref["indicators"]], [i["id"] for i in ref_32["indicators"]])
+        self.assertTrue(all(len(row) == len(ref["indicators"]) for row in ref["scores"].values()))
+        # the catalogue opens on 4.0 and names both releases with their sources
+        page = self.pages["browse.html"]
+        self.assertIn('<option value="4.0">AGRIBALYSE 4.0</option><option value="3.2">AGRIBALYSE 3.2</option>', page)
+        self.assertIn("last updated 2 December 2026", page)
 
     def test_ademe_data_names_its_source_the_date_of_its_last_update_and_the_licence(self):
         # The Etalab Open Licence 2.0 asks a reuse to name the source and the date of its last update.

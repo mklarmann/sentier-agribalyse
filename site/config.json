@@ -247,7 +247,7 @@
     "run_url": "runs.html",
     "sources_url": "sources.html",
     "headline_indicator": "climate",
-    "reference_url": "browse.html?kind=results",
+    "reference_url": "browse.html?release=3.2&kind=results",
     "reference_label": "ADEME’s results by food",
     "public_scores": {
       "file": "food-scores.json",

@@ -1,4 +1,13 @@
-"""Refresh the public browse index using ADEME's open food table and foreground metadata."""
+"""Refresh the public browse index using ADEME's open food tables and foreground metadata.
+
+    python3 scripts/build_catalogue.py                      # AGRIBALYSE 3.2 (ADEME's API and the export)
+    uv run --with pandas --with pyarrow python -I scripts/build_catalogue.py --release 4.0
+
+AGRIBALYSE 3.2 gives the foods, their results, and the names of the flows and parameters of its
+foreground inventory. AGRIBALYSE 4.0 gives the foods and their results only: its public release
+holds no inventory. The 4.0 table is read from the committed copy of the sheet "Synthese 4.0"
+(scripts/agribalyse_release.py synthese) and written to site/assets/ademe-reference-4.0.json.
+"""
 
 import csv
 import hashlib
@@ -6,6 +15,7 @@ import json
 import lzma
 import math
 import re
+import sys
 from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import urlopen
@@ -116,13 +126,74 @@ def foreground_labels():
     return sorted(flows), sorted(parameters)
 
 
+# The sheet "Synthese 4.0": three rows of headings, then one row per food. Its columns 11-29 are
+# the indicators of IMPACTS in the same order; the names below are the sheet's own, checked
+# before anything is read, so a reordered sheet stops the build instead of mixing indicators.
+# The sheet puts a no-break space before each colon, as French typography does.
+SYNTHESE_40 = ROOT / "source/AGRIBALYSE4.0_reference_synthese_raw.parquet"
+INDICATORS_40 = (
+    "Changement climatique", "Appauvrissement de la couche d'ozone", "Rayonnements ionisants",
+    "Formation photochimique d'ozone", "Particules fines",
+    "Effets toxicologiques sur la santé humaine*\u00a0: substances non-cancérogènes",
+    "Effets toxicologiques sur la santé humaine*\u00a0: substances cancérogènes",
+    "Acidification terrestre et eaux douces", "Eutrophisation eaux douces", "Eutrophisation marine",
+    "Eutrophisation terrestre", "Écotoxicité pour écosystèmes aquatiques d'eau douce",
+    "Utilisation du sol", "Épuisement des ressources eau", "Épuisement des ressources énergétiques",
+    "Épuisement des ressources minéraux", "Changement climatique - Biogenic",
+    "Changement climatique - Fossil", "Changement climatique - Land use and Land use change",
+)
+FOOD_COLUMNS_40 = ("Code\nAGB", "Code\nCIQUAL", "Groupe d'aliment", "Sous-groupe d'aliment",
+                   "Nom du Produit en Français", "LCI Name")
+
+
+def published_foods_40():
+    import pandas as pd  # only this release needs it
+
+    sheet = pd.read_parquet(SYNTHESE_40)
+    names, headings = sheet.iloc[1].tolist(), sheet.iloc[2].tolist()
+    if tuple(names[11:30]) != INDICATORS_40 or tuple(headings[:6]) != FOOD_COLUMNS_40:
+        raise ValueError("The sheet Synthese 4.0 is not laid out as this script reads it")
+    units = [str(h).split("/kg de produit")[0].strip() for h in headings[11:30]]
+    run = json.loads((ROOT / "site/licensed-run.json").read_text())["diagnostics"]
+    methods = {field["id"]: field for field in run["indicators"]}
+    indicators = [{"id": key, "name": methods[key]["name"], "unit": unit}
+                  for key, unit in zip(IMPACTS, units, strict=True)]
+    rows, scores = [], {}
+    for record in sheet.iloc[3:].itertuples(index=False):
+        cells = ["" if c is None else str(c).strip() for c in record]
+        agb, ciqual, group, _, french, english = cells[:6]
+        if not agb or agb in scores:
+            raise ValueError(f"Missing or repeated AGRIBALYSE code {agb!r}")
+        values = [float(c) if c else None for c in cells[11:30]]
+        if any(v is not None and not math.isfinite(v) for v in values):
+            raise ValueError(f"Invalid public score for {agb}")
+        rows.append([french, english, agb, ciqual, group])
+        scores[agb] = values
+    return {
+        "edition": "4.0", "updated": "2026-12-02", "source": "https://doi.org/10.57745/8DDAKF",
+        "indicators": indicators, "scores": scores,
+        "foods": sorted(rows, key=lambda row: (row[1].casefold(), row[2])),
+    }
+
+
+def write(name, data):
+    path = ROOT / f"site/assets/{name}.json"
+    with path.open("w", encoding="utf-8") as stream:
+        json.dump(data, stream, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+        stream.write("\n")
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--release", "4.0"]:
+        reference_40 = published_foods_40()
+        write("ademe-reference-4.0", reference_40)
+        print(f"{len(reference_40['foods']):,} foods of AGRIBALYSE 4.0")
+        sys.exit(0)
+    if sys.argv[1:]:
+        sys.exit("usage: build_catalogue.py [--release 4.0]")
     flow_rows, parameter_rows = foreground_labels()
     food_rows, reference = published_foods()
     catalogue = {"foods": food_rows, "flows": flow_rows, "parameters": parameter_rows}
     for name, data in [("agribalyse-catalogue", catalogue), ("ademe-reference", reference)]:
-        path = ROOT / f"site/assets/{name}.json"
-        with path.open("w", encoding="utf-8") as stream:
-            json.dump(data, stream, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
-            stream.write("\n")
+        write(name, data)
     print(", ".join(f"{len(rows):,} {name}" for name, rows in catalogue.items()))

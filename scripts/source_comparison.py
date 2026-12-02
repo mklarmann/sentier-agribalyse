@@ -87,7 +87,7 @@ def render(snapshot, record):
     evidence = (f'Run started **{snapshot["started"]}** on revision `{snapshot["revision"][:7]}`. '
                 "The local Brightway export passed its sampled score check. The extracts below come from the climate and Brightway runs.\n\n"
                 f'<pre tabindex="0"><code>{terminal}</code></pre>')
-    return [(ROOT / "site/build.md", "source comparison", table),
+    return [(ROOT / "site/build-3.2.md", "source comparison", table),
             (ROOT / "site/runs.md", "full source checks", evidence)]
 
 

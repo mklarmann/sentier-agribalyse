@@ -1,27 +1,51 @@
 (() => {
   const controls = document.querySelector("#catalogue-controls");
+  const release = document.querySelector("#catalogue-release");
   const kind = document.querySelector("#catalogue-kind");
   const search = document.querySelector("#catalogue-search");
   const status = document.querySelector("#catalogue-status");
   const results = document.querySelector("#catalogue-results");
   const more = document.querySelector("#catalogue-more");
-  const dataURL = new URL("agribalyse-catalogue.json", document.currentScript.src);
+  const here = document.currentScript.src;
+  // Each release names its files. AGRIBALYSE 4.0 has foods and results only: its public release
+  // holds no inventory, so the flows and parameters are those of 3.2.
+  const releases = {
+    "4.0": { reference: new URL("ademe-reference-4.0.json", here), inventory: false },
+    "3.2": { catalogue: new URL("agribalyse-catalogue.json", here), reference: new URL("ademe-reference.json", here), inventory: true }
+  };
   const settings = {
     foods: { example: "e.g. lentil, yaourt or 26232", singular: "food", plural: "foods" },
     flows: { example: "e.g. methane or river", singular: "flow entry", plural: "flow entries" },
     parameters: { example: "e.g. packaging or yield", singular: "parameter entry", plural: "parameter entries" }
   };
+  const inventoryKinds = ["flows", "parameters"];
   const indicator = document.querySelector("#catalogue-indicator");
   const table = document.querySelector("#reference-table");
   const tableBody = table.querySelector("tbody");
-  const referenceURL = new URL("ademe-reference.json", dataURL);
   settings.results = settings.foods;
-  let reference;
+  const loaded = {};
   const pageSize = 20;
-  let catalogue, matches, shown;
+  let catalogue, reference, matches, shown;
 
   function fold(text) {
-    return text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/œ/g, "oe");
+    return text.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/œ/g, "oe");
+  }
+
+  async function json(url) {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error("Catalogue unavailable");
+    return response.json();
+  }
+
+  // the files of a release, fetched once
+  function data(id) {
+    if (!loaded[id]) {
+      const files = releases[id];
+      loaded[id] = files.catalogue
+        ? Promise.all([json(files.catalogue), json(files.reference).catch(() => null)])
+        : json(files.reference).then(ref => [{ foods: ref.foods, flows: [], parameters: [] }, ref]);
+    }
+    return loaded[id];
   }
 
   function item(row) {
@@ -74,8 +98,18 @@
     more.hidden = shown >= matches.length;
     const { singular, plural } = settings[kind.value];
     status.textContent = matches.length
-      ? "Showing " + shown.toLocaleString("en") + " of " + matches.length.toLocaleString("en") + " " + (matches.length === 1 ? singular : plural) + "."
+      ? "Showing " + shown.toLocaleString("en") + " of " + matches.length.toLocaleString("en") + " " + (matches.length === 1 ? singular : plural) + " of AGRIBALYSE " + release.value + "."
       : "No matches. Try a shorter name or another code.";
+  }
+
+  // The flows and parameters exist for 3.2 only; with 4.0 they are shown as such and cannot be chosen.
+  function markInventoryKinds() {
+    const has = releases[release.value].inventory;
+    for (const option of kind.options) {
+      if (!inventoryKinds.includes(option.value)) continue;
+      option.disabled = !has;
+      option.textContent = option.dataset.label + (has ? "" : " (3.2 only)");
+    }
   }
 
   function selectResults() {
@@ -86,6 +120,9 @@
     table.hidden = !scores || missingScores;
     results.hidden = scores;
     document.querySelector("#reference-source").hidden = !scores;
+    for (const note of document.querySelectorAll("#reference-source [data-release]")) {
+      note.hidden = note.dataset.release !== release.value;
+    }
     document.querySelector("#indicator-field").hidden = !scores || missingScores;
     if (missingScores) {
       more.hidden = true;
@@ -94,7 +131,7 @@
     }
     if (scores) {
       const option = indicator.selectedOptions[0];
-      table.caption.textContent = option.label + " (" + reference.indicators[indicator.selectedIndex].unit + " per kg of food)";
+      table.caption.textContent = option.label + ", AGRIBALYSE " + release.value + " (" + reference.indicators[indicator.selectedIndex].unit + " per kg of food)";
     }
     matches = catalogue[scores ? "foods" : kind.value].filter(row => {
       const text = fold(row.join(" "));
@@ -106,34 +143,56 @@
     appendPage();
   }
 
+  // a release without inventory has no flows or parameters to show: back to its foods
+  function fitKind() {
+    if (inventoryKinds.includes(kind.value) && !releases[release.value].inventory) {
+      kind.value = "foods";
+      search.value = "";
+    }
+  }
+
+  async function show() {
+    fitKind();
+    markInventoryKinds();
+    [catalogue, reference] = await data(release.value);
+    const chosen = indicator.value;
+    indicator.replaceChildren(...(reference?.indicators || []).map(field => new Option(field.name, field.id)));
+    if (reference?.indicators.some(field => field.id === chosen)) indicator.value = chosen;
+    selectResults();
+  }
+
   function update() {
+    fitKind();
     const url = new URL(location.href);
+    url.searchParams.set("release", release.value);
     url.searchParams.set("kind", kind.value);
     if (kind.value === "results") url.searchParams.set("indicator", indicator.value);
     else url.searchParams.delete("indicator");
     if (search.value) url.searchParams.set("q", search.value);
     else url.searchParams.delete("q");
     history.replaceState(null, "", url);
-    selectResults();
+    show().catch(() => {
+      status.textContent = "AGRIBALYSE " + release.value + " could not be loaded. Reload this page or choose another release.";
+    });
   }
 
   async function load() {
     status.textContent = "Loading catalogue…";
     try {
-      async function json(url) {
-        const response = await fetch(url);
-        if (!response.ok) throw new Error("Catalogue unavailable");
-        return response.json();
-      }
-      [catalogue, reference] = await Promise.all([json(dataURL), json(referenceURL).catch(() => null)]);
-      for (const field of reference?.indicators || []) indicator.add(new Option(field.name, field.id));
+      for (const option of kind.options) option.dataset.label = option.textContent;
       const query = new URLSearchParams(location.search);
       const initial = query.get("kind") || (location.hash === "#reference-results" ? "results" : "foods");
       kind.value = Object.hasOwn(settings, initial) ? initial : "foods";
-      const requested = query.get("indicator");
-      if (reference?.indicators.some(field => field.id === requested)) indicator.value = requested;
+      // the newest release unless the address names another; a link to the flows or parameters
+      // opens on 3.2, the release that has them
+      const asked = query.get("release");
+      release.value = Object.hasOwn(releases, asked) ? asked
+        : inventoryKinds.includes(kind.value) ? "3.2" : "4.0";
+      if (inventoryKinds.includes(kind.value) && !releases[release.value].inventory) kind.value = "foods";
       search.value = query.get("q") || "";
-      selectResults();
+      indicator.add(new Option("", query.get("indicator") || ""));
+      indicator.value = query.get("indicator") || "";
+      await show();
       controls.hidden = false;
       document.querySelector("#catalogue-fallback").hidden = true;
       let previous = kind.value;
@@ -142,6 +201,7 @@
         previous = kind.value;
         update();
       });
+      release.addEventListener("change", update);
       indicator.addEventListener("change", update);
       search.addEventListener("input", update);
       controls.addEventListener("submit", event => { event.preventDefault(); update(); });
