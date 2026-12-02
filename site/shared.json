@@ -2,7 +2,7 @@
   "note": "The files this repository shares with sentier-bafu. Do not edit them here: change them in sentier-bafu, then run `python3 scripts/shared_files.py take`. `python3 scripts/shared_files.py check` compares.",
   "repository": "https://github.com/mklarmann/sentier-bafu",
   "branch": "shared/feedback-wording",
-  "commit": "d590d09c12c3e5c989bdd9deda28862eab02506c",
+  "commit": "d9327af509532889aef3deefa907e72f5f54282c",
   "folders": [
     "schema",
     "scripts/runrecord",
@@ -38,7 +38,7 @@
     "scripts/sitebuild/prose.py": "b476eb442872e2851e14f03900602330d99b719f197abab17f59e55245cb4ba6",
     "scripts/sitebuild/quality.py": "d778cba9f526a64d9c533b26350051d1dfacce7830e538492b42f658e9bcc7ea",
     "scripts/sitebuild/review.py": "f6201164229e2c106798c945075f7d735603cd4276e4a94a831bad3c4c86bf2a",
-    "scripts/sitebuild/shell.py": "f993cf8bdcb975aacab127b850a8202bbb64c8a9f95eb42a2adc0caa26c9dcf7",
+    "scripts/sitebuild/shell.py": "9acd473acc64a8461888254518a5d5fd75b25c23a07095e71750917b6d901845",
     "scripts/sitebuild/status.py": "e1b3fc0a456b1f829fba904ae6dcb53b137b27ed05cb8d4f20ce0a832a66df82",
     "scripts/sitebuild/text.py": "daa17e6073ea98002feacbd272270ddd834672b7ca521de930f8124fce4ee4f2",
     "scripts/sitebuild/theme.py": "0175d73fc04e49428573838be33f776c985e1c8357cc59e71a00410e4a171af9",

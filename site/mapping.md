@@ -8,7 +8,7 @@ In the [foreground catalogue](browse.md), try “peat”. An energy resource ent
 
 In the recorded run, the import corrected 53,992 input labels and applied 2,116 unit conversions in supplier matching. Its report counts 132,585 linked exchanges out of 135,252 at that matching stage. The final scoring package retains 392,852 exchanges and records 3,917 drops across the assembled inventory. Those counts refer to different stages and populations.
 
-[Open the Link stage of the run](build.md#run-step-4).
+[Open the Link stage of the run](build-3.2.md#run-step-4).
 
 ## The mapping rules
 

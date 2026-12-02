@@ -157,7 +157,7 @@ class ImportRun(unittest.TestCase):
         workflow = (ROOT / ".github/workflows" / run["workflow"]).read_text(encoding="utf-8")
         self.assertIn(f'name: {run["artifact"]}', workflow)
         self.assertIn("scripts/import_run.py --out", workflow)
-        self.assertIn("<!-- generated: last-run -->", (ROOT / "site/build.md").read_text(encoding="utf-8"))
+        self.assertIn("<!-- generated: last-run -->", (ROOT / "site/build-3.2.md").read_text(encoding="utf-8"))
 
 
 class Intake(unittest.TestCase):
@@ -261,7 +261,7 @@ class Site(unittest.TestCase):
     def test_the_site_passes_its_check(self):
         with Quiet():
             self.assertEqual(check_site.check(self.out), 0)
-        for page in ("index.html", "findings.html", "feedback.html", "contributions.html", "build.html",
+        for page in ("index.html", "findings.html", "feedback.html", "contributions.html", "build.html", "build-3.2.html",
                      "take-part.html", "about/terms.html", "about/checks.html", "about/data.html",
                      "contributions/C001.html", "releases/3.2.html"):
             self.assertIn(page, self.pages)
@@ -352,13 +352,14 @@ class Site(unittest.TestCase):
     def test_ademe_data_names_its_source_the_date_of_its_last_update_and_the_licence(self):
         # The Etalab Open Licence 2.0 asks a reuse to name the source and the date of its last update.
         licence = "Licence Ouverte / Etalab Open Licence 2.0"
-        for page in ("before-after.html", "browse.html", "build.html", "about/terms.html"):
+        for page in ("before-after.html", "browse.html", "build.html", "build-3.2.html", "about/terms.html"):
             with self.subTest(page=page):
                 self.assertIn(licence, self.pages[page])
                 self.assertIn("ADEME, AGRIBALYSE", self.pages[page])
         # the comparison's ADEME values are the food spreadsheet's (its notice: last change 21/08/2025)
         self.assertIn("last updated 21 August 2025", self.pages["before-after.html"])
-        self.assertIn("last updated 21 August 2025", self.pages["build.html"])
+        self.assertIn("last updated 21 August 2025", self.pages["build-3.2.html"])
+        self.assertIn("last updated 2 December 2026", self.pages["build.html"])
         # the catalogue's date is the one its table carries, so a refreshed table fails here until
         # the words follow it
         day = datetime.date.fromisoformat(json.loads((self.out / "assets/ademe-reference.json").read_text())["updated"])
@@ -385,7 +386,7 @@ class Site(unittest.TestCase):
         self.assertTrue(all(len(row) == 6 * 19 for row in matrix["values"]))
         for name, text in self.pages.items():
             self.assertNotIn("patched-release.html", text, name)
-            if name not in ("build.html", "about/data.html", "runs.html"):
+            if name not in ("build-3.2.html", "about/data.html", "runs.html"):
                 self.assertNotIn("replay.js", text, name)
                 self.assertNotIn("last-run.json", text, name)
 

@@ -109,13 +109,13 @@ def verify(into):
 
 
 def synthese(into):
-    import pandas as pd  # the import's dependencies, not needed to fetch
-
     workbook = into.joinpath(*FOOD_WORKBOOK)
     digest = next(d for f, n, _, _, d in wanted(manifest()) if (f, n) == FOOD_WORKBOOK)
     if not workbook.is_file() or sha256(workbook.read_bytes()) != digest:
         print(f"{workbook} is missing or not the file the manifest names; run fetch first", file=sys.stderr)
         return 1
+    import pandas as pd  # the import's dependencies, not needed to fetch or verify
+
     sheet = pd.read_excel(workbook, sheet_name=SHEET, header=None, dtype=str)
     sheet.columns = [str(i) for i in range(sheet.shape[1])]
     sheet.to_parquet(SYNTHESE, index=False)

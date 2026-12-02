@@ -116,6 +116,12 @@
       "title": "Import and build",
       "source": "site/build.md",
       "page": "build.html",
+      "description": "AGRIBALYSE 4.0, released by ADEME on 2 December 2026: what the public release holds, and where its build stands."
+    },
+    {
+      "title": "AGRIBALYSE 3.2: import and build",
+      "source": "site/build-3.2.md",
+      "page": "build-3.2.html",
       "description": "Follow the six stages of a licensed local build of AGRIBALYSE 3.2 on ecoinvent 3.9.1, from ADEME’s export to the stripped scoring package."
     },
     {
@@ -193,6 +199,11 @@
     "artifact": "import-run-results"
   },
   "build_navigation": {
+    "parent": "build.html",
+    "labels": {
+      "build.html": "AGRIBALYSE 4.0",
+      "build-3.2.html": "AGRIBALYSE 3.2"
+    },
     "comparison": "Comparison",
     "pages": {
       "mapping.html": "Mapping",
@@ -201,6 +212,7 @@
     },
     "on_home": false,
     "order": [
+      "build-3.2.html",
       "mapping.html",
       "about/checks.html",
       "before-after.html",
