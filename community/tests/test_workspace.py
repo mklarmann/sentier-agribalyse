@@ -35,7 +35,8 @@ except ModuleNotFoundError:  # the markdown package is a site-build dependency o
 CONFIG = json.loads((ROOT / "site/config.json").read_text(encoding="utf-8"))
 # The releases ADEME has published. A release is added to site/config.json, and here, only
 # after ADEME has published it: nothing about an unpublished release belongs on the site.
-PUBLISHED = {"3.2"}
+# 4.0: published by ADEME on 2 December 2026 on Recherche Data Gouv, doi:10.57745/8DDAKF.
+PUBLISHED = {"3.2", "4.0"}
 
 
 class Quiet:
@@ -198,7 +199,7 @@ class Intake(unittest.TestCase):
         import intake
         made = intake.record_from_issue(self.issue(scope="_No response_"), community.load_config(ROOT))
         self.assertEqual(made["result"], "incomplete", made)
-        made = intake.record_from_issue(self.issue(releases="4.0"), community.load_config(ROOT))
+        made = intake.record_from_issue(self.issue(releases="9.9"), community.load_config(ROOT))
         self.assertEqual(made["result"], "incomplete", "a release that is not registered is refused")
 
     def test_a_second_person_repeats_it_and_the_reporter_cannot(self):
@@ -390,7 +391,8 @@ class Site(unittest.TestCase):
 
     def test_the_release_page_names_the_background(self):
         self.assertIn("AGRIBALYSE 3.2 is built on ecoinvent 3.9.1.", self.pages["releases/3.2.html"])
-        self.assertEqual(sorted(p.name for p in (self.out / "releases").glob("*.html")), ["3.2.html", "index.html"])
+        self.assertIn("AGRIBALYSE 4.0 is built on ecoinvent 3.11.", self.pages["releases/4.0.html"])
+        self.assertEqual(sorted(p.name for p in (self.out / "releases").glob("*.html")), ["3.2.html", "4.0.html", "index.html"])
 
     def test_the_site_is_about_this_dataset_and_this_provider(self):
         home = self.pages["index.html"]

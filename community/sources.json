@@ -1,5 +1,12 @@
 [
   {
+    "id": "ademe-agribalyse-4",
+    "kind": "Reference data",
+    "title": "ADEME’s AGRIBALYSE 4.0 release: results by food and by farm product, metadata, change report and methodology reports",
+    "url": "https://doi.org/10.57745/8DDAKF",
+    "cases": []
+  },
+  {
     "id": "ademe-release-notes",
     "kind": "Publisher notice",
     "title": "ADEME’s corrections and release history for AGRIBALYSE 3.2",
