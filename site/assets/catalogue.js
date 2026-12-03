@@ -7,10 +7,11 @@
   const results = document.querySelector("#catalogue-results");
   const more = document.querySelector("#catalogue-more");
   const here = document.currentScript.src;
-  // Each release names its files. AGRIBALYSE 4.0 has foods and results only: its public release
-  // holds no inventory, so the flows and parameters are those of 3.2.
+  // Each release names its files, the newest first. The names of the flows and parameters come
+  // from ADEME's export of each release in the repository. The foods of 3.2 are in its
+  // catalogue; those of 4.0 are in its reference, which 4.0 then cannot do without.
   const releases = {
-    "4.0": { reference: new URL("ademe-reference-4.0.json", here), inventory: false },
+    "4.0": { catalogue: new URL("agribalyse-catalogue-4.0.json", here), reference: new URL("ademe-reference-4.0.json", here), foodsInReference: true, inventory: true },
     "3.2": { catalogue: new URL("agribalyse-catalogue.json", here), reference: new URL("ademe-reference.json", here), inventory: true }
   };
   const settings = {
@@ -41,9 +42,11 @@
   function data(id) {
     if (!loaded[id]) {
       const files = releases[id];
-      loaded[id] = files.catalogue
-        ? Promise.all([json(files.catalogue), json(files.reference).catch(() => null)])
-        : json(files.reference).then(ref => [{ foods: ref.foods, flows: [], parameters: [] }, ref]);
+      const reference = files.foodsInReference ? json(files.reference) : json(files.reference).catch(() => null);
+      loaded[id] = Promise.all([json(files.catalogue), reference]).then(([found, ref]) => [
+        { foods: files.foodsInReference ? ref.foods : found.foods, flows: found.flows || [], parameters: found.parameters || [] },
+        ref
+      ]);
     }
     return loaded[id];
   }
@@ -102,13 +105,13 @@
       : "No matches. Try a shorter name or another code.";
   }
 
-  // The flows and parameters exist for 3.2 only; with 4.0 they are shown as such and cannot be chosen.
+  // A release without an inventory has no flows or parameters: they are shown as such and cannot be chosen.
   function markInventoryKinds() {
     const has = releases[release.value].inventory;
     for (const option of kind.options) {
       if (!inventoryKinds.includes(option.value)) continue;
       option.disabled = !has;
-      option.textContent = option.dataset.label + (has ? "" : " (3.2 only)");
+      option.textContent = option.dataset.label + (has ? "" : " (not in this release)");
     }
   }
 
@@ -183,11 +186,10 @@
       const query = new URLSearchParams(location.search);
       const initial = query.get("kind") || (location.hash === "#reference-results" ? "results" : "foods");
       kind.value = Object.hasOwn(settings, initial) ? initial : "foods";
-      // the newest release unless the address names another; a link to the flows or parameters
-      // opens on 3.2, the release that has them
+      // the release the address names, else the newest that has what was asked for
       const asked = query.get("release");
-      release.value = Object.hasOwn(releases, asked) ? asked
-        : inventoryKinds.includes(kind.value) ? "3.2" : "4.0";
+      const fits = Object.keys(releases).filter(id => !inventoryKinds.includes(kind.value) || releases[id].inventory);
+      release.value = Object.hasOwn(releases, asked) ? asked : fits[0] || "4.0";
       if (inventoryKinds.includes(kind.value) && !releases[release.value].inventory) kind.value = "foods";
       search.value = query.get("q") || "";
       indicator.add(new Option("", query.get("indicator") || ""));

@@ -12,6 +12,7 @@ ADEME's public release holds the results by food and by farm product, the metada
 The import and build of the previous release are on [AGRIBALYSE 3.2](build-3.2.md).
 
 ## Recorded import run
+<!-- generated: last-run 4.0 -->
 
 None yet for AGRIBALYSE 4.0. Each stage below says what it reads and what it waits for.
 

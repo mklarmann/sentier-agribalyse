@@ -132,7 +132,7 @@ class ImportRun(unittest.TestCase):
             self.assertEqual(step["figures"], [])
         # the run reads nothing a licence gives, and no command of the licensed pipeline
         source = (ROOT / "scripts/import_run.py").read_text(encoding="utf-8")
-        for word in ("ecoinvent-3.9.1", "subprocess", "dds-", "registry/"):
+        for word in ("ecoinvent-3.9.1", "ecoinvent-3.11", "subprocess", "dds-", "registry/"):
             self.assertNotIn(word, source)
 
     def test_an_export_that_is_not_the_recorded_file_fails_the_run(self):
@@ -153,11 +153,141 @@ class ImportRun(unittest.TestCase):
     def test_every_stage_has_its_words_and_the_site_names_the_workflow_that_runs_it(self):
         words = json.loads((ROOT / "site/run-steps.json").read_text(encoding="utf-8"))["steps"]
         self.assertEqual(list(words), [step["name"] for step in self.account["steps"]])
+        # the same words serve the page of each release: the run names the release, they do not
+        for name, said in words.items():
+            for release in ("3.2", "4.0", "3.9.1", "3.11"):
+                self.assertNotIn(release, " ".join(said.values()), name)
         run = CONFIG["run"]
         workflow = (ROOT / ".github/workflows" / run["workflow"]).read_text(encoding="utf-8")
-        self.assertIn(f'name: {run["artifact"]}', workflow)
-        self.assertIn("scripts/import_run.py --out", workflow)
+        self.assertIn('scripts/import_run.py --release "$RELEASE" --out', workflow)
+        self.assertIn("name: ${{ matrix.artifact }}", workflow)
+        # each release runs, and keeps its files in its own artifact: 3.2 in the one "run" names,
+        # 4.0 in the one the page of 4.0 reads (last_run.of)
+        import last_run
+        matrix = dict(re.findall(r'- release: "([0-9.]+)"\n\s+artifact: (\S+)', workflow))
+        self.assertEqual(set(matrix), set(self.module.RELEASES))
+        self.assertEqual(matrix["3.2"], run["artifact"])
+        self.assertEqual(matrix["4.0"], last_run.of(last_run.settings(CONFIG), "4.0")["artifact"])
+        for name in ("export", "manifest"):
+            for release in self.module.RELEASES.values():
+                self.assertIn(f'- "{release[name]}"', workflow, "a change of an export starts the run")
         self.assertIn("<!-- generated: last-run -->", (ROOT / "site/build-3.2.md").read_text(encoding="utf-8"))
+        self.assertIn("<!-- generated: last-run 4.0 -->", (ROOT / "site/build.md").read_text(encoding="utf-8"))
+
+
+class ImportRun40(unittest.TestCase):
+    """The run of AGRIBALYSE 4.0: its export, as upstream ships it without the ecoinvent datasets,
+    read for real; the five licensed stages named as not run here, for want of ecoinvent 3.11."""
+
+    @classmethod
+    def setUpClass(cls):
+        import import_run
+        cls.module = import_run
+        cls.release = import_run.RELEASES["4.0"]
+        with Quiet():
+            cls.account = import_run.run(ROOT, "4.0")
+
+    def test_the_first_stage_reads_the_export_of_4_0_and_agrees_with_its_manifest(self):
+        from runrecord import summary
+        self.assertEqual(summary.shape_errors(self.account), [])
+        self.assertEqual(self.account["status"], "completed")
+        first = self.account["steps"][0]
+        self.assertEqual((first["name"], first["status"]), ("ADEME's export", "completed"))
+        manifest = json.loads((ROOT / self.release["manifest"]).read_text(encoding="utf-8"))
+        self.assertEqual(manifest["name"], "agribalyse-4.0-stripped-ecoinvent-processes")
+        figures = {figure["label"]: figure["value"] for figure in first["figures"]}
+        self.assertEqual(figures["processes"], int(manifest["processes"]["kept"]))
+        self.assertEqual(figures["ecoinvent datasets taken out"], int(manifest["processes"]["removed"]))
+        self.assertEqual(figures["bytes shipped"], (ROOT / "source/AGB40_ecoinvent_free.CSV.xz").stat().st_size)
+        self.assertIn("`source/agribalyse-4.0-stripped-ecoinvent-processes.json`", first["notes"][0])
+        self.assertIn(manifest["stripped_csv"]["sha256"], first["notes"][0])
+        self.assertEqual(self.account["contents"], ["AGRIBALYSE 4.0: ADEME's export, without the ecoinvent datasets it carried."])
+
+    def test_the_stages_that_need_a_licence_name_ecoinvent_3_11(self):
+        later = self.account["steps"][1:]
+        self.assertEqual([step["name"] for step in later], list(self.module.LICENSED))
+        for step in later:
+            self.assertEqual(step["status"], "not run here", step["name"])
+            self.assertIn("ecoinvent 3.11 licence", step["reason"])
+            self.assertNotIn("3.9.1", step["reason"])
+
+    def test_an_export_of_4_0_that_is_not_the_recorded_file_fails_the_run(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "source").mkdir()
+            manifest = json.loads((ROOT / self.release["manifest"]).read_text(encoding="utf-8"))
+            manifest["stripped_csv"]["sha256"] = "0" * 64
+            (root / self.release["manifest"]).write_text(json.dumps(manifest))
+            (root / self.release["export"]).write_bytes((ROOT / self.release["export"]).read_bytes())
+            with Quiet():
+                account = self.module.run(root, "4.0")
+        self.assertEqual(account["status"], "failed")
+        self.assertIn("checksums differ", account["steps"][0]["reason"])
+
+    def test_the_command_runs_3_2_unless_told_otherwise_and_knows_no_other_release(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for argv, release in (([], "3.2"), (["--release", "3.2"], "3.2"), (["--release", "4.0"], "4.0")):
+                out = Path(tmp) / f"{len(argv)}-{release}" / "run.json"
+                with Quiet():
+                    self.assertEqual(self.module.main([*argv, "--out", str(out)]), 0)
+                account = json.loads(out.read_text(encoding="utf-8"))
+                self.assertEqual(account["contents"][0].split(":")[0], f"AGRIBALYSE {release}")
+            with Quiet(), self.assertRaises(SystemExit):
+                self.module.main(["--release", "9.9", "--out", str(Path(tmp) / "x.json")])
+        with self.assertRaises(ValueError):
+            self.module.run(ROOT, "9.9")
+
+
+class Catalogue(unittest.TestCase):
+    """The names of the flows and parameters in the catalogue, read from ADEME's export of each
+    release as the repository ships it: names, compartments and units, never an amount."""
+
+    def test_the_names_of_each_release_are_those_its_export_holds(self):
+        import build_catalogue
+        for release, name in (("3.2", "agribalyse-catalogue"), ("4.0", "agribalyse-catalogue-4.0")):
+            with self.subTest(release=release):
+                committed = json.loads((ROOT / f"site/assets/{name}.json").read_text(encoding="utf-8"))
+                flows, parameters = build_catalogue.foreground_labels(release)
+                self.assertEqual(committed["flows"], [list(row) for row in flows])
+                self.assertEqual(committed["parameters"], [list(row) for row in parameters])
+                self.assertTrue(committed["flows"] and committed["parameters"])
+                self.assertEqual({len(row) for row in committed["flows"]}, {4})
+                self.assertEqual({row[1] for row in committed["parameters"]}, {"Input", "Calculated"})
+                for row in committed["flows"] + committed["parameters"]:
+                    for cell in row:
+                        with self.assertRaises(ValueError, msg=f"a number in {row}"):
+                            float(cell.replace(",", "."))
+        # 4.0's foods are in its reference file; its catalogue file adds the names and nothing else
+        names = json.loads((ROOT / "site/assets/agribalyse-catalogue-4.0.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(names), {"flows", "parameters"})
+
+    def test_an_export_of_4_0_that_is_not_the_recorded_file_is_not_read(self):
+        import build_catalogue
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "source").mkdir()
+            manifest = "source/agribalyse-4.0-stripped-ecoinvent-processes.json"
+            recorded = json.loads((ROOT / manifest).read_text(encoding="utf-8"))
+            recorded["stripped_csv"]["sha256"] = "0" * 64
+            (root / manifest).write_text(json.dumps(recorded))
+            (root / build_catalogue.EXPORTS["4.0"]).write_bytes((ROOT / build_catalogue.EXPORTS["4.0"]).read_bytes())
+            real, build_catalogue.ROOT = build_catalogue.ROOT, root
+            try:
+                with self.assertRaisesRegex(ValueError, "manifest"):
+                    build_catalogue.foreground_labels("4.0")
+            finally:
+                build_catalogue.ROOT = real
+
+    def test_the_catalogue_offers_flows_and_parameters_for_4_0(self):
+        script = (ROOT / "site/assets/catalogue.js").read_text(encoding="utf-8")
+        entry = re.search(r'"4\.0": \{([^}]*)\}', script)[1]
+        self.assertIn('catalogue: new URL("agribalyse-catalogue-4.0.json", here)', entry)
+        self.assertIn("inventory: true", entry)
+        self.assertNotIn("(3.2 only)", script)
+        page = (ROOT / "site/browse.md").read_text(encoding="utf-8")
+        for said in ("which only 3.2 publishes", "are those of AGRIBALYSE 3.2"):
+            self.assertNotIn(said, page)
+        self.assertIn('<option value="flows">Elementary flows</option><option value="parameters">Parameters</option>', page)
 
 
 class Intake(unittest.TestCase):
@@ -405,6 +535,17 @@ class Site(unittest.TestCase):
                 self.assertNotIn("replay.js", text, name)
                 self.assertNotIn("last-run.json", text, name)
 
+    def test_the_page_of_4_0_names_its_run_and_says_when_it_is_not_shown(self):
+        # built without GitHub and without a record of the run of 4.0, the page says so
+        page = self.pages["build.html"]
+        self.assertIn('id="run-4-0-the-last-run"', page)
+        self.assertIn("built without reading GitHub", page)
+        self.assertNotIn('data-run="', page)
+        self.assertEqual(json.loads((self.out / "api/v1/last-run-4.0.json").read_text())["state"], "not read")
+        self.assertNotIn("run-4-0-", self.pages["build-3.2.html"])
+        # and the catalogue of 4.0 is a file of the site
+        self.assertTrue((self.out / "assets/agribalyse-catalogue-4.0.json").is_file())
+
     def test_the_release_page_names_the_background(self):
         self.assertIn("AGRIBALYSE 3.2 is built on ecoinvent 3.9.1.", self.pages["releases/3.2.html"])
         self.assertIn("AGRIBALYSE 4.0 is built on ecoinvent 3.11.", self.pages["releases/4.0.html"])
@@ -433,6 +574,68 @@ class Site(unittest.TestCase):
         for old, new in CONFIG["redirects"].items():
             self.assertIn(old, self.pages)
             self.assertIn(new.rsplit("/", 1)[-1], self.pages[old], old)
+
+
+
+@unittest.skipIf(build_site is None, "the site build needs the markdown package")
+class ImportRunPage40(unittest.TestCase):
+    """The run of 4.0, made as the workflow makes it, replayed on the page of 4.0; the page of
+    3.2 keeps the licensed run of 3.2."""
+
+    @classmethod
+    def setUpClass(cls):
+        import subprocess
+
+        import last_run
+        cls.temp = tempfile.TemporaryDirectory()
+        tmp = Path(cls.temp.name)
+        made = subprocess.run(
+            [sys.executable, "-I", str(ROOT / "scripts/runrecord/transcript.py"), "--out", str(tmp / "transcript.json"), "--",
+             sys.executable, "-I", str(ROOT / "scripts/import_run.py"), "--release", "4.0", "--out", str(tmp / "run/run.json")],
+            capture_output=True, text=True, cwd=tmp)
+        assert made.returncode == 0, made.stdout + made.stderr
+        cls.account = json.loads((tmp / "run/run.json").read_text(encoding="utf-8"))
+        cls.lines = json.loads((tmp / "transcript.json").read_text(encoding="utf-8"))
+        record = last_run.local(cls.account, cls.lines, run=last_run.settings(CONFIG), commit="0" * 40)
+        (tmp / "record-4.0.json").write_text(json.dumps(record), encoding="utf-8")
+        cls.out = tmp / "site"
+        with Quiet():
+            build_site.build(cls.out, offline=True, root=ROOT, last_run_snapshot=ROOT / "site/licensed-run.json",
+                             named_run_snapshots={"4.0": tmp / "record-4.0.json"})
+        cls.page = (cls.out / "build.html").read_text(encoding="utf-8")
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.temp.cleanup()
+
+    def test_the_site_passes_its_check(self):
+        with Quiet():
+            self.assertEqual(check_site.check(self.out), 0)
+
+    def test_the_page_of_4_0_replays_the_run_of_4_0_line_for_line(self):
+        import html
+        run = self.page.split('data-run="run-4-0-"', 1)[1]
+        printed = [html.unescape(re.sub(r"<[^>]+>", "", line)) for line in
+                   re.findall(r'<span class="tl[^"]*" id="run-4-0-run-line-\d+"[^>]*>(.*?)</span>\n?(?=<span class="tl|</pre>)', run, re.S)]
+        self.assertEqual(len(printed), len(self.lines["lines"]))
+        for shown, (_, text) in zip(printed, self.lines["lines"], strict=True):
+            self.assertIn(text, shown)
+        self.assertIn("source/AGB40_ecoinvent_free.CSV.xz", run)
+        self.assertEqual(self.page.count("Needs an ecoinvent 3.11 licence."), 5)
+        self.assertNotIn("ecoinvent 3.9.1 licence", self.page)
+        self.assertIn('href="api/v1/last-run-4.0.json"', self.page)
+        self.assertEqual(self.page.count("assets/replay.js"), 1)
+        kept = json.loads((self.out / "api/v1/last-run-4.0.json").read_text(encoding="utf-8"))
+        self.assertEqual(kept["summary"], self.account)
+
+    def test_the_page_of_3_2_keeps_the_licensed_run(self):
+        page = (self.out / "build-3.2.html").read_text(encoding="utf-8")
+        self.assertIn('data-run=""', page)
+        self.assertNotIn("run-4-0-", page)
+        self.assertNotIn("AGB40", page)
+        kept = json.loads((self.out / "api/v1/last-run.json").read_text(encoding="utf-8"))
+        licensed = json.loads((ROOT / "site/licensed-run.json").read_text(encoding="utf-8"))
+        self.assertEqual(kept["summary"], licensed["summary"])
 
 
 if __name__ == "__main__":
