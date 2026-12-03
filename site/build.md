@@ -11,34 +11,11 @@ ADEME's public release holds the results by food and by farm product, the metada
 
 The import and build of the previous release are on [AGRIBALYSE 3.2](build-3.2.md).
 
-## Recorded import run
+The repository holds `source/AGB40_ecoinvent_free.CSV.xz`: ADEME's SimaPro export of 20 October 2026, prepared by EVEA, with EVEA's corrections of November applied, and without the 3,054 of its 22,172 processes that copy or adapt an ecoinvent dataset. The import rebuilds the adapted ones from your own ecoinvent 3.11 and from recipes that hold only ADEME's changes, never an ecoinvent amount; nine have no recipe yet.
+
+The replay below follows that export through the one stage that needs no licence. The five others run on a licensed machine; none has been recorded here for 4.0 yet.
+
 <!-- generated: last-run 4.0 -->
-
-None yet for AGRIBALYSE 4.0. Each stage below says what it reads and what it waits for.
-
-### ADEME's export, as it is shipped
-
-In the repository: `source/AGB40_ecoinvent_free.CSV.xz`, ADEME's SimaPro export of 20 October 2026, prepared by EVEA, with EVEA's corrections of November applied. Of its 22,172 processes, the 3,054 that copy or adapt an ecoinvent dataset were taken out before it was shipped; 19,118 remain.
-
-### Read the licensed inputs
-
-Reads the background and method snapshots of ecoinvent 3.11, which `dds-bootstrap-ecoinvent` prepares under a local licence. Waits for a licensed run.
-
-### One registry of every mapping
-
-Reads the mappings shared by both releases and those of 4.0 alone, the `source/agribalyse-4.0-*` files: curated overrides, the elementary flows of ecoinvent 3.11, unit conversions and SimaPro substance names. Waits for stage 2.
-
-### Assemble the linked inventory
-
-Links the export to ecoinvent 3.11. The datasets ADEME adapted from ecoinvent are rebuilt from your own ecoinvent and from recipes that hold only ADEME's changes, never an ecoinvent amount; nine of them have no recipe yet. Waits for the registry.
-
-### Scored and compared with ADEME's results
-
-ADEME's side is ready: its results for the 2,452 foods are in the repository. The scores wait for the linked inventory.
-
-### Export, strip and refill
-
-Waits for the linked inventory.
 
 ## Download and reproduce the inventories
 
