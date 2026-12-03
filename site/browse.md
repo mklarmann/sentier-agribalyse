@@ -16,7 +16,7 @@ Search the foods of AGRIBALYSE by French or English name, AGRIBALYSE code or CIQ
 <div id="reference-source" hidden>
 <div data-release="4.0">
 <p>ADEME’s AGRIBALYSE 4.0 food workbook gives the impact of one kilogram of each food. Search by food name or code and choose an indicator. Source: ADEME, <a href="https://doi.org/10.57745/8DDAKF">AGRIBALYSE 4.0</a>, last updated 2 December 2026, <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence">Licence Ouverte / Etalab Open Licence 2.0</a>.</p>
-<p>No rebuild of 4.0 has run yet: <a href="build.html">the build</a> says what it waits for.</p>
+<p>Rebuilt scores of 4.0 are not shown here yet. <a href="build.html">The build</a> compares the totals of the first rebuild with ADEME’s release.</p>
 </div>
 <div data-release="3.2" hidden>
 <p>ADEME’s AGRIBALYSE 3.2 food table gives the impact of one kilogram of each food. Search by food name or code and choose an indicator. Source: ADEME, <a href="https://data.ademe.fr/datasets/agribalyse-31-synthese">AGRIBALYSE – Synthèse</a>, version 3.2, data last updated 27 February 2025, <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence">Licence Ouverte / Etalab Open Licence 2.0</a>.</p>

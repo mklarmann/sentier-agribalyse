@@ -289,6 +289,20 @@ class Catalogue(unittest.TestCase):
             self.assertNotIn(said, page)
         self.assertIn('<option value="flows">Elementary flows</option><option value="parameters">Parameters</option>', page)
 
+    def test_the_4_0_climate_rows_keep_the_99_percent_rule_at_its_edge(self):
+        # 2,427 of 2,452 prints as 99.0% and still misses: the page must say how many are needed.
+        import source_comparison
+        snapshot = json.loads(source_comparison.SNAPSHOT_40.read_text(encoding="utf-8"))
+        for run, hits in zip(snapshot["runs"], (2427, 2428)):
+            run.update(compared=2452, within_5pct=hits)
+        text = source_comparison.render_40(snapshot)[0][2]
+        self.assertIn("| Distributable source | 2,427 of 2,452 (99.0%) | 25 | Missed |", text)
+        self.assertIn("| Full licensed source | 2,428 of 2,452 (99.0%) | 24 | Passed |", text)
+        self.assertIn("The 99% target needs 2,428 of the 2,452 foods.", text)
+        snapshot["runs"][1]["revision"] = "0" * 40
+        with self.assertRaises(ValueError):
+            source_comparison.render_40(snapshot)
+
 
 class Intake(unittest.TestCase):
     """An issue filed with this repository's form, taken through the shared intake: the form
