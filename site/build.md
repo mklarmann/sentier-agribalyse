@@ -1,35 +1,35 @@
 # AGRIBALYSE 4.0: import and build
 
-ADEME released AGRIBALYSE 4.0 on 2 December 2026. It is built on ecoinvent 3.11. The import has not run on 4.0 yet: it starts from ADEME's export of the inventory, and the public release holds none. When it runs, the climate check asks what it asks of 3.2: whether at least 99% of comparable foods fall within 5% of ADEME’s published result.
+ADEME released AGRIBALYSE 4.0 on 2 December 2026. It is built on ecoinvent 3.11. The import reads it since 3 December: ADEME's export of the inventory ships in the repository without the ecoinvent datasets it carried, so a clone and an ecoinvent 3.11 licence are enough. No run of 4.0 is recorded here yet. When one is, the climate check asks what it asks of 3.2: whether at least 99% of comparable foods fall within 5% of ADEME’s published result.
 
 | AGRIBALYSE 4.0 input | Foods within 5% of ADEME | Outside tolerance | 99% target |
 |---|---|---:|---|
-| Distributable source | Not run: no export in hand | – | – |
-| Full licensed source | Not run: no export in hand | – | – |
+| Distributable source | Not run yet | – | – |
+| Full licensed source | Not run yet | – | – |
 
-ADEME's release holds the results by food and by farm product, the metadata, the data quality matrix and the reports, among them the report of what changed since 3.2. Its results by food are already in the repository: 2,452 foods with the 16 indicators of the EF method and three parts of climate change, and no single score. They are the values the climate check compares with. [See the release](https://doi.org/10.57745/8DDAKF) · [Search its foods](browse.md).
+ADEME's public release holds the results by food and by farm product, the metadata, the data quality matrix and the reports, among them the report of what changed since 3.2; it holds no inventory. Its results by food are in the repository: 2,452 foods with the 16 indicators of the EF method and three parts of climate change, and no single score. They are the values the climate check compares with. [See the release](https://doi.org/10.57745/8DDAKF) · [Search its foods](browse.md).
 
 The import and build of the previous release are on [AGRIBALYSE 3.2](build-3.2.md).
 
 ## Recorded import run
 
-None yet for AGRIBALYSE 4.0. Each stage below says what it waits for.
+None yet for AGRIBALYSE 4.0. Each stage below says what it reads and what it waits for.
 
 ### ADEME's export, as it is shipped
 
-Waits for ADEME's export of AGRIBALYSE 4.0. The public release holds no inventory.
+In the repository: `source/AGB40_ecoinvent_free.CSV.xz`, ADEME's SimaPro export of 20 October 2026, prepared by EVEA, with EVEA's corrections of November applied. Of its 22,172 processes, the 3,054 that copy or adapt an ecoinvent dataset were taken out before it was shipped; 19,118 remain.
 
 ### Read the licensed inputs
 
-Waits for stage 1, and for the background and method snapshots of ecoinvent 3.11, prepared under a local licence.
+Reads the background and method snapshots of ecoinvent 3.11, which `dds-bootstrap-ecoinvent` prepares under a local licence. Waits for a licensed run.
 
 ### One registry of every mapping
 
-Waits for stage 2. The curated mappings are those of 3.2; each one that names an ecoinvent 3.9.1 dataset has to be checked against its name in ecoinvent 3.11.
+Reads the mappings shared by both releases and those of 4.0 alone, the `source/agribalyse-4.0-*` files: curated overrides, the elementary flows of ecoinvent 3.11, unit conversions and SimaPro substance names. Waits for stage 2.
 
 ### Assemble the linked inventory
 
-Waits for the registry and for ADEME's export.
+Links the export to ecoinvent 3.11. The datasets ADEME adapted from ecoinvent are rebuilt from your own ecoinvent and from recipes that hold only ADEME's changes, never an ecoinvent amount; nine of them have no recipe yet. Waits for the registry.
 
 ### Scored and compared with ADEME's results
 
@@ -41,7 +41,7 @@ Waits for the linked inventory.
 
 ## Download and reproduce the inventories
 
-Nothing of 4.0 to download yet. Once the build has run, and as far as ADEME's terms allow, the rebuild kit, the patched foreground exchanges and ADEME's and the rebuilt results side by side are offered here, as they are for [3.2](build-3.2.md#download-and-reproduce-the-inventories).
+Nothing of 4.0 to download here yet. Once a build has run, and as far as ADEME's terms allow, the rebuild kit, the patched foreground exchanges and ADEME's and the rebuilt results side by side are offered here, as they are for [3.2](build-3.2.md#download-and-reproduce-the-inventories).
 
 ADEME's results by food are in the repository: `source/AGRIBALYSE4.0_reference_synthese_raw.parquet`, the sheet “Synthese 4.0” of ADEME's food workbook, every cell as published. Source: ADEME, AGRIBALYSE 4.0, last updated 2 December 2026, [Licence Ouverte / Etalab Open Licence 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence).
 
@@ -51,32 +51,33 @@ The [source register](sources.md) identifies the public inputs.
 
 | What | Where it comes from |
 |---|---|
-| ADEME's export of AGRIBALYSE 4.0 | Not public: ADEME's release of 2 December 2026 holds no inventory. Once an export can be used, it goes into the repository without the ecoinvent datasets it carries, as 3.2's does. |
+| ADEME's export of AGRIBALYSE 4.0 | In the repository, `source/AGB40_ecoinvent_free.CSV.xz`, without the ecoinvent datasets it carried. ADEME's public release of 2 December 2026 holds no inventory. |
 | ADEME's results of AGRIBALYSE 4.0 | In the repository: `source/agribalyse-4.0/manifest.json` names every file of the release and of the five datasets ADEME published with it, with its checksum. `python3 -I scripts/agribalyse_release.py fetch` downloads them and checks each one. |
 | The list of elementary flows | `dds-fetch-harmonised-flows` downloads it once (Brightway Flows, under the ODbL). |
-| ecoinvent 3.11 | Your own licence. The repository holds no ecoinvent data, and a guard refuses to commit any. |
+| ecoinvent 3.11 | Your own licence. `dds-bootstrap-ecoinvent` downloads it with your login, once. The repository holds no ecoinvent data, and a guard refuses to commit any. |
 | The EF 3.1 methods | Read by the import from their published sources. |
-| The import | This repository: the code, the curated mappings and the tests. It reads AGRIBALYSE 3.2 today; reading 4.0 and linking it to ecoinvent 3.11 is still to be written. |
+| The import | This repository: the code, the curated mappings and the tests. It reads both releases; 4.0 is the default. |
 
 ## Import and build it yourself
 
 ```sh
 git clone https://github.com/sentier-dev/sentier-agribalyse.git
 cd sentier-agribalyse
-uv sync --extra test
-python3 -I scripts/agribalyse_release.py fetch
+uv sync --extra test --extra bootstrap
+uv run dds-bootstrap-ecoinvent
+uv run dds-fetch-harmonised-flows
 ```
 
-The last command downloads ADEME's release of 4.0 and checks each file. The steps below build AGRIBALYSE 3.2 today; none of them reads 4.0 yet. [BOOTSTRAP.md](../BOOTSTRAP.md) covers the files that come from your ecoinvent licence, and [the import reference](../IMPORT.md) has every command with its options.
+`dds-bootstrap-ecoinvent` reads `ECOINVENT_USERNAME` and `ECOINVENT_PASSWORD` from `.env`. Then follow the steps below; every command runs AGRIBALYSE 4.0 unless told otherwise. `python3 -I scripts/agribalyse_release.py fetch` downloads the rest of ADEME's public release and checks each file. [AGRIBALYSE-4.0.md](../AGRIBALYSE-4.0.md) is the guide to this release, [BOOTSTRAP.md](../BOOTSTRAP.md) covers the files that come from your ecoinvent licence, and [the import reference](../IMPORT.md) has every command with its options.
 
 ## The steps, from ADEME's export to a build
 
 | Stage | What happens | What it needs |
 |---|---|---|
-| 1. ADEME's export | The export of 4.0 is unpacked, compared with the checksum recorded beside it, and its processes are counted. The checksum and process count are checked against the manifest. | ADEME's export of 4.0, not public |
-| 2. Licensed files | The run reads the background and method snapshots of ecoinvent 3.11, prepared under the local licence, as [BOOTSTRAP.md](../BOOTSTRAP.md) describes for 3.9.1. | An ecoinvent 3.11 licence |
+| 1. ADEME's export | The export of 4.0 is unpacked, compared with the checksum recorded beside it, and its processes are counted. The checksum and process count are checked against the manifest. | Nothing: it is in the repository |
+| 2. Licensed files | The run reads the background and method snapshots of ecoinvent 3.11, prepared under the local licence by `dds-bootstrap-ecoinvent`, as [BOOTSTRAP.md](../BOOTSTRAP.md) describes. | An ecoinvent 3.11 licence |
 | 3. Registry | `dds-build-registry` and the four builders after it put every mapping, flow list and factor table under `source/` into one registry. Every later stage reads the registry. | The files of stage 2 |
-| 4. Link | `dds-link-all` reads ADEME's export, applies the curated mappings and resolves supplier and elementary-flow links. It writes the linked system and a report of the run. | The registry |
+| 4. Link | `dds-link-all` reads ADEME's export, applies the curated mappings, rebuilds the datasets ADEME adapted from ecoinvent, and resolves supplier and elementary-flow links. It writes the linked system and a report of the run. | The registry |
 | 5. Score | `dds-backtest` scores every mapped product with the 19 headline EF 3.1 methods and compares each score with ADEME's results of 4.0, which the repository holds. `dds-compare-cfs` and `dds-build-flow-decomp` write the data of the dashboard, which shows each score beside ADEME's. | The linked system |
 | 6. Export | `dds-build-bw-package` writes a local Brightway package. `dds-build-skeleton` strips the licensed columns from a separate scoring package. The run refills it and compares its matrices and scores with the original. | The linked system |
 

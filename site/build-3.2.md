@@ -47,7 +47,7 @@ cd sentier-agribalyse
 uv sync --extra test
 ```
 
-Then follow the steps below. [BOOTSTRAP.md](../BOOTSTRAP.md) covers the files that come from your ecoinvent licence, and [the import reference](../IMPORT.md) has every command with its options.
+Every command runs AGRIBALYSE 4.0 unless told otherwise: add `--agribalyse-version 3.2` to each, or set `DDS_AGRIBALYSE_VERSION=3.2` in `.env`. Then follow the steps below. [AGRIBALYSE-3.2.md](../AGRIBALYSE-3.2.md) is the guide to this release, [BOOTSTRAP.md](../BOOTSTRAP.md) covers the files that come from your ecoinvent licence, and [the import reference](../IMPORT.md) has every command with its options.
 
 ## The steps, from ADEME's export to a build
 
