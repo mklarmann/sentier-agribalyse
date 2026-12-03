@@ -4,13 +4,13 @@
 
 **Reproduce the import. Bring contributions into application and testing. Build reviewed consensus and return actionable recommendations to ADEME.**
 
-This public Sentier project combines the existing AGRIBALYSE adapter with a central space for partner evidence, hackathon contributions, candidate improvements and source-dataset discussions. The project spans releases; its current documented adapter imports **AGRIBALYSE 3.2** with **ecoinvent 3.9.1** and **EF 3.1**. Public participation requires no private or unreleased adapter.
+This public Sentier project combines the existing AGRIBALYSE adapter with a central space for partner evidence, hackathon contributions, candidate improvements and source-dataset discussions. The project spans releases; its adapter imports **AGRIBALYSE 4.0** with **ecoinvent 3.11** (the default) and **AGRIBALYSE 3.2** with **ecoinvent 3.9.1**, both scored with **EF 3.1**. Public participation requires no private or unreleased adapter.
 
 [Import and build](IMPORT.md) · [Findings](site/findings.md) · [Take part](site/take-part.md) · [Contributions](community/workflow.md) · [How builds are checked](community/build-validation.md)
 
 ## Start with the existing adapter
 
-The adapter imports ADEME's SimaPro CSV, links through a tiered MappingRegistry, registers the 19 headline EF 3.1 methods, backtests against ADEME reference results and exports a parity-checked Brightway package. The detailed commands, prerequisites, solver setup, parameter tools and architecture remain in [the import and application reference](IMPORT.md).
+The adapter imports ADEME's SimaPro CSV, links through a tiered MappingRegistry, registers the 19 headline EF 3.1 methods, backtests against ADEME reference results and exports a parity-checked Brightway package. The detailed commands, prerequisites, solver setup, parameter tools and architecture remain in [the import and application reference](IMPORT.md); what is specific to each release is in [AGRIBALYSE-4.0.md](AGRIBALYSE-4.0.md) and [AGRIBALYSE-3.2.md](AGRIBALYSE-3.2.md).
 
 ```sh
 git clone https://github.com/sentier-dev/sentier-agribalyse.git
@@ -18,7 +18,7 @@ cd sentier-agribalyse
 uv sync --extra test
 ```
 
-ADEME's export ships in the repository without its embedded ecoinvent datasets. Obtain the licensed background inputs locally; follow [BOOTSTRAP.md](BOOTSTRAP.md) and [IMPORT.md](IMPORT.md). Source snapshots, background-derived CF tables, scoring caches and Brightway exports remain gitignored; the pre-commit guard also refuses the ones holding ecoinvent amounts, CFs or the dataset list. The code licence does not relicense those artifacts.
+ADEME's exports of both releases ship in the repository without their embedded ecoinvent datasets. Obtain the licensed background inputs locally; follow [BOOTSTRAP.md](BOOTSTRAP.md) and [IMPORT.md](IMPORT.md). Source snapshots, background-derived CF tables, scoring caches and Brightway exports remain gitignored; the pre-commit guard also refuses the ones holding ecoinvent amounts, CFs or the dataset list. The code licence does not relicense those artifacts.
 
 ## Bring evidence, then test the claim
 
