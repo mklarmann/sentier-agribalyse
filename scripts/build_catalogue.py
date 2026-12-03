@@ -3,10 +3,13 @@
     python3 scripts/build_catalogue.py                      # AGRIBALYSE 3.2 (ADEME's API and the export)
     uv run --with pandas --with pyarrow python -I scripts/build_catalogue.py --release 4.0
 
-AGRIBALYSE 3.2 gives the foods, their results, and the names of the flows and parameters of its
-foreground inventory. AGRIBALYSE 4.0 gives the foods and their results only: its public release
-holds no inventory. The 4.0 table is read from the committed copy of the sheet "Synthese 4.0"
-(scripts/agribalyse_release.py synthese) and written to site/assets/ademe-reference-4.0.json.
+Each release gives the foods, their results, and the names of the flows and parameters of its
+foreground inventory. The names are read from ADEME's export as the repository ships it, without
+the ecoinvent datasets it carried: names, compartments and units only, never an amount or a
+parameter value. For AGRIBALYSE 4.0, whose public release holds no inventory, the foods and
+results are read from the committed copy of the sheet "Synthese 4.0"
+(scripts/agribalyse_release.py synthese) and written to site/assets/ademe-reference-4.0.json;
+the names go to site/assets/agribalyse-catalogue-4.0.json.
 """
 
 import csv
@@ -97,14 +100,30 @@ def published_foods():
     }
 
 
-def foreground_labels():
+# ADEME's export of each release as the repository ships it, and the checksum it must have: for
+# 3.2 that of the reviewed build, for 4.0 the one its manifest records.
+EXPORTS = {
+    "3.2": "source/AGB32_ecoinvent_free.CSV.xz",
+    "4.0": "source/AGB40_ecoinvent_free.CSV.xz",
+}
+
+
+def recorded_checksum(release):
+    if release == "3.2":
+        evidence = json.loads((ROOT / "site/inventory-quality-evidence.json").read_text())
+        return evidence["source_sha256"], "the reviewed build"
+    manifest = json.loads((ROOT / f"source/agribalyse-{release}-stripped-ecoinvent-processes.json").read_text())
+    return manifest["stripped_csv"]["sha256"], "the file its manifest records"
+
+
+def foreground_labels(release="3.2"):
     flows = set()
     parameters = set()
-    with lzma.open(ROOT / "source/AGB32_ecoinvent_free.CSV.xz", "rb") as stream:
+    with lzma.open(ROOT / EXPORTS[release], "rb") as stream:
         raw = stream.read()
-    evidence = json.loads((ROOT / "site/inventory-quality-evidence.json").read_text())
-    if hashlib.sha256(raw).hexdigest() != evidence["source_sha256"]:
-        raise ValueError("Foreground export differs from the reviewed build")
+    checksum, recorded = recorded_checksum(release)
+    if hashlib.sha256(raw).hexdigest() != checksum:
+        raise ValueError(f"Foreground export differs from {recorded}")
     processes = raw.decode("latin-1").replace("\r\n", "\n").split("\nProcess\n")
     for process in processes[1:]:
         # The stripped release still has empty process shells from other libraries.
@@ -186,8 +205,12 @@ def write(name, data):
 if __name__ == "__main__":
     if sys.argv[1:] == ["--release", "4.0"]:
         reference_40 = published_foods_40()
+        flow_rows, parameter_rows = foreground_labels("4.0")
         write("ademe-reference-4.0", reference_40)
-        print(f"{len(reference_40['foods']):,} foods of AGRIBALYSE 4.0")
+        # the foods of 4.0 are in its reference file already; this file adds the names
+        write("agribalyse-catalogue-4.0", {"flows": flow_rows, "parameters": parameter_rows})
+        print(f"{len(reference_40['foods']):,} foods, {len(flow_rows):,} flows, "
+              f"{len(parameter_rows):,} parameters of AGRIBALYSE 4.0")
         sys.exit(0)
     if sys.argv[1:]:
         sys.exit("usage: build_catalogue.py [--release 4.0]")

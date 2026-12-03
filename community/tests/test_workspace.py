@@ -238,6 +238,58 @@ class ImportRun40(unittest.TestCase):
             self.module.run(ROOT, "9.9")
 
 
+class Catalogue(unittest.TestCase):
+    """The names of the flows and parameters in the catalogue, read from ADEME's export of each
+    release as the repository ships it: names, compartments and units, never an amount."""
+
+    def test_the_names_of_each_release_are_those_its_export_holds(self):
+        import build_catalogue
+        for release, name in (("3.2", "agribalyse-catalogue"), ("4.0", "agribalyse-catalogue-4.0")):
+            with self.subTest(release=release):
+                committed = json.loads((ROOT / f"site/assets/{name}.json").read_text(encoding="utf-8"))
+                flows, parameters = build_catalogue.foreground_labels(release)
+                self.assertEqual(committed["flows"], [list(row) for row in flows])
+                self.assertEqual(committed["parameters"], [list(row) for row in parameters])
+                self.assertTrue(committed["flows"] and committed["parameters"])
+                self.assertEqual({len(row) for row in committed["flows"]}, {4})
+                self.assertEqual({row[1] for row in committed["parameters"]}, {"Input", "Calculated"})
+                for row in committed["flows"] + committed["parameters"]:
+                    for cell in row:
+                        with self.assertRaises(ValueError, msg=f"a number in {row}"):
+                            float(cell.replace(",", "."))
+        # 4.0's foods are in its reference file; its catalogue file adds the names and nothing else
+        names = json.loads((ROOT / "site/assets/agribalyse-catalogue-4.0.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(names), {"flows", "parameters"})
+
+    def test_an_export_of_4_0_that_is_not_the_recorded_file_is_not_read(self):
+        import build_catalogue
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "source").mkdir()
+            manifest = "source/agribalyse-4.0-stripped-ecoinvent-processes.json"
+            recorded = json.loads((ROOT / manifest).read_text(encoding="utf-8"))
+            recorded["stripped_csv"]["sha256"] = "0" * 64
+            (root / manifest).write_text(json.dumps(recorded))
+            (root / build_catalogue.EXPORTS["4.0"]).write_bytes((ROOT / build_catalogue.EXPORTS["4.0"]).read_bytes())
+            real, build_catalogue.ROOT = build_catalogue.ROOT, root
+            try:
+                with self.assertRaisesRegex(ValueError, "manifest"):
+                    build_catalogue.foreground_labels("4.0")
+            finally:
+                build_catalogue.ROOT = real
+
+    def test_the_catalogue_offers_flows_and_parameters_for_4_0(self):
+        script = (ROOT / "site/assets/catalogue.js").read_text(encoding="utf-8")
+        entry = re.search(r'"4\.0": \{([^}]*)\}', script)[1]
+        self.assertIn('catalogue: new URL("agribalyse-catalogue-4.0.json", here)', entry)
+        self.assertIn("inventory: true", entry)
+        self.assertNotIn("(3.2 only)", script)
+        page = (ROOT / "site/browse.md").read_text(encoding="utf-8")
+        for said in ("which only 3.2 publishes", "are those of AGRIBALYSE 3.2"):
+            self.assertNotIn(said, page)
+        self.assertIn('<option value="flows">Elementary flows</option><option value="parameters">Parameters</option>', page)
+
+
 class Intake(unittest.TestCase):
     """An issue filed with this repository's form, taken through the shared intake: the form
     has no field for dataset numbers, so the record must come out complete without one."""
@@ -491,6 +543,8 @@ class Site(unittest.TestCase):
         self.assertNotIn('data-run="', page)
         self.assertEqual(json.loads((self.out / "api/v1/last-run-4.0.json").read_text())["state"], "not read")
         self.assertNotIn("run-4-0-", self.pages["build-3.2.html"])
+        # and the catalogue of 4.0 is a file of the site
+        self.assertTrue((self.out / "assets/agribalyse-catalogue-4.0.json").is_file())
 
     def test_the_release_page_names_the_background(self):
         self.assertIn("AGRIBALYSE 3.2 is built on ecoinvent 3.9.1.", self.pages["releases/3.2.html"])
