@@ -1,15 +1,15 @@
 {
-  "about": "What each stage of an import run does, in plain words, for the page 'Import and build'. The key is the name the run gives the stage (scripts/import_run.py).",
+  "about": "What each stage of an import run does, in plain words, for the page 'Import and build' of each release. The words name no release: the run names it, in its own account. The key is the name the run gives the stage (scripts/import_run.py).",
   "steps": {
     "ADEME's export": {
       "short": "ADEME's export",
       "title": "ADEME's export, as it is shipped",
-      "text": "The repository holds ADEME's export of AGRIBALYSE 3.2 without the ecoinvent datasets it carried. The run unpacks it, compares it with the checksum recorded beside it and counts its processes. Nothing in it is changed."
+      "text": "The repository holds ADEME's export of the release without the ecoinvent datasets it carried. The run unpacks it, compares it with the checksum recorded beside it and counts its processes. Nothing in it is changed."
     },
     "Licensed files": {
       "short": "Licensed files",
       "title": "Read the licensed inputs",
-      "text": "The run reads the ecoinvent 3.9.1 and method snapshots already prepared on the licensed machine, plus the harmonised flow list. It computes a checksum for each."
+      "text": "The run reads the ecoinvent and method snapshots already prepared on the licensed machine, plus the harmonised flow list. It computes a checksum for each."
     },
     "Registry": {
       "short": "Registry",
