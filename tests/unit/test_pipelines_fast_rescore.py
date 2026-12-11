@@ -187,6 +187,56 @@ class TestLinkedSpCache:
         with pytest.raises(LinkedCacheStaleError, match="old cache format"):
             cache.load()
 
+    @pytest.mark.parametrize("version", range(1, LinkedSpCache.SCHEMA_VERSION))
+    def test_cache_written_before_the_stable_codes_is_stale(self, cache, version):
+        """A payload of any earlier version may hold the random codes of its
+        own parse; the fast path must not replay it into a package no fresh
+        build shares. Every earlier version, not only 1: another change may
+        have taken a version number before this one lands."""
+        import pickle
+
+        from transforms.linked_cache import LinkedCacheStaleError
+
+        assert LinkedSpCache.SCHEMA_VERSION >= 2
+        cache.write(ParsedSimaProCsv(db_name="agb", data=[], parameters=[]))
+        payload = pickle.loads(cache.path.read_bytes())
+        cache.path.write_bytes(pickle.dumps({**payload, "schema": version}))
+        with pytest.raises(LinkedCacheStaleError, match="old cache format"):
+            cache.load()
+
+    # max(..., 2): version 1 is always earlier, so the test fails, rather
+    # than collecting nothing, if the version is not raised.
+    @pytest.mark.parametrize("version", range(1, max(LinkedSpCache.SCHEMA_VERSION, 2)))
+    def test_cache_linked_before_the_sub_compartment_rule_is_stale(self, cache, version):
+        """A payload of any earlier version holds biosphere links resolved
+        without the exchange's sub-compartment; the fast path must not
+        score them. Every earlier version, not only 1: another change may
+        have taken a version number before this one lands."""
+        import pickle
+
+        from transforms.linked_cache import LinkedCacheStaleError
+
+        cache.write(ParsedSimaProCsv(db_name="agb", data=[], parameters=[]))
+        payload = pickle.loads(cache.path.read_bytes())
+        cache.path.write_bytes(pickle.dumps({**payload, "schema": version}))
+        with pytest.raises(LinkedCacheStaleError, match="old cache format"):
+            cache.load()
+
+    def test_a_cache_from_before_the_rebuilt_source_tags_is_stale(self, cache):
+        """Schema 1 pickles lack the source tag on rebuilt exchanges; replaying
+        one would write an empty rebuilt recipe over the package's, so it is
+        refused like any old format."""
+        import pickle
+
+        from transforms.linked_cache import LinkedCacheStaleError
+
+        sp = ParsedSimaProCsv(db_name="agb", data=[], parameters=[])
+        cache.path.write_bytes(
+            pickle.dumps({"schema": 1, "csv_stamp": cache._csv_stamp(), "sp": sp})
+        )
+        with pytest.raises(LinkedCacheStaleError, match="old cache format"):
+            cache.load()
+
     def test_truncated_pickle_raises_corrupt_error(self, cache):
         from transforms.linked_cache import LinkedCacheCorruptError
 
@@ -206,6 +256,47 @@ class TestLinkedSpCache:
         with pytest.raises(OSError):
             cache.write(ParsedSimaProCsv(db_name="agb", data=[], parameters=[]))
         assert list(cache.path.parent.glob("*.partial")) == []
+
+
+class TestLinkedSpCacheCsvRequest:
+    """The fast path replays the CSV the last ``dds-link-all`` read, also when
+    that run asked for one (``--csv``) and the fast command does not."""
+
+    @staticmethod
+    def _write_both(settings) -> None:
+        import lzma
+
+        settings.paths.agribalyse_csv.write_bytes(b"full export")
+        settings.paths.agribalyse_csv_ecoinvent_free_xz.write_bytes(lzma.compress(b"free"))
+
+    @staticmethod
+    def _sp() -> ParsedSimaProCsv:
+        return ParsedSimaProCsv(db_name="agb", data=[], parameters=[])
+
+    def test_a_cache_linked_from_the_requested_csv_replays_without_the_request(self, settings):
+        self._write_both(settings)
+        LinkedSpCache(settings=settings.with_agribalyse_csv("ecoinvent-free")).write(self._sp())
+
+        assert LinkedSpCache(settings=settings).load().db_name == "agb"
+
+    def test_a_cache_linked_under_auto_is_stale_once_the_full_export_appears(self, settings):
+        from transforms.linked_cache import LinkedCacheStaleError
+
+        settings.paths.agribalyse_csv_ecoinvent_free_xz.write_bytes(b"free")
+        LinkedSpCache(settings=settings).write(self._sp())
+        settings.paths.agribalyse_csv.write_bytes(b"full export")
+
+        with pytest.raises(LinkedCacheStaleError, match="different source CSV"):
+            LinkedSpCache(settings=settings).load()
+
+    def test_asking_for_another_csv_than_the_cache_holds_is_stale(self, settings):
+        from transforms.linked_cache import LinkedCacheStaleError
+
+        self._write_both(settings)
+        LinkedSpCache(settings=settings.with_agribalyse_csv("ecoinvent-free")).write(self._sp())
+
+        with pytest.raises(LinkedCacheStaleError, match="different source CSV"):
+            LinkedSpCache(settings=settings.with_agribalyse_csv("full")).load()
 
 
 class TestFastRescorePipeline:

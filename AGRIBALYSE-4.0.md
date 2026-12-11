@@ -9,7 +9,7 @@ This page holds what is specific to 4.0. Installation, the command list and the 
 | Select it with | nothing (4.0 is the default), or `--agribalyse-version 4.0` |
 | ecoinvent | 3.11 cutoff, your own licence |
 | Inventories in git | `source/AGB40_ecoinvent_free.CSV.xz` |
-| Reference | the 4.0 results computed by EVEA in SimaPro. Not in the repository: the Δ view of the dashboard needs `source/Impacts AGB40 final.xlsx` |
+| Reference | ADEME's published 4.0 results by food, `source/AGRIBALYSE4.0_reference_synthese_raw.parquet`, which `dds-backtest` compares with. The Δ vs EVEA view of the dashboard is built from the results by product computed by EVEA in SimaPro, `source/Impacts AGB40 final.xlsx` (2,452 foods, export of 20 October 2026) |
 | Run folders | `registry/4.0/`, `cache/4.0/`, `dashboard/4.0/`, `unlinked/4.0/`, `to_review/4.0/`, `bw_package/4.0/` |
 | Brightway project of the export | `agribalyse-4.0-ef31` |
 
@@ -33,11 +33,12 @@ uv run python -m http.server 8000 --directory dashboard
 
 Then open `http://localhost:8000/4.0/backtest_dashboard.html`.
 The dashboard has two data views, **Emissions** (absolute EF v3.1 scores per kg product) and **Δ vs EVEA 4.0** (our scores against EVEA's 4.0 results), plus a **Distributions** tab.
-The Δ view stays empty without EVEA's results sheet; the Emissions view needs nothing else.
+Both views are built from a clone alone: EVEA's results sheet ships in `source/`.
 `uv run dds-build-product-reasons` adds LLM notes to the outlier cells (optional).
 
 ## What is in the repository, and what is rebuilt on your machine
 
+- `source/AGRIBALYSE4.0_reference_synthese_raw.parquet` holds ADEME's published results by food: the sheet "Synthese 4.0" of `AGB 4.0 Tableur Produits Alimentaires.xlsx` (sha256 `f2df009801de2dd278ff75c98b036df533d987f960e999b7a77a55734985a79d`), every cell kept as text, 2,452 foods with the 16 EF 3.1 indicators and the three parts of climate change, and no single score. Source: ADEME, AGRIBALYSE 4.0, released 2 December 2026, [doi:10.57745/8DDAKF](https://doi.org/10.57745/8DDAKF), [Licence Ouverte / Etalab 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence). Its columns differ from the 3.2 sheet (no season code, no single score), so each release names its own layout in `src/config/releases.py`, and the backtest refuses a sheet whose indicators are not where the release says.
 - `source/AGB40_ecoinvent_free.CSV.xz` holds the AGRIBALYSE 4.0 inventories (19,118 process blocks). Every block that is a copy of an ecoinvent dataset, or ADEME's adaptation of one, has been removed from it (3,054 blocks).
 - The copies are linked to the datasets of your own ecoinvent 3.11.
 - ADEME's adapted datasets are rebuilt at link time from your ecoinvent and `source/agribalyse-4.0-adapted-processes.json`, which holds ADEME's changes only (what was removed, drawn from another provider, or added) and no ecoinvent amount.
@@ -74,7 +75,7 @@ Known gaps of this release:
 
 AGRIBALYSE 4.0 has 904 SimaPro parameter names across 15,092 processes, packaging and retail transport included. They are edited with `dds-set-parameter`, see [Changing parameters](IMPORT.md#changing-parameters-no-simapro-required) in the import reference. Process codes are the SimaPro identifiers (`AGRIBALU…`), listed in `registry/4.0/activity_catalog.parquet`. Example: `uv run dds-set-parameter Packaging_Weight 0.03 --product AGRIBALU000000003110412` (stuffed green olives, at supermarket).
 
-For structural edits, re-export from SimaPro to `source/AGB40_WO_EI.CSV` (it then takes precedence over the shipped archive), then `uv run dds-reset`, `dds-link-all`, `dds-backtest`. A new ADEME/EVEA export also needs the deletion artifacts re-derived, see [BOOTSTRAP.md](BOOTSTRAP.md#agribalyse-40-maintainer-side).
+For structural edits, re-export from SimaPro to `source/AGB40_WO_EI.CSV` (it then takes precedence over the shipped archive; `dds-link-all --csv ecoinvent-free` reads the archive although it is there), then `uv run dds-link-all`, `dds-backtest`. The CSV parse cache records a hash of the file it was parsed from, so the new export is parsed again. A new ADEME/EVEA export also needs the deletion artifacts re-derived, see [BOOTSTRAP.md](BOOTSTRAP.md#agribalyse-40-maintainer-side).
 
 ## Use AGRIBALYSE 4.0 in Activity Browser
 
@@ -108,7 +109,8 @@ uv run dds-build-bw-package        # writes bw_package/4.0/ and parity-checks it
 
 ### 2. Import it from your Activity Browser environment
 
-Run the importer with the Python that has AB or Brightway installed. It writes into your Brightway data directory with your `bw2data`, so nothing here is pinned; both generations work (legacy `bw2data` 3.x as in `activity-browser` 2.11, and `bw2data` 4.x / bw2.5).
+Run the importer with the Python that has AB or Brightway installed. It writes into your Brightway data directory with your `bw2data`, and installs nothing itself; both generations work (legacy `bw2data` 3.x as in `activity-browser` 2.11, and `bw2data` 4.x / bw2.5).
+In a plain virtualenv with legacy `bw2data` 3.x, run `pip install "numpy<2" "pyarrow<26"` first: that `bw2data` needs NumPy 1, and pyarrow 26 needs NumPy 2 without declaring it. With `bw2data` 4.x, `pip install pyarrow` is enough.
 
 ```bash
 conda activate <your-activity-browser-env>
@@ -134,6 +136,7 @@ A `.env` file next to the script with `BW_PROJECT` or `BRIGHTWAY2_DIR` is read t
 ### If something goes wrong
 
 - `no parquet engine is installed`: run `conda install pyarrow` (or `pip install pyarrow`) in the same environment as AB, then retry.
+- `a parquet engine is installed ... but cannot be imported`: the printed import error says why. If it is pyarrow asking for NumPy 2 next to legacy `bw2data` 3.x, install `"pyarrow<26"` in the same environment and retry.
 - `bw2io X cannot run next to bw2data Y`: your environment has bw2data 4 with an old bw2io. Run the printed `pip install -U "bw2io>=0.9.3"` and retry. The importer checks this before opening the project, so nothing is half-written.
 - `project already has database(s)`: add `--overwrite`, or choose another `--project`.
 - Parity fails: the export and the environment disagree. Rebuild `bw_package/4.0/` after `dds-link-all` and import again; do not hand-edit the export.

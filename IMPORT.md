@@ -23,13 +23,13 @@ One codebase runs two releases:
 | Guide | [AGRIBALYSE-3.2.md](AGRIBALYSE-3.2.md) | [AGRIBALYSE-4.0.md](AGRIBALYSE-4.0.md) |
 | ecoinvent you need | 3.9.1 cutoff | 3.11 cutoff |
 | Inventories in git | `source/AGB32_ecoinvent_free.CSV.xz` | `source/AGB40_ecoinvent_free.CSV.xz` |
-| Scores compared with | ADEME's published 3.2 scores | EVEA's SimaPro results for 4.0 |
+| Scores compared with | ADEME's published 3.2 scores | ADEME's published 4.0 scores (and EVEA's SimaPro results) |
 | Run folders | `registry/3.2/`, `dashboard/3.2/`, ... | `registry/4.0/`, `dashboard/4.0/`, ... |
 
 Each guide says what ships for that release, how close the scores are, and the steps to run it.
 A clone plus the matching ecoinvent licence is enough for either: no file has to be requested from ADEME.
 
-No ecoinvent data ships in git. The Agribalyse archives have every copied or adapted ecoinvent dataset removed; the pipeline rebuilds them at link time from your own ecoinvent. The ecoinvent-derived files it writes under `source/` and `registry/` are gitignored and blocked by a pre-commit guard. See [BOOTSTRAP.md](BOOTSTRAP.md).
+No ecoinvent data ships in git. The Agribalyse archives have every copied or adapted ecoinvent dataset removed; the pipeline rebuilds them at link time from your own ecoinvent. The ecoinvent-derived files it writes under `source/` and `registry/` are gitignored, and the pre-commit guard refuses those holding amounts, CFs or the dataset list. See [BOOTSTRAP.md](BOOTSTRAP.md).
 
 ## Choosing the release
 
@@ -50,7 +50,8 @@ The two releases never share a run folder, so one clone holds the registry, cach
 - Python 3.11+ and [uv](https://docs.astral.sh/uv/).
 - Network access once, for `dds-fetch-harmonised-flows` (46 MB from Zenodo).
 - An ecoinvent licence covering the version of your release. Credentials go in `.env` as `ECOINVENT_USERNAME` and `ECOINVENT_PASSWORD`; `dds-bootstrap-ecoinvent` does the rest once per clone and per release: see [BOOTSTRAP.md](BOOTSTRAP.md).
-- The `pardiso` extra. Every scoring command defaults to `--solver pardiso` and falls back to scipy with a warning when pypardiso is missing. scipy takes close to an hour per factorisation of the full matrix (pardiso: seconds) and rejects some matrix variants as "exactly singular".
+- The `pardiso` extra, for speed. Every scoring command defaults to `--solver pardiso` and falls back to scipy with a warning when pypardiso is missing. scipy gives the same scores and takes minutes per factorisation of the full matrix (pardiso: seconds).
+- Apple Silicon: pypardiso needs Intel's `mkl`, published for Linux and Windows on x86_64 only. The `pardiso` extra installs nothing on other machines, so the commands below work unchanged and scoring runs on scipy.
 - Optional: the `claude` binary, or `ANTHROPIC_API_KEY` with `--use-api`, for the two LLM commands.
 
 ## Install
@@ -96,10 +97,10 @@ flowchart LR
 | `dds-build-biosphere-catalog` | Emit `registry/<version>/biosphere_catalog.parquet` from the biosphere snapshots and `ef_flows.parquet`. |
 | `dds-build-ecoinvent-catalog` | Emit `registry/<version>/ecoinvent_catalog.parquet` from the activities snapshot. |
 | `dds-build-method-cfs-registry` | Emit the per-method CF parquets under `registry/<version>/method_cfs/`. `dds-link-all` rebuilds them too. |
-| `dds-link-all` | Import the CSV, apply transforms, match biosphere and technosphere, write the scoring package and `dashboard/<version>/run_report.json`. |
+| `dds-link-all` | Import the CSV, apply transforms, match biosphere and technosphere, write the scoring package and `dashboard/<version>/run_report.json`, and the characterization audit receipt `dashboard/<version>/characterization_audit.json`. Only a passing audit emits a package. If the headline climate method is missing or no emitted core gas is recognised, the audit receipt records the reason and `run_report.json` keeps pointing at the last package. |
 | `dds-run-end-to-end` | Link, then score a small product sample. Quick smoke. |
-| `dds-backtest` | Score every mapped product and compare with ADEME's published 3.2 reference scores. Writes `dashboard/<version>/backtest/*.parquet` and `dashboard/<version>/backtest_pass1.csv`. |
-| `dds-build-score-views` | 4.0 only. Write `dashboard/<version>/emissions.csv`, `dashboard/<version>/cross_version.csv`, and `dashboard/<version>/vs_evea.csv` (the last only when the EVEA xlsx is present). |
+| `dds-backtest` | Score every mapped product and compare with ADEME's published reference scores of the selected release (3.2 or 4.0). Writes `dashboard/<version>/backtest/*.parquet` and `dashboard/<version>/backtest_pass1.csv`. |
+| `dds-build-score-views` | 4.0 only. Write `dashboard/<version>/emissions.csv`, `dashboard/<version>/cross_version.csv`, and `dashboard/<version>/vs_evea.csv` (against EVEA's results sheet, `source/Impacts AGB40 final.xlsx`). |
 | `dds-build-flow-decomp` | Write per-product flow-decomposition JSONs to `dashboard/<version>/decomp/` for the drill-down panel. |
 | `dds-build-product-reasons` | LLM outlier notes into `dashboard/<version>/product_reasons.json` for cell tooltips. Optional. |
 | `dds-audit-evea-collisions` | 4.0 only. Needs the export with ecoinvent background, which only ADEME and EVEA hold: list entries of EVEA's SimaPro library whose name and ecoinvent identity disagree (`source/AGB40_W_EI.CSV`), measure each on every product, write `to_review/<version>/evea_name_collisions.csv` and measured notes into `dashboard/<version>/product_reasons.json`. |
@@ -111,7 +112,7 @@ flowchart LR
 | `dds-llm-suggest-mappings` | Ask an LLM to resolve residual unlinked biosphere flows. Accepted picks are appended to `source/agribalyse-<version>-biosphere-residuals-llm-reviewed.xlsx`. |
 | `dds-strip-ecoinvent` | Maintainer side: write the ecoinvent-free archive under `source/` and its manifest from ADEME's full export. |
 | `dds-derive-adaptations` | Maintainer side: write the recipes of ADEME's adapted datasets, without ecoinvent amounts. |
-| `dds-reset` | Delete `cache/<version>/scoring_packages/`, the CSV parse cache, the linked cache and `source/agribalyse-<version>-parameter-overrides.csv` so the next link re-parses the CSV. `--keep-overrides`. |
+| `dds-reset` | Delete `cache/<version>/scoring_packages/`, the CSV parse cache, the linked cache with the record of its `--csv`, and `source/agribalyse-<version>-parameter-overrides.csv` so the next link re-parses the CSV. `--keep-overrides`. |
 | `dds-build-skeleton` | Extract an AGB-only skeleton (ecoinvent columns zeroed) from a cached scoring package. |
 | `dds-build-bw-package` | Export `bw_package/<version>/`: bw_processing datapackages plus a standalone importer for Brightway / Activity Browser. Needs the `bw` extra. See [Activity Browser](AGRIBALYSE-4.0.md#use-agribalyse-40-in-activity-browser). |
 | `dds-set-parameter` | Override one SimaPro input parameter (`--product <code>` or `--all-products`), then relink and backtest. `--fast`, `--no-rescore`. See [Changing parameters](#changing-parameters-no-simapro-required). |
@@ -122,6 +123,7 @@ flowchart LR
 Useful flags:
 
 - `dds-link-all --no-llm` disables the LLM and curated-synonym tiers.
+- `dds-link-all --csv ecoinvent-free` reads the shipped archive although ADEME's full export is in `source/`; `--csv full` requires the full export; `--csv auto` (the default) takes the full export when it is there. `dds-run-end-to-end` takes the same `--csv`. Commands without it follow the last link's choice of the same release.
 - `dds-backtest --workers 6` is the usual full run.
 - `dds-run-end-to-end --skip-linking` reuses the last link.
 - `dds-decompose-score --database agribalyse-4.0 --code <code> --method climate --top-n 15`; add `--inventory` for uncharacterised flows.
@@ -177,8 +179,13 @@ What differs between the releases in code is in one place, `src/config/releases.
 
 ## Licence
 
-Code is MIT, as declared in `pyproject.toml`. `source/biosphere3-flows.json` holds ecoinvent's elementary-flow
+Code: MIT ([LICENSE](LICENSE)). `source/biosphere3-flows.json` holds ecoinvent's elementary-flow
 list from the ecoinvent Data Glossary, available under the
 [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). All other ecoinvent
-data is licensed under the ecoinvent EULA and never ships in this repository; regenerated files stay
-local: see [BOOTSTRAP.md](BOOTSTRAP.md).
+data is licensed under the ecoinvent EULA and never ships in this repo; regenerated files stay
+local. See [BOOTSTRAP.md](BOOTSTRAP.md).
+
+Agribalyse 3.2 is published by ADEME under the Etalab Open Licence 2.0; the shipped CSVs are ADEME's
+exports without their embedded ecoinvent datasets. The flow list fetched by
+`dds-fetch-harmonised-flows` is Brightway Flows 1.1.0,
+[doi:10.5281/zenodo.23554066](https://doi.org/10.5281/zenodo.23554066), under ODbL.

@@ -50,7 +50,18 @@ class LinkedSpCache:
 
     # Bump when the pickled payload's expected shape changes so old caches
     # fail loudly instead of mis-replaying.
-    SCHEMA_VERSION: ClassVar[int] = 1
+    # 2: the codes of products, allocated processes and identifier-less
+    # processes are derived from content (``StableCodeAssigner``). A cache of
+    # an earlier version holds the random codes of its own parse; replayed, it
+    # would write a package whose ids no fresh build shares.
+    # 3: a biosphere target named without a code is linked in the
+    # exchange's own sub-compartment (``pick_for_sub_compartment``). A cache
+    # of an earlier version holds the links of the old resolution; replayed,
+    # the fast path would score them.
+    # 4: the exchanges of the processes rebuilt from ecoinvent carry their
+    # source (``RebuiltRecipe.ATTRIBUTE``). Replayed, a cache of an earlier
+    # version would write an empty recipe over the package's good one.
+    SCHEMA_VERSION: ClassVar[int] = 4
 
     @property
     def _log(self) -> Any:
@@ -78,6 +89,7 @@ class LinkedSpCache:
                 os.replace(partial, self.path)
             finally:
                 partial.unlink(missing_ok=True)
+        AgribalyseCsvSource(settings=self.settings).record_request()
 
     def load(self) -> Any:
         if not self.path.exists():
@@ -99,11 +111,16 @@ class LinkedSpCache:
             raise LinkedCacheStaleError(
                 f"{self.path} uses an old cache format — rerun dds-link-all to regenerate it."
             )
-        if payload.get("csv_stamp") != self._csv_stamp():
+        # A command that asks for no CSV (``dds-set-parameter --fast``) checks
+        # the one the last ``dds-link-all`` asked for (``AgribalyseCsvSource``),
+        # so a link with ``--csv ecoinvent-free`` replays while the full export
+        # stays in ``source/``.
+        expected = self._csv_stamp()
+        if payload.get("csv_stamp") != expected:
             raise LinkedCacheStaleError(
                 f"{self.path} was built from a different source CSV "
                 f"or other adapted recipes ({payload.get('csv_stamp')}; this run reads "
-                f"{self._csv_stamp()}: variant, file, size, content hash) — rerun "
+                f"{expected}: variant, file, size, content hash) — rerun "
                 f"dds-link-all to regenerate it."
             )
         return payload["sp"]
