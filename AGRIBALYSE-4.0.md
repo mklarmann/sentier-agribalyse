@@ -63,11 +63,24 @@ Measured on 2,436 products against the AGRIBALYSE 4.0 results computed by EVEA i
 | Eutrophication, freshwater | 88.3 % | 96.4 % |
 | Energy resources | 89.8 % | 97.7 % |
 
-Water use, the toxicity indicators, ozone depletion, acidification and mineral resources differ more: the characterisation factors here are the EF v3.1 ones as implemented for ecoinvent, not SimaPro's adapted table, and water use is built differently.
+Against ADEME's published results (2,452 foods, build of 11 December 2026), these shares are within 5 %:
+
+| Indicator | Products within 5 % |
+|---|---|
+| Resource use, minerals and metals | 99.1 % |
+| Human toxicity, non-carcinogenic | 98.5 % |
+| Ecotoxicity, freshwater | 95.4 % |
+| Water use | 94.4 % |
+| Acidification | 85.3 % |
+| Human toxicity, carcinogenic | 83.9 % |
+| Ozone depletion | 63.8 % |
+
+The characterisation factors are the EF v3.1 ones as implemented for ecoinvent, without those that SimaPro's adapted method does not list. Water use is scored per exchange, as SimaPro does.
 
 Known gaps of this release:
 
 - Eight adapted datasets are not rebuilt (`not_rebuilt` in `source/agribalyse-4.0-adapted-processes.json`): three background datasets of the maple syrup inventories, polylactide granulate and scrap steel to inert landfill (ecoinvent 3.11 no longer has their source), the French dairy wastewater treatment, a trellis system and a mustard proxy. Their consumers are listed in `unlinked/4.0/technosphere_unlinked.json` after a run (about 70 inputs out of 180,000).
+- Water use of dairy products, butter and veal is 5 to 35 % above the reference, because the French dairy wastewater treatment is not rebuilt.
 - Coconut and persimmon are about 5 to 7 % below the reference on climate change. Not explained yet.
 - Datasets held by ADEME as aggregated inventories are rebuilt as unit processes in your ecoinvent, from ADEME's description of what was changed.
 
