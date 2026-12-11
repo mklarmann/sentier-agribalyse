@@ -2,6 +2,10 @@
 
 ADEME released AGRIBALYSE 4.0 on 2 December 2026. It is built on ecoinvent 3.11. The import reads it since 3 December: ADEME's export of the inventory ships in the repository without the ecoinvent datasets it carried, so a clone and an ecoinvent 3.11 licence are enough. We ran the import of 4.0 on ecoinvent 3.11 using two source files, as for 3.2. The climate check asks what it asks of 3.2: whether at least 99% of comparable foods fall within 5% of ADEME’s published result.
 
+<p><a class="button" href="https://github.com/mklarmann/sentier-agribalyse/releases/download/agribalyse-4.0-review-2026-12-11/agribalyse-4.0-foreground-exchanges.csv.gz">Download the 4.0 inventory (CSV)</a> <a class="button" href="https://github.com/mklarmann/sentier-agribalyse/releases/download/agribalyse-4.0-review-2026-12-11/agribalyse-4.0-row-names.csv.gz">Row names (CSV)</a> <a class="button" href="https://github.com/mklarmann/sentier-agribalyse/releases/download/agribalyse-4.0-review-2026-12-11/food-comparison-4.0.csv">Results beside ADEME's (CSV)</a></p>
+
+Stripped: no ecoinvent amounts in these files. [What the files hold](#download-and-reproduce-the-inventories).
+
 <!-- source comparison 4.0 -->
 
 | AGRIBALYSE 4.0 input | Foods within 5% of ADEME | Outside tolerance | 99% target |

@@ -2,6 +2,10 @@
 
 We ran the same AGRIBALYSE 3.2 import on ecoinvent 3.9.1 using two source files. The climate check asks whether at least 99% of comparable foods fall within 5% of ADEME’s published result.
 
+<p><a class="button" href="https://github.com/mklarmann/sentier-agribalyse/releases/download/agribalyse-4.0-review-2026-12-11/agribalyse-3.2-foreground-exchanges.csv.gz">Download the 3.2 inventory (CSV)</a> <a class="button" href="https://github.com/mklarmann/sentier-agribalyse/releases/download/agribalyse-4.0-review-2026-12-11/agribalyse-3.2-row-names.csv.gz">Row names (CSV)</a></p>
+
+Stripped: no ecoinvent amounts in these files. [What the files hold](#download-and-reproduce-the-inventories).
+
 <!-- source comparison -->
 
 | AGRIBALYSE 3.2 input | Foods within 5% of ADEME | Outside tolerance | 99% target |
