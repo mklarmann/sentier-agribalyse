@@ -4,7 +4,7 @@ The site is built from the records, not written by hand: one page per finding an
 
 ```sh
 uv run --frozen scripts/inventory_quality.py --check
-uv run --no-project --python 3.12 --with markdown==3.7 --with 'sentier-diagnostics @ git+https://github.com/sentier-dev/sentier-diagnostics@4fa50c94cd364abf40503cbc43b6656609d2375a' python scripts/build_site.py --last-run site/licensed-run.json --offline --out _site
+uv run --no-project --python 3.12 --with markdown==3.7 --with 'sentier-diagnostics @ git+https://github.com/sentier-dev/sentier-diagnostics@4fa50c94cd364abf40503cbc43b6656609d2375a' python scripts/build_releases_site.py --last-run site/licensed-run.json --last-run-of 4.0=site/licensed-run-4.0.json --offline --out _site
 uv run --no-project --python 3.12 python scripts/check_site.py _site
 python3 -m http.server 8765 --bind 127.0.0.1 --directory _site
 ```
@@ -26,6 +26,8 @@ uv run --frozen --with markdown==3.7 --with 'sentier-diagnostics @ git+https://g
   --integrated "$BUILDS/fb-review-nov18-adapter" --out .local/counts.json --local-explorer
 python3 -m http.server 63245 --bind 127.0.0.1 --directory .local/review-explorer
 ```
+
+The 4.0 comparison is made by `scripts/compare_40_builds.py` from two licensed builds, and `scripts/build_releases_site.py` adds its page (`site/comparison-4.0.json`). `scripts/foreground/strip_foreground.py` writes the downloadable foreground of a build.
 
 Open [Comparison with food-level results](http://127.0.0.1:63245/site/before-after.html#sd.step=water) to review the food matrix under the normal Build navigation. The standalone `.local/review-explorer/index.html` also opens directly from disk.
 

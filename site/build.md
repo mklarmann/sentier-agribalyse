@@ -19,13 +19,17 @@ The import and build of the previous release are on [AGRIBALYSE 3.2](build-3.2.m
 
 The repository holds `source/AGB40_ecoinvent_free.CSV.xz`: ADEME's SimaPro export of 20 October 2026, prepared by EVEA, with EVEA's corrections of November applied, and without the 3,054 of its 22,172 processes that copy or adapt an ecoinvent dataset. The import rebuilds the adapted ones from your own ecoinvent 3.11 and from recipes that hold only ADEME's changes, never an ecoinvent amount; nine have no recipe yet.
 
-The replay below follows that export through the one stage that needs no licence. The five others run on a licensed machine; the table above gives the totals of the two builds that ran them.
+The replay below is the full build of 11 December 2026: all six stages, on a licensed machine and from an empty cache. It uses the distributable source and includes the changes now in review. The climate result is the same as on 3 December. “Compare results” below shows every food beside ADEME's result.
 
 <!-- generated: last-run 4.0 -->
 
 ## Download and reproduce the inventories
 
-Nothing of 4.0 to download here yet. As far as ADEME's terms allow, the rebuild kit, the patched foreground exchanges and ADEME's and the rebuilt results side by side will be offered here, as they are for [3.2](build-3.2.md#download-and-reproduce-the-inventories).
+[Download the foreground exchanges (compressed CSV)](https://github.com/mklarmann/sentier-agribalyse/releases/download/agribalyse-4.0-review-2026-12-11/agribalyse-4.0-foreground-exchanges.csv.gz) · [Download the names of its rows (compressed CSV)](https://github.com/mklarmann/sentier-agribalyse/releases/download/agribalyse-4.0-review-2026-12-11/agribalyse-4.0-row-names.csv.gz) · [Download ADEME and rebuilt results side by side (CSV)](https://github.com/mklarmann/sentier-agribalyse/releases/download/agribalyse-4.0-review-2026-12-11/food-comparison-4.0.csv)
+
+The first file holds 20,220 AGRIBALYSE processes as the import links them, with 393,443 exchanges. The second gives the product or elementary flow behind each `row_id`. Nothing in them comes from the ecoinvent background: every ecoinvent dataset is left out, and so are 353 AGRIBALYSE datasets that hold ecoinvent amounts. To calculate results, run the import below with your own ecoinvent 3.11 licence. It rebuilds what is left out.
+
+The names of ecoinvent products and flows are from the [ecoinvent Data Glossary](https://glossary.ecoinvent.org), under the Open Database License.
 
 ADEME's results by food are in the repository: `source/AGRIBALYSE4.0_reference_synthese_raw.parquet`, the sheet “Synthese 4.0” of ADEME's food workbook, every cell as published. Source: ADEME, AGRIBALYSE 4.0, last updated 2 December 2026, [Licence Ouverte / Etalab Open Licence 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence).
 
@@ -63,7 +67,7 @@ uv run dds-fetch-harmonised-flows
 | 3. Registry | `dds-build-registry` and the four builders after it put every mapping, flow list and factor table under `source/` into one registry. Every later stage reads the registry. | The files of stage 2 |
 | 4. Link | `dds-link-all` reads ADEME's export, applies the curated mappings, rebuilds the datasets ADEME adapted from ecoinvent, and resolves supplier and elementary-flow links. It writes the linked system and a report of the run. | The registry |
 | 5. Score | `dds-backtest` scores every mapped product with the 19 headline EF 3.1 methods and compares each score with ADEME's results of 4.0, which the repository holds. `dds-compare-cfs` and `dds-build-flow-decomp` write the data of the dashboard, which shows each score beside ADEME's. | The linked system |
-| 6. Export | `dds-build-bw-package` writes a local Brightway package. `dds-build-skeleton` strips the licensed columns from a separate scoring package. The run refills it and compares its matrices and scores with the original. | The linked system |
+| 6. Export | `dds-build-bw-package` writes a local Brightway package. `scripts/foreground/strip_foreground.py` writes the foreground without any column that holds ecoinvent amounts, and checks that the file and the columns left out give the original matrices. `dds-build-skeleton` does not write a package of 4.0 yet: it refuses, because the datasets rebuilt from ecoinvent have no refill recipe. | The linked system |
 
 Keep what the build was made from beside it: the release, the hashes of the source files, the background version, the method source, the mappings and any parameter overrides. [How builds are checked](../community/build-validation.md) says what the checks on a build cover and what they do not.
 

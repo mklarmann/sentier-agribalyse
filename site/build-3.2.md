@@ -25,6 +25,8 @@ The replay below follows the **distributable source** through all six stages. Se
 
 The kit contains the 17,966-process source export, the patched foreground and the expected food scores. Extract it and follow `README.txt` to reconnect your own ecoinvent 3.9.1 cut-off background. The second download contains the linked foreground exchanges after patching. Its rows identify the AGRIBALYSE process, the product or elementary-flow row and the signed matrix coefficient. The row identifiers match the locally rebuilt scoring package.
 
+**Current import, 11 December 2026:** [foreground exchanges (compressed CSV)](https://github.com/mklarmann/sentier-agribalyse/releases/download/agribalyse-4.0-review-2026-12-11/agribalyse-3.2-foreground-exchanges.csv.gz) · [names of its rows (compressed CSV)](https://github.com/mklarmann/sentier-agribalyse/releases/download/agribalyse-4.0-review-2026-12-11/agribalyse-3.2-row-names.csv.gz). This file holds 18,937 processes and leaves out every dataset that holds ecoinvent amounts. The rebuild kit above belongs to the build of November.
+
 [Download ADEME and patched results side by side (CSV)](https://github.com/mklarmann/sentier-agribalyse/releases/download/agribalyse-3.2-review-2026-11-19/food-comparison.csv). ADEME's values in it: source ADEME, AGRIBALYSE 3.2 food spreadsheet, last updated 21 August 2025, [Licence Ouverte / Etalab Open Licence 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence).
 
 ## What you need

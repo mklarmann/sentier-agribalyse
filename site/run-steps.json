@@ -29,7 +29,7 @@
     "Export": {
       "short": "Export",
       "title": "Export, strip and refill",
-      "text": "The run creates a local Brightway package, strips licensed columns from the scoring package, and checks the refilled matrices and impact scores against the original."
+      "text": "The run creates a local Brightway package, strips licensed columns from the scoring package, and checks that the refilled matrices equal the original."
     }
   }
 }
