@@ -1,6 +1,6 @@
-# Lessons from the BAFU/UVEK workspace
+# Lessons from the BAFU workspace
 
-These are engineering lessons from lci-bafu-catalog and the BAFU/UVEK workspace, and how each applies to the import of AGRIBALYSE. They are not findings about ADEME's data: a finding needs a named release, an observation and a measurement on ADEME's files that a second person can repeat, and has its own record. A problem of the import or of a method belongs to the code that introduced it.
+These are engineering lessons from lci-bafu-catalog and the BAFU workspace, and how each applies to the import of AGRIBALYSE. They are not findings about ADEME's data: a finding needs a named release, an observation and a measurement on ADEME's files that a second person can repeat, and has its own record. A problem of the import or of a method belongs to the code that introduced it.
 
 ## Current review
 

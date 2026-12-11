@@ -12,7 +12,7 @@ The public site is built from the records here. [Contribute](../site/take-part.m
 | `recommendations/tracker.json` | what was recommended to ADEME, and what ADEME answered |
 | `templates/` | a template for each kind of record, for a run summary and for a build audit |
 | [`build-validation.md`](build-validation.md), [`application-and-testing.md`](application-and-testing.md) | what the checks on a build cover, and how a contribution is applied and compared |
-| [`lessons-from-bafu.md`](lessons-from-bafu.md) | engineering lessons from the BAFU/UVEK workspace and how they apply here |
+| [`lessons-from-bafu.md`](lessons-from-bafu.md) | engineering lessons from the BAFU workspace and how they apply here |
 | `tests/` | the tests of the records, the forms and the site |
 
 ```sh

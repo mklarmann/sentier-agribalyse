@@ -10,4 +10,4 @@ To open a new case, [describe the observation and how to check it](take-part.md#
 
 Under [Build](build.md), open **Comparison** and choose a case to see its evidence alongside the results for the whole build.
 
-For corrections ADEME has already documented, including the packaging of seven foods, see [earlier reports and release notes](earlier-reports.md).
+For what ADEME corrected in 4.0, and for differences we have already traced, see [known points](known-points.md).

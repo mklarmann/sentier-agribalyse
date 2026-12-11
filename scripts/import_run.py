@@ -2,13 +2,12 @@
 
 The import has six stages. One needs nothing but the repository: reading ADEME's export as it
 is shipped, without the ecoinvent datasets it carried. The other five need an ecoinvent
-licence (3.9.1 for AGRIBALYSE 3.2, 3.11 for 4.0) and run on a licensed machine only. This
+licence (3.11 for AGRIBALYSE 4.0) and run on a licensed machine only. This
 script runs the first for real and names the others as "not run here", with the reason. It
 writes the run's own account (run.json, format sentier/run/1), which the release's page
 "Import and build" shows step by step.
 
-    python3 scripts/import_run.py --out run.json                    # AGRIBALYSE 3.2
-    python3 scripts/import_run.py --release 4.0 --out run.json      # AGRIBALYSE 4.0
+    python3 scripts/import_run.py --out run.json
 
 Every line a step prints begins with the step's name in brackets; the page files the lines
 under the steps by that. Standard library only, so that it runs before anything is installed.
@@ -29,21 +28,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from runrecord import summary  # noqa: E402
 
 # Each release: ADEME's export as it is shipped, the manifest of what was taken out of it, and
-# the ecoinvent release the licensed stages need. 3.2 stays the default, so that a caller that
-# names no release gets the run it always got.
+# the ecoinvent release the licensed stages need.
 RELEASES = {
-    "3.2": {
-        "export": "source/AGB32_ecoinvent_free.CSV.xz",
-        "manifest": "source/agribalyse-3.2-stripped-ecoinvent-processes.json",
-        "background": "ecoinvent 3.9.1",
-    },
     "4.0": {
         "export": "source/AGB40_ecoinvent_free.CSV.xz",
         "manifest": "source/agribalyse-4.0-stripped-ecoinvent-processes.json",
         "background": "ecoinvent 3.11",
     },
 }
-DEFAULT = "3.2"
+DEFAULT = "4.0"
 EXPORT = RELEASES[DEFAULT]["export"]
 MANIFEST = RELEASES[DEFAULT]["manifest"]
 FIRST = "ADEME's export"

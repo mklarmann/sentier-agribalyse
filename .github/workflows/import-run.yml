@@ -1,15 +1,13 @@
 name: Import run
 
-# Runs, for each release, the stage of the import that needs nothing but this repository:
+# Runs the stage of the import that needs nothing but this repository:
 # ADEME's export, as it is shipped without the ecoinvent datasets it carried, is unpacked,
 # compared with the checksum recorded beside it, and its processes are counted. The five later
-# stages need an ecoinvent licence (3.9.1 for AGRIBALYSE 3.2, 3.11 for 4.0); the run names them
+# stages need an ecoinvent 3.11 licence; the run names them
 # as "not run here" and runs none of them.
 #
-# Each release is a job of its own and keeps its own account (run.json) and every line it
-# printed (transcript.json), in an artifact of its own: AGRIBALYSE 3.2 in "import-run-results",
-# the artifact that "run" in site/config.json names, and 4.0 in "import-run-results-4.0", which
-# a page reads with <!-- generated: last-run 4.0 -->. The site shows the last run of each from
+# The run keeps its own account (run.json) and every line it printed (transcript.json) in the
+# artifact that "run" in site/config.json names. The site can show the last run from
 # those two files, step by step, whether it worked or not (scripts/last_run.py). They hold
 # counts, sizes and checksums; no value of an export and nothing of ecoinvent. Once a month the
 # run repeats by itself, so that this record is never older than GitHub keeps it (90 days).
@@ -18,8 +16,6 @@ on:
   push:
     branches: [main]
     paths:
-      - "source/AGB32_ecoinvent_free.CSV.xz"
-      - "source/agribalyse-3.2-stripped-ecoinvent-processes.json"
       - "source/AGB40_ecoinvent_free.CSV.xz"
       - "source/agribalyse-4.0-stripped-ecoinvent-processes.json"
       - "scripts/import_run.py"
@@ -46,8 +42,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - release: "3.2"
-            artifact: import-run-results
           - release: "4.0"
             artifact: import-run-results-4.0
     env:

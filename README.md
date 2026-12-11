@@ -36,7 +36,7 @@ Reuse the existing MappingRegistry, parameter overrides, dangling-edge auditor, 
 
 ## Shared lessons from the BAFU workspace
 
-[Lessons from the BAFU/UVEK workspace](community/lessons-from-bafu.md) brings relevant lci-bafu-catalog lessons into AGRIBALYSE:
+[Lessons from the BAFU workspace](community/lessons-from-bafu.md) brings relevant lci-bafu-catalog lessons into AGRIBALYSE:
 
 - Account for source, imported and served exchange counts through named changes.
 - Audit final biosphere characterization separately from successful linking. A core greenhouse gas that would score zero (no factor, or a factor of 0) and an unlabelled emitted flow stop climate-method package emission. The one accepted zero is a species the method itself defines as zero (biogenic CO2 in EF 3.1), reported as such rather than as missing. The receipt is `dashboard/<version>/characterization_audit.json`; a failed audit or an audit without a headline climate method or recognised core-gas emission leaves `run_report.json` and the last emitted package untouched.
@@ -55,7 +55,7 @@ Read [build validation](community/build-validation.md) for the checks' precise s
 
 ## The site
 
-The site is built from the records: a page per finding and per contribution, the feedback to ADEME, and how to import and build AGRIBALYSE yourself. It serves no built database. It has the same frame as [the BAFU/UVEK site](https://sentier-dev.github.io/sentier-bafu/) and its own index colour, so that a reader sees which dataset they are on.
+The site is built from the records: a page per finding and per contribution, the feedback to ADEME, and how to import and build AGRIBALYSE yourself. It serves no built database. It has the same frame as [the BAFU site](https://sentier-dev.github.io/sentier-bafu/) and its own index colour, so that a reader sees which dataset they are on.
 
 The scripts that check the records and build the site are shared with sentier-bafu, and `python3 scripts/shared_files.py check` holds them to the same files. [The Checks workflow](.github/workflows/checks.yml) runs on pull requests, and [the Site workflow](.github/workflows/pages.yml) publishes from `main` at `https://sentier-dev.github.io/sentier-agribalyse/` once a maintainer has enabled **Settings → Pages → Source: GitHub Actions** and set the repository variable `PAGES_ENABLED` to `true`; until then the workflow builds and checks the site and deploys nothing. Build it on your own machine with the commands in [site maintenance](site/README.md).
 

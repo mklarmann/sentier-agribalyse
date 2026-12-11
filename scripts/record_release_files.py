@@ -1,6 +1,6 @@
 """Write into a run's record which of its files a GitHub release holds, so that the page can offer them.
 
-    python scripts/record_release_files.py --record site/licensed-run-4.0.json --repository owner/name \\
+    python scripts/record_release_files.py --record site/licensed-run.json --repository owner/name \\
         --tag TAG [--tag TAG ...] --only 'agribalyse-4.0-*' --only 'food-comparison-4.0.csv'
 
 A licensed run happens on a local machine, so scripts/last_run.py finds no release beside it. This reads the named

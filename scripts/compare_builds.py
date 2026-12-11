@@ -1,11 +1,11 @@
 """The comparison of AGRIBALYSE 4.0 that the site shows: ADEME's published scores, the first import, the current one.
 
-    python scripts/compare_40_builds.py --first TREE --current TREE --out chain.json \\
+    python scripts/compare_builds.py --first TREE --current TREE --out chain.json \\
         --public-foods site/assets/food-scores-4.0.json --results-csv food-comparison-4.0.csv
 
 Each TREE is a checkout with its own licensed 4.0 build from the distributable export: it keeps the run report
 and the scored Parquet under dashboard/4.0/. Only ADEME's named foods and their impact scores are written. The
-sentier-diagnostics package and pandas are needed; compare_review_builds.py does the same for 3.2.
+sentier-diagnostics package and pandas are needed.
 """
 
 import argparse
@@ -22,8 +22,9 @@ from sentier_diagnostics import matrix as matrix_format
 ROOT = Path(__file__).resolve().parents[1]
 STATES = [
     ("first", "First import, 3 December", "AGRIBALYSE 4.0 imported from the distributable export the day after its release."),
-    ("current", "Current import", "The same export with the changes in review, among them toxicity factors matched by "
-     "environmental compartment."),
+    ("current", "Current import", "The same export with the corrections since then: water use scored as SimaPro scores it, only the "
+     "factors that ADEME's method lists, toxicity factors by environmental compartment, canned fish without a "
+     "second can, and wastewater treatment of the country that ADEME names."),
 ]
 
 
@@ -50,12 +51,12 @@ def main():
     args = parser.parse_args()
     data = {key: load(getattr(args, key)) for key, _, _ in STATES}
     base, _, export = data["first"]
-    # The indicators carry the names, the short names and the units of the 3.2 comparison: EF 3.1 in both releases.
+    # The indicators carry the names, the short names and the units of the recorded comparison.
     recorded = json.loads((ROOT / "site/licensed-run.json").read_text(encoding="utf-8"))["diagnostics"]["indicators"]
     methods = {c.removeprefix("reference_").capitalize(): c.removeprefix("reference_") for c in base if c.startswith("reference_")}
     indicators = [(i["id"], i["name"], i["short"], i["unit"]) for i in recorded]
     if set(methods) != {name for _, name, _, _ in indicators}:
-        raise ValueError("The builds and the 3.2 comparison name different indicators")
+        raise ValueError("The builds and the recorded comparison name different indicators")
 
     def numbers(frame, prefix):
         return {key: {code: float(x) if pd.notna(x) and math.isfinite(x) else None for code, x in frame[prefix + methods[name]].items()}
@@ -73,7 +74,7 @@ def main():
         states.append(chain.state(key, label, about=about, identity={"Adapter revision": commit, "Export SHA-256": export},
                                   join={"compared": int(frame.mapped.sum()), "unmatched": int((~frame.mapped.astype(bool)).sum())}))
         first = key == "first"
-        steps.append(chain.step(key, "Reproduce ADEME’s results" if first else "Changes in review",
+        steps.append(chain.step(key, "Reproduce ADEME’s results" if first else "Corrections of the import",
                                 kind="reproduction" if first else "build change", about=about, explained=False,
                                 tolerance=chain.tolerance(0.05 if first else 1e-6, basis="declared",
                                                           note="Review band for agreement with ADEME." if first

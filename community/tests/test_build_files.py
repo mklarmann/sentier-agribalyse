@@ -1,4 +1,4 @@
-"""The downloads of the two Build pages: each lists the files of its own run, in the layout of sentier-bafu's build page.
+"""The downloads of the Build page: the files of the recorded run, in the layout of sentier-bafu's build page.
 
 Each file stands three times: in the last step of the run, in the table under "Download and reproduce the
 inventories", and in the box beside the text. Run with the site build's packages (markdown, sentier-diagnostics).
@@ -13,7 +13,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-PAGES = {"build.html": "site/licensed-run-4.0.json", "build-3.2.html": "site/licensed-run.json"}
+PAGES = {"build.html": "site/licensed-run.json"}
 
 try:
     import markdown  # noqa: F401
@@ -28,10 +28,8 @@ class BuildFiles(unittest.TestCase):
     def setUpClass(cls):
         cls.temp = tempfile.TemporaryDirectory()
         out = Path(cls.temp.name) / "site"
-        # In a process of its own: the script changes the shared modules it imports.
-        subprocess.run([sys.executable, str(ROOT / "scripts/build_releases_site.py"), "--offline", "--out", str(out),
-                        "--last-run", str(ROOT / "site/licensed-run.json"),
-                        "--last-run-of", f"4.0={ROOT / 'site/licensed-run-4.0.json'}"],
+        subprocess.run([sys.executable, str(ROOT / "scripts/build_site.py"), "--offline", "--out", str(out),
+                        "--last-run", str(ROOT / "site/licensed-run.json")],
                        cwd=ROOT, check=True, capture_output=True)
         cls.html = {page: (out / page).read_text(encoding="utf-8") for page in PAGES}
         cls.records = {page: json.loads((ROOT / path).read_text(encoding="utf-8")) for page, path in PAGES.items()}
@@ -53,10 +51,10 @@ class BuildFiles(unittest.TestCase):
                 for where, part in (("step", run), ("table", table), ("box", box)):
                     self.assertEqual(part.count(link), 1, f"{page}: {file['name']} in the {where}")
 
-    def test_a_page_lists_no_file_of_the_other_release_and_no_button_of_its_own(self):
+    def test_the_files_are_for_the_four_lca_tools_and_the_page_has_no_button_of_its_own(self):
         for page, html in self.html.items():
-            other = "agribalyse-3.2-foreground" if page == "build.html" else "agribalyse-4.0-foreground"
-            self.assertNotIn(other, html, page)
+            self.assertEqual([file["label"] for file in self.records[page]["summary"]["files"]],
+                             ["Brightway", "openLCA", "ILCD", "SimaPro"], page)
             self.assertIsNone(re.search(r'class="button[^>]*releases/download', html), page)
 
     def test_the_box_names_the_release_that_holds_its_files(self):

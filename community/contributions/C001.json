@@ -6,9 +6,9 @@
   "status": "proposed",
   "baseline": {
     "dataset": "AGRIBALYSE",
-    "release": "3.2",
+    "release": "4.0",
     "import_repository": "https://github.com/sentier-dev/sentier-agribalyse",
-    "import_revision": "f75a44db8ea1e6a06094d151012706b9ec6daa8d",
+    "import_revision": "c8874ba4e1e474dca4b18e94d68221cc54190a26",
     "input_hashes": {}
   },
   "layer": {
@@ -33,8 +33,8 @@
   "approvals": [],
   "objections": [],
   "upstream_project": "ADEME / AGRIBALYSE",
-  "validation_scope": "Fixture tests of the parameter tools and the export parity reported in pull requests 4 and 2. The full parameter rescore on the real data was deferred in pull request 4 and has not been run here.",
-  "next_action": "Contributor: run the full parameter rescore that pull request 4 deferred, on a licensed build, and attach the result as a run.",
+  "validation_scope": "Fixture tests of the parameter tools and the export parity reported in pull requests 4 and 2. The same commands serve AGRIBALYSE 4.0. The full parameter rescore on the real data was deferred in pull request 4 and has not been run on 4.0.",
+  "next_action": "Contributor: run the parameter rescore that pull request 4 deferred on a licensed build of AGRIBALYSE 4.0, and attach the result as a run.",
   "review_role": "reviewer",
   "evidence_url": "https://github.com/sentier-dev/sentier-agribalyse/pull/4",
   "retained": []

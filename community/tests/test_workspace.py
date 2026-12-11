@@ -7,7 +7,6 @@ site builds from them and passes the site check, that the site is recognisably t
 release, because AGRIBALYSE is built on a licensed background and nothing built is published.
 """
 
-import datetime
 import importlib.util
 import io
 import json
@@ -33,10 +32,10 @@ except ModuleNotFoundError:  # the markdown package is a site-build dependency o
     build_site = None
 
 CONFIG = json.loads((ROOT / "site/config.json").read_text(encoding="utf-8"))
-# The releases ADEME has published. A release is added to site/config.json, and here, only
+# The releases this workspace covers, each published by ADEME. A release is added to site/config.json, and here, only
 # after ADEME has published it: nothing about an unpublished release belongs on the site.
 # 4.0: published by ADEME on 2 December 2026 on Recherche Data Gouv, doi:10.57745/8DDAKF.
-PUBLISHED = {"3.2", "4.0"}
+PUBLISHED = {"4.0"}
 
 
 class Quiet:
@@ -128,7 +127,7 @@ class ImportRun(unittest.TestCase):
         self.assertEqual([step["name"] for step in later], list(self.module.LICENSED))
         for step in later:
             self.assertEqual(step["status"], "not run here", step["name"])
-            self.assertIn("ecoinvent 3.9.1 licence", step["reason"])
+            self.assertIn("ecoinvent 3.11 licence", step["reason"])
             self.assertEqual(step["figures"], [])
         # the run reads nothing a licence gives, and no command of the licensed pipeline
         source = (ROOT / "scripts/import_run.py").read_text(encoding="utf-8")
@@ -153,115 +152,57 @@ class ImportRun(unittest.TestCase):
     def test_every_stage_has_its_words_and_the_site_names_the_workflow_that_runs_it(self):
         words = json.loads((ROOT / "site/run-steps.json").read_text(encoding="utf-8"))["steps"]
         self.assertEqual(list(words), [step["name"] for step in self.account["steps"]])
-        # the same words serve the page of each release: the run names the release, they do not
+        # the words serve every release: the run names the release, they do not
         for name, said in words.items():
-            for release in ("3.2", "4.0", "3.9.1", "3.11"):
+            for release in ("4.0", "3.11"):
                 self.assertNotIn(release, " ".join(said.values()), name)
         run = CONFIG["run"]
         workflow = (ROOT / ".github/workflows" / run["workflow"]).read_text(encoding="utf-8")
         self.assertIn('scripts/import_run.py --release "$RELEASE" --out', workflow)
         self.assertIn("name: ${{ matrix.artifact }}", workflow)
-        # each release runs, and keeps its files in its own artifact: 3.2 in the one "run" names,
-        # 4.0 in the one the page of 4.0 reads (last_run.of)
-        import last_run
         matrix = dict(re.findall(r'- release: "([0-9.]+)"\n\s+artifact: (\S+)', workflow))
+        self.assertEqual(matrix, {"4.0": run["artifact"]})
         self.assertEqual(set(matrix), set(self.module.RELEASES))
-        self.assertEqual(matrix["3.2"], run["artifact"])
-        self.assertEqual(matrix["4.0"], last_run.of(last_run.settings(CONFIG), "4.0")["artifact"])
         for name in ("export", "manifest"):
             for release in self.module.RELEASES.values():
                 self.assertIn(f'- "{release[name]}"', workflow, "a change of an export starts the run")
-        self.assertIn("<!-- generated: last-run -->", (ROOT / "site/build-3.2.md").read_text(encoding="utf-8"))
-        self.assertIn("<!-- generated: last-run 4.0 -->", (ROOT / "site/build.md").read_text(encoding="utf-8"))
+        self.assertIn("<!-- generated: last-run -->", (ROOT / "site/build.md").read_text(encoding="utf-8"))
 
-
-class ImportRun40(unittest.TestCase):
-    """The run of AGRIBALYSE 4.0: its export, as upstream ships it without the ecoinvent datasets,
-    read for real; the five licensed stages named as not run here, for want of ecoinvent 3.11."""
-
-    @classmethod
-    def setUpClass(cls):
-        import import_run
-        cls.module = import_run
-        cls.release = import_run.RELEASES["4.0"]
-        with Quiet():
-            cls.account = import_run.run(ROOT, "4.0")
-
-    def test_the_first_stage_reads_the_export_of_4_0_and_agrees_with_its_manifest(self):
-        from runrecord import summary
-        self.assertEqual(summary.shape_errors(self.account), [])
-        self.assertEqual(self.account["status"], "completed")
-        first = self.account["steps"][0]
-        self.assertEqual((first["name"], first["status"]), ("ADEME's export", "completed"))
-        manifest = json.loads((ROOT / self.release["manifest"]).read_text(encoding="utf-8"))
-        self.assertEqual(manifest["name"], "agribalyse-4.0-stripped-ecoinvent-processes")
-        figures = {figure["label"]: figure["value"] for figure in first["figures"]}
-        self.assertEqual(figures["processes"], int(manifest["processes"]["kept"]))
-        self.assertEqual(figures["ecoinvent datasets taken out"], int(manifest["processes"]["removed"]))
-        self.assertEqual(figures["bytes shipped"], (ROOT / "source/AGB40_ecoinvent_free.CSV.xz").stat().st_size)
-        self.assertIn("`source/agribalyse-4.0-stripped-ecoinvent-processes.json`", first["notes"][0])
-        self.assertIn(manifest["stripped_csv"]["sha256"], first["notes"][0])
-        self.assertEqual(self.account["contents"], ["AGRIBALYSE 4.0: ADEME's export, without the ecoinvent datasets it carried."])
-
-    def test_the_stages_that_need_a_licence_name_ecoinvent_3_11(self):
-        later = self.account["steps"][1:]
-        self.assertEqual([step["name"] for step in later], list(self.module.LICENSED))
-        for step in later:
-            self.assertEqual(step["status"], "not run here", step["name"])
-            self.assertIn("ecoinvent 3.11 licence", step["reason"])
-            self.assertNotIn("3.9.1", step["reason"])
-
-    def test_an_export_of_4_0_that_is_not_the_recorded_file_fails_the_run(self):
+    def test_the_command_runs_4_0_and_knows_no_other_release(self):
         with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            (root / "source").mkdir()
-            manifest = json.loads((ROOT / self.release["manifest"]).read_text(encoding="utf-8"))
-            manifest["stripped_csv"]["sha256"] = "0" * 64
-            (root / self.release["manifest"]).write_text(json.dumps(manifest))
-            (root / self.release["export"]).write_bytes((ROOT / self.release["export"]).read_bytes())
-            with Quiet():
-                account = self.module.run(root, "4.0")
-        self.assertEqual(account["status"], "failed")
-        self.assertIn("checksums differ", account["steps"][0]["reason"])
-
-    def test_the_command_runs_3_2_unless_told_otherwise_and_knows_no_other_release(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            for argv, release in (([], "3.2"), (["--release", "3.2"], "3.2"), (["--release", "4.0"], "4.0")):
+            for argv, release in (([], "4.0"), (["--release", "4.0"], "4.0")):
                 out = Path(tmp) / f"{len(argv)}-{release}" / "run.json"
                 with Quiet():
                     self.assertEqual(self.module.main([*argv, "--out", str(out)]), 0)
                 account = json.loads(out.read_text(encoding="utf-8"))
                 self.assertEqual(account["contents"][0].split(":")[0], f"AGRIBALYSE {release}")
             with Quiet(), self.assertRaises(SystemExit):
-                self.module.main(["--release", "9.9", "--out", str(Path(tmp) / "x.json")])
+                self.module.main(["--release", "3.2", "--out", str(Path(tmp) / "x.json")])
         with self.assertRaises(ValueError):
-            self.module.run(ROOT, "9.9")
+            self.module.run(ROOT, "3.2")
 
 
 class Catalogue(unittest.TestCase):
-    """The names of the flows and parameters in the catalogue, read from ADEME's export of each
-    release as the repository ships it: names, compartments and units, never an amount."""
+    """The names of the flows and parameters in the catalogue, read from ADEME's export as the
+    repository ships it: names, compartments and units, never an amount."""
 
-    def test_the_names_of_each_release_are_those_its_export_holds(self):
+    def test_the_names_are_those_the_export_holds(self):
         import build_catalogue
-        for release, name in (("3.2", "agribalyse-catalogue"), ("4.0", "agribalyse-catalogue-4.0")):
-            with self.subTest(release=release):
-                committed = json.loads((ROOT / f"site/assets/{name}.json").read_text(encoding="utf-8"))
-                flows, parameters = build_catalogue.foreground_labels(release)
-                self.assertEqual(committed["flows"], [list(row) for row in flows])
-                self.assertEqual(committed["parameters"], [list(row) for row in parameters])
-                self.assertTrue(committed["flows"] and committed["parameters"])
-                self.assertEqual({len(row) for row in committed["flows"]}, {4})
-                self.assertEqual({row[1] for row in committed["parameters"]}, {"Input", "Calculated"})
-                for row in committed["flows"] + committed["parameters"]:
-                    for cell in row:
-                        with self.assertRaises(ValueError, msg=f"a number in {row}"):
-                            float(cell.replace(",", "."))
-        # 4.0's foods are in its reference file; its catalogue file adds the names and nothing else
-        names = json.loads((ROOT / "site/assets/agribalyse-catalogue-4.0.json").read_text(encoding="utf-8"))
-        self.assertEqual(set(names), {"flows", "parameters"})
+        committed = json.loads((ROOT / "site/assets/agribalyse-catalogue-4.0.json").read_text(encoding="utf-8"))
+        flows, parameters = build_catalogue.foreground_labels()
+        # the foods are in the reference file; this one adds the names and nothing else
+        self.assertEqual(set(committed), {"flows", "parameters"})
+        self.assertEqual(committed["flows"], [list(row) for row in flows])
+        self.assertEqual(committed["parameters"], [list(row) for row in parameters])
+        self.assertTrue(committed["flows"] and committed["parameters"])
+        self.assertEqual({len(row) for row in committed["flows"]}, {4})
+        self.assertEqual({row[1] for row in committed["parameters"]}, {"Input", "Calculated"})
+        for row in committed["flows"] + committed["parameters"]:
+            for cell in row:
+                with self.assertRaises(ValueError, msg=f"a number in {row}"):
+                    float(cell.replace(",", "."))
 
-    def test_an_export_of_4_0_that_is_not_the_recorded_file_is_not_read(self):
+    def test_an_export_that_is_not_the_recorded_file_is_not_read(self):
         import build_catalogue
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -270,38 +211,34 @@ class Catalogue(unittest.TestCase):
             recorded = json.loads((ROOT / manifest).read_text(encoding="utf-8"))
             recorded["stripped_csv"]["sha256"] = "0" * 64
             (root / manifest).write_text(json.dumps(recorded))
-            (root / build_catalogue.EXPORTS["4.0"]).write_bytes((ROOT / build_catalogue.EXPORTS["4.0"]).read_bytes())
+            (root / build_catalogue.EXPORT).write_bytes((ROOT / build_catalogue.EXPORT).read_bytes())
             real, build_catalogue.ROOT = build_catalogue.ROOT, root
             try:
                 with self.assertRaisesRegex(ValueError, "manifest"):
-                    build_catalogue.foreground_labels("4.0")
+                    build_catalogue.foreground_labels()
             finally:
                 build_catalogue.ROOT = real
 
-    def test_the_catalogue_offers_flows_and_parameters_for_4_0(self):
+    def test_the_catalogue_reads_the_files_of_4_0_and_offers_flows_and_parameters(self):
         script = (ROOT / "site/assets/catalogue.js").read_text(encoding="utf-8")
-        entry = re.search(r'"4\.0": \{([^}]*)\}', script)[1]
-        self.assertIn('catalogue: new URL("agribalyse-catalogue-4.0.json", here)', entry)
-        self.assertIn("inventory: true", entry)
-        self.assertNotIn("(3.2 only)", script)
+        for name in ("agribalyse-catalogue-4.0.json", "ademe-reference-4.0.json"):
+            self.assertIn(f'new URL("{name}", here)', script)
         page = (ROOT / "site/browse.md").read_text(encoding="utf-8")
-        for said in ("which only 3.2 publishes", "are those of AGRIBALYSE 3.2"):
-            self.assertNotIn(said, page)
         self.assertIn('<option value="flows">Elementary flows</option><option value="parameters">Parameters</option>', page)
 
-    def test_the_4_0_climate_rows_keep_the_99_percent_rule_at_its_edge(self):
+    def test_the_climate_rows_keep_the_99_percent_rule_at_its_edge(self):
         # 2,427 of 2,452 prints as 99.0% and still misses: the page must say how many are needed.
         import source_comparison
-        snapshot = json.loads(source_comparison.SNAPSHOT_40.read_text(encoding="utf-8"))
+        snapshot = json.loads(source_comparison.SNAPSHOT.read_text(encoding="utf-8"))
         for run, hits in zip(snapshot["runs"], (2427, 2428)):
             run.update(compared=2452, within_5pct=hits)
-        text = source_comparison.render_40(snapshot)[0][2]
+        text = source_comparison.render(snapshot)[0][2]
         self.assertIn("| Distributable source | 2,427 of 2,452 (99.0%) | 25 | Missed |", text)
         self.assertIn("| Full licensed source | 2,428 of 2,452 (99.0%) | 24 | Passed |", text)
         self.assertIn("The 99% target needs 2,428 of the 2,452 foods.", text)
         snapshot["runs"][1]["revision"] = "0" * 40
         with self.assertRaises(ValueError):
-            source_comparison.render_40(snapshot)
+            source_comparison.render(snapshot)
 
 
 class Intake(unittest.TestCase):
@@ -314,7 +251,7 @@ class Intake(unittest.TestCase):
         import intake
         answers = {
             "kind": "Defect: something in the data looks wrong (an amount, a unit, a link, a label)",
-            "releases": "3.2",
+            "releases": "4.0",
             "scope": "A made-up process, 1 kg, FR",
             "observation": "A made-up amount of 10 kg where 1 kg is expected.",
             "method": "Read in a made-up export with a text editor.",
@@ -334,7 +271,7 @@ class Intake(unittest.TestCase):
         made = intake.record_from_issue(self.issue(), community.load_config(ROOT))
         self.assertEqual(made["result"], "record", made)
         record = made["record"]
-        self.assertEqual((record["id"], record["issue"], record["releases"], record["datasets"]), ("F48", 48, ["3.2"], []))
+        self.assertEqual((record["id"], record["issue"], record["releases"], record["datasets"]), ("F48", 48, ["4.0"], []))
         self.assertEqual(record["scope"], "A made-up process, 1 kg, FR")
         self.assertEqual(record["reported"]["url"], f"{self.REPO}/issues/48")
         self.assertEqual(community.stage(record), "filed")
@@ -380,7 +317,7 @@ class Intake(unittest.TestCase):
             record.write_text(json.dumps(made["record"], indent=1) + "\n", encoding="utf-8")
             self.assertEqual(community.problems(root)[0], [])
             with Quiet():
-                build_site.build(out, offline=True, root=root)
+                build_site.build(out, offline=True, root=root, last_run_snapshot=ROOT / "site/licensed-run.json")
             rows = json.loads((out / "findings/index.json").read_text(encoding="utf-8"))["rows"]
             row = next(r for r in rows if r[0] == 48)
             self.assertIn(identifier, f"{row[2]} {row[3]}")
@@ -405,9 +342,9 @@ class Site(unittest.TestCase):
     def test_the_site_passes_its_check(self):
         with Quiet():
             self.assertEqual(check_site.check(self.out), 0)
-        for page in ("index.html", "findings.html", "feedback.html", "contributions.html", "build.html", "build-3.2.html",
+        for page in ("index.html", "findings.html", "feedback.html", "contributions.html", "build.html", "known-points.html",
                      "take-part.html", "about/terms.html", "about/checks.html", "about/data.html",
-                     "contributions/C001.html", "releases/3.2.html"):
+                     "contributions/C001.html", "releases/4.0.html"):
             self.assertIn(page, self.pages)
 
     def test_every_page_carries_this_datasets_index_colour(self):
@@ -433,7 +370,8 @@ class Site(unittest.TestCase):
             ("feedback.html", "Cases", "Feedback to ADEME"),
             ("cases/F7.html", "Cases", "Case register"),
             ("findings/F7.html", "Cases", "Findings"),
-            ("earlier-reports.html", "Sources", "Earlier reports"),
+            ("known-points.html", "Build", "Known points"),
+            ("before-after.html", "Build", "Comparison"),
             ("contributions/C001.html", "Cases", "Proposed changes"),
             ("about/terms.html", "Sources", "Access and terms"),
             ("about/data.html", "Sources", "Public records"),
@@ -469,61 +407,28 @@ class Site(unittest.TestCase):
         record = json.loads((ROOT / "site/licensed-run.json").read_text())
         self.assertEqual(diagnostics, record["diagnostics"])
 
-    def test_water_study_links_the_source_control_to_its_build_step(self):
-        html = self.pages["before-after.html"]
-        self.assertEqual(html.count('id="water-use-gap"'), 1)
-        self.assertIn('href="#sd.step=water"', html)
-        self.assertIn('id="sd.step=water"', html)
-        self.assertIn("all 2,451 foods fall within 5%", html)
-        self.assertIn("210 processes", html)
-        run = json.loads((self.out / "api/v1/last-run.json").read_text())
-        water = next(step for step in run["diagnostics"]["steps"] if step["id"] == "water")
-        self.assertTrue(water["link"].endswith("/before-after.html#water-use-gap"))
-
-    def test_published_reference_covers_the_catalogue_and_uses_the_step_indicator_ids(self):
-        ref = json.loads((self.out / "assets/ademe-reference.json").read_text())
-        catalogue = json.loads((self.out / "assets/agribalyse-catalogue.json").read_text())
+    def test_published_reference_covers_the_foods_and_uses_the_step_indicator_ids(self):
+        # from the committed sheet "Synthese 4.0"
+        ref = json.loads((self.out / "assets/ademe-reference-4.0.json").read_text())
         run = json.loads((ROOT / "site/licensed-run.json").read_text())["diagnostics"]
-        self.assertEqual(ref["source"], "https://data.ademe.fr/data-fair/api/v1/datasets/agribalyse-31-synthese")
-        self.assertEqual(set(ref["scores"]), {food[2] for food in catalogue["foods"]})
+        self.assertEqual((ref["edition"], ref["source"]), ("4.0", "https://doi.org/10.57745/8DDAKF"))
+        self.assertEqual(len(ref["foods"]), 2452)
+        self.assertEqual(set(ref["scores"]), {food[2] for food in ref["foods"]})
         ids = [i["id"] for i in ref["indicators"]]
         self.assertEqual(ids, [i["id"] for i in run["indicators"]])
         self.assertTrue(all(i["unit"] for i in ref["indicators"]))
         self.assertTrue(all(len(row) == len(ids) for row in ref["scores"].values()))
-        # the comparison is of 3.2, so it opens the catalogue on 3.2's results
-        self.assertIn('href="browse.html?release=3.2&amp;kind=results"', self.pages["before-after.html"])
+        self.assertIn('href="browse.html?kind=results"', self.pages["before-after.html"])
         self.assertFalse((self.out / "matrix.js").exists())
-
-    def test_the_catalogue_of_4_0_has_its_foods_and_the_same_indicators(self):
-        # AGRIBALYSE 4.0: foods and results only, from the committed sheet "Synthese 4.0"
-        ref = json.loads((self.out / "assets/ademe-reference-4.0.json").read_text())
-        ref_32 = json.loads((self.out / "assets/ademe-reference.json").read_text())
-        self.assertEqual((ref["edition"], ref["source"]), ("4.0", "https://doi.org/10.57745/8DDAKF"))
-        self.assertEqual(len(ref["foods"]), 2452)
-        self.assertEqual(set(ref["scores"]), {food[2] for food in ref["foods"]})
-        self.assertEqual([i["id"] for i in ref["indicators"]], [i["id"] for i in ref_32["indicators"]])
-        self.assertTrue(all(len(row) == len(ref["indicators"]) for row in ref["scores"].values()))
-        # the catalogue opens on 4.0 and names both releases with their sources
-        page = self.pages["browse.html"]
-        self.assertIn('<option value="4.0">AGRIBALYSE 4.0</option><option value="3.2">AGRIBALYSE 3.2</option>', page)
-        self.assertIn("last updated 2 December 2026", page)
 
     def test_ademe_data_names_its_source_the_date_of_its_last_update_and_the_licence(self):
         # The Etalab Open Licence 2.0 asks a reuse to name the source and the date of its last update.
         licence = "Licence Ouverte / Etalab Open Licence 2.0"
-        for page in ("before-after.html", "browse.html", "build.html", "build-3.2.html", "about/terms.html"):
+        for page in ("before-after.html", "browse.html", "build.html", "about/terms.html"):
             with self.subTest(page=page):
                 self.assertIn(licence, self.pages[page])
-                self.assertIn("ADEME, AGRIBALYSE", self.pages[page])
-        # the comparison's ADEME values are the food spreadsheet's (its notice: last change 21/08/2025)
-        self.assertIn("last updated 21 August 2025", self.pages["before-after.html"])
-        self.assertIn("last updated 21 August 2025", self.pages["build-3.2.html"])
-        self.assertIn("last updated 2 December 2026", self.pages["build.html"])
-        # the catalogue's date is the one its table carries, so a refreshed table fails here until
-        # the words follow it
-        day = datetime.date.fromisoformat(json.loads((self.out / "assets/ademe-reference.json").read_text())["updated"])
-        self.assertIn(f"data last updated {day.day} {day:%B %Y}", self.pages["browse.html"])
-        self.assertIn(f"data last updated {day.day} {day:%B %Y}", self.pages["about/terms.html"])
+                self.assertRegex(self.pages[page], r"ADEME, (?:<a [^>]*>)?AGRIBALYSE")
+                self.assertIn("last updated 2 December 2026", self.pages[page])
 
     def test_no_page_file_or_link_of_a_served_release(self):
         self.assertNotIn("patched-release.html", self.pages)
@@ -535,35 +440,30 @@ class Site(unittest.TestCase):
         diagnostics = record["diagnostics"]
         self.assertEqual((diagnostics["audience"], diagnostics["tier"]), ("public", "items"))
         html = self.pages["before-after.html"]
-        matrix = json.loads((self.out / "assets/food-scores.json").read_text())
-        self.assertIn('data-sd-matrix="food-scores.json"', html)
+        matrix = json.loads((self.out / "assets/food-scores-4.0.json").read_text())
+        self.assertIn('data-sd-matrix="food-scores-4.0.json"', html)
         self.assertEqual(matrix["of"]["states"], [s["id"] for s in diagnostics["states"]])
-        self.assertEqual(matrix["of"]["states"][::5], ["ademe", "integrated"])
+        self.assertEqual(matrix["of"]["states"], ["ademe", "first", "current"])
         self.assertEqual(len(matrix["of"]["indicators"]), 19)
         self.assertEqual(len(matrix["items"]), diagnostics["items_count"]["all"])
-        self.assertEqual(len({row[0] for row in matrix["items"]}), 2451)
-        self.assertTrue(all(len(row) == 6 * 19 for row in matrix["values"]))
+        self.assertEqual(len({row[0] for row in matrix["items"]}), 2452)
+        self.assertTrue(all(len(row) == 3 * 19 for row in matrix["values"]))
         for name, text in self.pages.items():
             self.assertNotIn("patched-release.html", text, name)
-            if name not in ("build-3.2.html", "about/data.html", "runs.html"):
+            if name not in ("build.html", "about/data.html", "runs.html"):
                 self.assertNotIn("replay.js", text, name)
                 self.assertNotIn("last-run.json", text, name)
 
-    def test_the_page_of_4_0_names_its_run_and_says_when_it_is_not_shown(self):
-        # built without GitHub and without a record of the run of 4.0, the page says so
-        page = self.pages["build.html"]
-        self.assertIn('id="run-4-0-the-last-run"', page)
-        self.assertIn("built without reading GitHub", page)
-        self.assertNotIn('data-run="', page)
-        self.assertEqual(json.loads((self.out / "api/v1/last-run-4.0.json").read_text())["state"], "not read")
-        self.assertNotIn("run-4-0-", self.pages["build-3.2.html"])
-        # and the catalogue of 4.0 is a file of the site
-        self.assertTrue((self.out / "assets/agribalyse-catalogue-4.0.json").is_file())
-
     def test_the_release_page_names_the_background(self):
-        self.assertIn("AGRIBALYSE 3.2 is built on ecoinvent 3.9.1.", self.pages["releases/3.2.html"])
         self.assertIn("AGRIBALYSE 4.0 is built on ecoinvent 3.11.", self.pages["releases/4.0.html"])
-        self.assertEqual(sorted(p.name for p in (self.out / "releases").glob("*.html")), ["3.2.html", "4.0.html", "index.html"])
+        # the old addresses of 3.2 lead to 4.0
+        self.assertIn('http-equiv="refresh"', self.pages["releases/3.2.html"])
+
+    def test_the_site_covers_4_0_only(self):
+        for name, text in self.framed.items():
+            self.assertIsNone(re.search(r"AGRIBALYSE 3\.\d|AGB3\d|ecoinvent 3\.9", text), name)
+        files = [p.relative_to(self.out).as_posix() for p in self.out.rglob("*") if p.is_file()]
+        self.assertEqual([name for name in files if "3.2" in name and name not in CONFIG["redirects"]], [])
 
     def test_the_site_is_about_this_dataset_and_this_provider(self):
         home = self.pages["index.html"]
@@ -588,68 +488,6 @@ class Site(unittest.TestCase):
         for old, new in CONFIG["redirects"].items():
             self.assertIn(old, self.pages)
             self.assertIn(new.rsplit("/", 1)[-1], self.pages[old], old)
-
-
-
-@unittest.skipIf(build_site is None, "the site build needs the markdown package")
-class ImportRunPage40(unittest.TestCase):
-    """The run of 4.0, made as the workflow makes it, replayed on the page of 4.0; the page of
-    3.2 keeps the licensed run of 3.2."""
-
-    @classmethod
-    def setUpClass(cls):
-        import subprocess
-
-        import last_run
-        cls.temp = tempfile.TemporaryDirectory()
-        tmp = Path(cls.temp.name)
-        made = subprocess.run(
-            [sys.executable, "-I", str(ROOT / "scripts/runrecord/transcript.py"), "--out", str(tmp / "transcript.json"), "--",
-             sys.executable, "-I", str(ROOT / "scripts/import_run.py"), "--release", "4.0", "--out", str(tmp / "run/run.json")],
-            capture_output=True, text=True, cwd=tmp)
-        assert made.returncode == 0, made.stdout + made.stderr
-        cls.account = json.loads((tmp / "run/run.json").read_text(encoding="utf-8"))
-        cls.lines = json.loads((tmp / "transcript.json").read_text(encoding="utf-8"))
-        record = last_run.local(cls.account, cls.lines, run=last_run.settings(CONFIG), commit="0" * 40)
-        (tmp / "record-4.0.json").write_text(json.dumps(record), encoding="utf-8")
-        cls.out = tmp / "site"
-        with Quiet():
-            build_site.build(cls.out, offline=True, root=ROOT, last_run_snapshot=ROOT / "site/licensed-run.json",
-                             named_run_snapshots={"4.0": tmp / "record-4.0.json"})
-        cls.page = (cls.out / "build.html").read_text(encoding="utf-8")
-
-    @classmethod
-    def tearDownClass(cls):
-        cls.temp.cleanup()
-
-    def test_the_site_passes_its_check(self):
-        with Quiet():
-            self.assertEqual(check_site.check(self.out), 0)
-
-    def test_the_page_of_4_0_replays_the_run_of_4_0_line_for_line(self):
-        import html
-        run = self.page.split('data-run="run-4-0-"', 1)[1]
-        printed = [html.unescape(re.sub(r"<[^>]+>", "", line)) for line in
-                   re.findall(r'<span class="tl[^"]*" id="run-4-0-run-line-\d+"[^>]*>(.*?)</span>\n?(?=<span class="tl|</pre>)', run, re.S)]
-        self.assertEqual(len(printed), len(self.lines["lines"]))
-        for shown, (_, text) in zip(printed, self.lines["lines"], strict=True):
-            self.assertIn(text, shown)
-        self.assertIn("source/AGB40_ecoinvent_free.CSV.xz", run)
-        self.assertEqual(self.page.count("Needs an ecoinvent 3.11 licence."), 5)
-        self.assertNotIn("ecoinvent 3.9.1 licence", self.page)
-        self.assertIn('href="api/v1/last-run-4.0.json"', self.page)
-        self.assertEqual(self.page.count("assets/replay.js"), 1)
-        kept = json.loads((self.out / "api/v1/last-run-4.0.json").read_text(encoding="utf-8"))
-        self.assertEqual(kept["summary"], self.account)
-
-    def test_the_page_of_3_2_keeps_the_licensed_run(self):
-        page = (self.out / "build-3.2.html").read_text(encoding="utf-8")
-        self.assertIn('data-run=""', page)
-        self.assertNotIn("run-4-0-", page)
-        self.assertNotIn("AGB40", page)
-        kept = json.loads((self.out / "api/v1/last-run.json").read_text(encoding="utf-8"))
-        licensed = json.loads((ROOT / "site/licensed-run.json").read_text(encoding="utf-8"))
-        self.assertEqual(kept["summary"], licensed["summary"])
 
 
 if __name__ == "__main__":
