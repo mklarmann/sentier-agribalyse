@@ -1,8 +1,12 @@
-"""Build the site with a comparison page for AGRIBALYSE 4.0 beside the one for 3.2.
+"""Build the site for two releases: AGRIBALYSE 4.0 beside 3.2.
 
-Takes the options of build_site.py. That script and scripts/sitebuild are shared with sentier-bafu and write one
-comparison, for the last run; this one adds the comparison of a run that a page names. Its settings are in
-site/comparison-4.0.json: the named run, the page, and what site/config.json says of the 3.2 page in "comparison_page".
+Takes the options of build_site.py. That script and scripts/sitebuild are shared with sentier-bafu and know the
+comparison and the files of one run, the last. This one adds both for a run that a page names:
+
+* the comparison page of AGRIBALYSE 4.0. Its settings are in site/comparison-4.0.json: the named run, the page, and
+  what site/config.json says of the 3.2 page in "comparison_page";
+* the block <!-- generated: build-files NAME -->, the files of the run NAME, in the layout sentier-bafu has for the
+  files of its last build: in the run's last step, under the page's heading for them, and beside the text.
 """
 
 import json
@@ -19,6 +23,8 @@ SHARED_PAGE = "before-after.html"  # the one page for which the shared build dra
 CRUMB = re.compile(r'<p class="comparison-crumb">.*?</p>')
 first_comparison = build_site.Site.comparison_pages
 shared_page = beforeafter.page
+NAMED_FILES = re.compile(r"<!--\s*(?:generated:\s*)?build-files\s+([A-Za-z0-9][A-Za-z0-9._-]*)\s*-->")
+shared_document, shared_render, shared_box = build_site.Site.document, build_site.Site.render, lastrun.rail_box
 
 
 def releases(current, pages):
@@ -59,7 +65,46 @@ def comparison_pages(self):
     return found
 
 
+def document(self, doc):
+    """A page that asks for the files of a named run gets them from that run's record, in place of the last run's."""
+    named = NAMED_FILES.search((self.root / doc["source"]).read_text(encoding="utf-8"))
+    if not named or named.group(1) not in self.named_runs:
+        return shared_document(self, doc)
+    kept, self.last_run = self.last_run, self.named_runs[named.group(1)]
+    try:
+        return shared_document(self, doc)
+    finally:
+        self.last_run = kept
+
+
+def render(self, text, *args, **kwargs):
+    return shared_render(self, NAMED_FILES.sub(
+        lambda found: "<!-- generated: build-files -->" if found.group(1) in self.named_runs else found.group(0), text), *args, **kwargs)
+
+
+def rail_box(site, up=""):
+    """The box beside the text names the release that holds the files it lists, which need not be the newest."""
+    record = site.last_run
+    held = {asset["url"] for asset in lastrun.offered(record).values()} if record["state"] == "read" else set()
+    releases = [r for r in record.get("releases") or () if any(asset.get("url") in held for asset in r["assets"])]
+    site.last_run = record | {"releases": releases or record.get("releases")}
+    try:
+        return shared_box(site, up)
+    finally:
+        site.last_run = record
+
+
+def download(site, url, name, size, label, up=""):
+    """A file of a release, with the sign for a download. ADEME's open licence asks for its credit and not for
+    consent first, so the link is the file itself and no question stands before it. A long file name may break, or
+    it would be wider than a phone."""
+    breaks = ' style="white-space: normal; overflow-wrap: anywhere"' if label.startswith("<code>") else ""
+    return f'<a class="download" href="{lastrun.esc(url)}"{breaks}>{label}</a>'
+
+
 build_site.Site.comparison_pages = comparison_pages
+build_site.Site.document, build_site.Site.render = document, render
+lastrun.rail_box, lastrun.download = rail_box, download
 
 if __name__ == "__main__":
     # build_site.py reads the options itself, and only when it is started; it then builds with the class above.

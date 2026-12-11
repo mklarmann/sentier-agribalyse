@@ -2,10 +2,6 @@
 
 ADEME released AGRIBALYSE 4.0 on 2 December 2026. It is built on ecoinvent 3.11. The import reads it since 3 December: ADEME's export of the inventory ships in the repository without the ecoinvent datasets it carried, so a clone and an ecoinvent 3.11 licence are enough. We ran the import of 4.0 on ecoinvent 3.11 using two source files, as for 3.2. The climate check asks what it asks of 3.2: whether at least 99% of comparable foods fall within 5% of ADEME’s published result.
 
-<p><a class="button" href="https://github.com/mklarmann/sentier-agribalyse/releases/download/agribalyse-4.0-review-2026-12-11/agribalyse-4.0-foreground-exchanges.csv.gz">Download the 4.0 inventory (CSV)</a> <a class="button" href="https://github.com/mklarmann/sentier-agribalyse/releases/download/agribalyse-4.0-review-2026-12-11/agribalyse-4.0-row-names.csv.gz">Row names (CSV)</a> <a class="button" href="https://github.com/mklarmann/sentier-agribalyse/releases/download/agribalyse-4.0-review-2026-12-11/food-comparison-4.0.csv">Results beside ADEME's (CSV)</a></p>
-
-Stripped: no ecoinvent amounts in these files. [What the files hold](#download-and-reproduce-the-inventories).
-
 <!-- source comparison 4.0 -->
 
 | AGRIBALYSE 4.0 input | Foods within 5% of ADEME | Outside tolerance | 99% target |
@@ -23,15 +19,21 @@ The import and build of the previous release are on [AGRIBALYSE 3.2](build-3.2.m
 
 The repository holds `source/AGB40_ecoinvent_free.CSV.xz`: ADEME's SimaPro export of 20 October 2026, prepared by EVEA, with EVEA's corrections of November applied, and without the 3,054 of its 22,172 processes that copy or adapt an ecoinvent dataset. The import rebuilds the adapted ones from your own ecoinvent 3.11 and from recipes that hold only ADEME's changes, never an ecoinvent amount; nine have no recipe yet.
 
-The replay below is the full build of 11 December 2026: all six stages, on a licensed machine and from an empty cache. It uses the distributable source and includes the changes now in review. The climate result is the same as on 3 December. “Compare results” below shows every food beside ADEME's result.
+The replay below is the full build of 11 December 2026: all six stages, on a licensed machine and from an empty cache. It uses the distributable source and includes the changes now in review. The climate result is the same as on 3 December. “Compare results” below shows every food beside ADEME's result, and the last step lists [the files you can download](#download-and-reproduce-the-inventories).
 
 <!-- generated: last-run 4.0 -->
 
 ## Download and reproduce the inventories
 
-[Download the foreground exchanges (compressed CSV)](https://github.com/mklarmann/sentier-agribalyse/releases/download/agribalyse-4.0-review-2026-12-11/agribalyse-4.0-foreground-exchanges.csv.gz) · [Download the names of its rows (compressed CSV)](https://github.com/mklarmann/sentier-agribalyse/releases/download/agribalyse-4.0-review-2026-12-11/agribalyse-4.0-row-names.csv.gz) · [Download ADEME and rebuilt results side by side (CSV)](https://github.com/mklarmann/sentier-agribalyse/releases/download/agribalyse-4.0-review-2026-12-11/food-comparison-4.0.csv)
+The build above wrote these files. None of them holds an ecoinvent amount.
 
-The first file holds 20,220 AGRIBALYSE processes as the import links them, with 393,443 exchanges. The second gives the product or elementary flow behind each `row_id`. Nothing in them comes from the ecoinvent background: every ecoinvent dataset is left out, and so are 353 AGRIBALYSE datasets that hold ecoinvent amounts. To calculate results, run the import below with your own ecoinvent 3.11 licence. It rebuilds what is left out.
+<!-- generated: build-files 4.0 -->
+
+- **The inventory** holds 20,220 AGRIBALYSE processes as the import links them, with 393,443 exchanges. Every ecoinvent dataset is left out, and so are 353 AGRIBALYSE datasets that hold ecoinvent amounts.
+- **The names** give the product or elementary flow behind each `row_id` of the inventory.
+- **The results** show, for 2,452 foods and 19 indicators, ADEME's value beside the rebuilt one.
+
+To calculate results, run the import below with your own ecoinvent 3.11 licence. It rebuilds what is left out.
 
 The names of ecoinvent products and flows are from the [ecoinvent Data Glossary](https://glossary.ecoinvent.org), under the Open Database License.
 

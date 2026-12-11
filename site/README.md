@@ -29,6 +29,8 @@ python3 -m http.server 63245 --bind 127.0.0.1 --directory .local/review-explorer
 
 The 4.0 comparison is made by `scripts/compare_40_builds.py` from two licensed builds, and `scripts/build_releases_site.py` adds its page (`site/comparison-4.0.json`). `scripts/foreground/strip_foreground.py` writes the downloadable foreground of a build.
 
+The downloads of both Build pages have the layout of sentier-bafu's build page: the files stand in the run's last step, in the block `<!-- generated: build-files -->`, and beside the text. The page of 4.0 asks for the files of its own run with `<!-- generated: build-files 4.0 -->`, which `scripts/build_releases_site.py` adds. A file is offered only where a GitHub release holds the same bytes that the run's record lists (`summary.files`). After a new release, `scripts/record_release_files.py` writes its files into the record.
+
 Open [Comparison with food-level results](http://127.0.0.1:63245/site/before-after.html#sd.step=water) to review the food matrix under the normal Build navigation. The standalone `.local/review-explorer/index.html` also opens directly from disk.
 
 Set `BUILDS` to the folder containing the build checkouts. Without a product output option the command writes aggregate counts. The page published by Pages does not read the ignored `.local/` directory.

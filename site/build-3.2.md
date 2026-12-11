@@ -2,10 +2,6 @@
 
 We ran the same AGRIBALYSE 3.2 import on ecoinvent 3.9.1 using two source files. The climate check asks whether at least 99% of comparable foods fall within 5% of ADEME’s published result.
 
-<p><a class="button" href="https://github.com/mklarmann/sentier-agribalyse/releases/download/agribalyse-4.0-review-2026-12-11/agribalyse-3.2-foreground-exchanges.csv.gz">Download the 3.2 inventory (CSV)</a> <a class="button" href="https://github.com/mklarmann/sentier-agribalyse/releases/download/agribalyse-4.0-review-2026-12-11/agribalyse-3.2-row-names.csv.gz">Row names (CSV)</a></p>
-
-Stripped: no ecoinvent amounts in these files. [What the files hold](#download-and-reproduce-the-inventories).
-
 <!-- source comparison -->
 
 | AGRIBALYSE 3.2 input | Foods within 5% of ADEME | Outside tolerance | 99% target |
@@ -19,19 +15,21 @@ The distributable file omits 210 processes that ADEME adapted from ecoinvent. Wh
 
 Both inputs produced a local Brightway export. The distributable input also passed the strip-and-refill check. The exporter stopped the full-source inventory from being packaged for sharing because it still contains licensed ecoinvent blocks.
 
-The replay below follows the **distributable source** through all six stages. Select **Score** for its climate check or **Export** for the strip-and-refill test.
+The replay below follows the **distributable source** through all six stages. Select **Score** for its climate check or **Export** for the strip-and-refill test and [the files you can download](#download-and-reproduce-the-inventories).
 
 <!-- generated: last-run -->
 
 ## Download and reproduce the inventories
 
-[Download the foreground inventory and rebuild kit (ZIP)](https://github.com/mklarmann/sentier-agribalyse/releases/download/agribalyse-3.2-review-2026-11-19/agribalyse-3.2-foreground.zip) · [Download the patched foreground exchanges (compressed CSV)](https://github.com/mklarmann/sentier-agribalyse/releases/download/agribalyse-3.2-review-2026-11-19/patched-foreground-exchanges.csv.gz)
+Two releases on GitHub hold files of AGRIBALYSE 3.2: the inventory from the current import, of 11 December 2026, and the files of the build above.
 
-The kit contains the 17,966-process source export, the patched foreground and the expected food scores. Extract it and follow `README.txt` to reconnect your own ecoinvent 3.9.1 cut-off background. The second download contains the linked foreground exchanges after patching. Its rows identify the AGRIBALYSE process, the product or elementary-flow row and the signed matrix coefficient. The row identifiers match the locally rebuilt scoring package.
+<!-- generated: build-files -->
 
-**Current import, 11 December 2026:** [foreground exchanges (compressed CSV)](https://github.com/mklarmann/sentier-agribalyse/releases/download/agribalyse-4.0-review-2026-12-11/agribalyse-3.2-foreground-exchanges.csv.gz) · [names of its rows (compressed CSV)](https://github.com/mklarmann/sentier-agribalyse/releases/download/agribalyse-4.0-review-2026-12-11/agribalyse-3.2-row-names.csv.gz). This file holds 18,937 processes and leaves out every dataset that holds ecoinvent amounts. The rebuild kit above belongs to the build of November.
+- **The rebuild kit** holds the 17,966-process source export, the patched foreground and the expected food scores. Extract it and follow `README.txt` to reconnect your own ecoinvent 3.9.1 cut-off background.
+- **The inventory** holds the linked foreground exchanges after patching: the AGRIBALYSE process, the product or elementary-flow row and the signed matrix coefficient. The row identifiers match the locally rebuilt scoring package.
+- **The results** show ADEME's value beside the patched one for every food. ADEME's values: source ADEME, AGRIBALYSE 3.2 food spreadsheet, last updated 21 August 2025, [Licence Ouverte / Etalab Open Licence 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence).
 
-[Download ADEME and patched results side by side (CSV)](https://github.com/mklarmann/sentier-agribalyse/releases/download/agribalyse-3.2-review-2026-11-19/food-comparison.csv). ADEME's values in it: source ADEME, AGRIBALYSE 3.2 food spreadsheet, last updated 21 August 2025, [Licence Ouverte / Etalab Open Licence 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence).
+These three were made from the build on 19 November 2026 and checked by [rebuilding it from them](runs.md#reproducing-the-public-download). The inventory of 11 December comes from the current import. It holds 18,937 processes, leaves out every dataset that holds ecoinvent amounts, and has the names of its rows in a second file.
 
 ## What you need
 

@@ -8,8 +8,8 @@
  "read": null,
  "run": null,
  "local": {
-  "started": "2026-12-11T11:27:46+00:00",
-  "seconds": 240.2,
+  "started": "2026-12-11T15:21:06+00:00",
+  "seconds": 209.6,
   "commit": "e671d53a9e168842047daff514bc54c6d05e5ada"
  },
  "newer": null,
@@ -25,7 +25,7 @@
    {
     "name": "ADEME's export",
     "status": "completed",
-    "seconds": 0.9,
+    "seconds": 0.8,
     "reason": null,
     "figures": [
      {
@@ -67,7 +67,7 @@
    {
     "name": "Registry",
     "status": "completed",
-    "seconds": 50.8,
+    "seconds": 33.5,
     "reason": null,
     "figures": [],
     "notes": []
@@ -75,7 +75,7 @@
    {
     "name": "Link",
     "status": "completed",
-    "seconds": 98.2,
+    "seconds": 86.8,
     "reason": null,
     "figures": [
      {
@@ -102,7 +102,7 @@
    {
     "name": "Score",
     "status": "completed",
-    "seconds": 72.4,
+    "seconds": 67.2,
     "reason": null,
     "figures": [
      {
@@ -121,7 +121,7 @@
    {
     "name": "Export",
     "status": "completed",
-    "seconds": 17.5,
+    "seconds": 20.9,
     "reason": null,
     "figures": [
      {
@@ -143,7 +143,10 @@
      "Passed — stripped package: no dataset that ADEME copied or adapted from ecoinvent.",
      "Passed — every published process comes from the stripped export that the repository ships.",
      "Passed — no published process shares three or more amounts with any ecoinvent activity.",
-     "Passed — joined with the columns left out, the file gives the build's matrices, entry for entry."
+     "Passed — joined with the columns left out, the file gives the build's matrices, entry for entry.",
+     "`agribalyse-4.0-foreground-exchanges.csv.gz`, 7.7 MB",
+     "`agribalyse-4.0-row-names.csv.gz`, 1.0 MB",
+     "`food-comparison-4.0.csv`, 7.4 MB"
     ]
    }
   ],
@@ -157,7 +160,29 @@
    "The Brightway package holds licensed ecoinvent amounts and stays on the licensed machine.",
    "The stripped package leaves out every column that holds ecoinvent amounts, among them the datasets ADEME adapted from ecoinvent, which the import rebuilds from the user's own licence."
   ],
-  "files": []
+  "files": [
+   {
+    "name": "agribalyse-4.0-foreground-exchanges.csv.gz",
+    "label": "Inventory",
+    "bytes": 7732475,
+    "sha256": "75bf91785a7ba8b406d9ee141fecad7547f3f717366a94fdf67487bca98230cf",
+    "same": true
+   },
+   {
+    "name": "agribalyse-4.0-row-names.csv.gz",
+    "label": "Row names",
+    "bytes": 1014037,
+    "sha256": "5896cff0a69eca4e7316d3f8517b750221fd1bcd8093f4efa4f370fc36bccd0c",
+    "same": true
+   },
+   {
+    "name": "food-comparison-4.0.csv",
+    "label": "Results beside ADEME's",
+    "bytes": 7358145,
+    "sha256": "629bb0b51f29f737b4ca19ecfa82051d3c9b176fd9ee61369e1f0478af103d55",
+    "same": true
+   }
+  ]
  },
  "transcript": {
   "format": "sentier/transcript/1",
@@ -166,192 +191,221 @@
    "-u",
    "record_build.py",
    "agribalyse-merge-all-11dec",
-   "agribalyse-fork-site-11dec"
+   "agribalyse-fork-site-11dec",
+   "agribalyse-40-run"
   ],
-  "started": "2026-12-11T11:27:46+00:00",
-  "seconds": 240.2,
+  "started": "2026-12-11T15:21:06+00:00",
+  "seconds": 209.6,
   "exit_code": 1,
   "stopped_by": null,
   "cut": false,
   "lines": [
    [
-    0.3,
+    0.2,
     "[ADEME's export] source/AGB40_ecoinvent_free.CSV.xz: 4,015,080 bytes as shipped"
    ],
    [
-    1.0,
+    0.9,
     "[ADEME's export] unpacked: 123,058,990 bytes, sha256 3755ac2c56deadbf28bf6ceec5fabd1ec6c756c499a88fffbe383d80a14c40cb"
    ],
    [
-    1.2,
+    1.0,
     "[ADEME's export] 19,118 processes in the export; 3,054 ecoinvent datasets were taken out before it was shipped"
    ],
    [
-    1.2,
+    1.0,
     "[ADEME's export] the export is the file its manifest records"
    ],
    [
-    1.2,
+    1.0,
     "[Licensed files] Read ecoinvent-3.11-cutoff-exchanges.parquet (SHA-256 28b2685c0d4f78114db0660fb07d7394527396b7cf649495bbb05737644c7ccc)."
    ],
    [
-    1.2,
+    1.0,
     "[Licensed files] Read ecoinvent-3.11-cutoff-activities.json (SHA-256 d69c1962b3a8dca63fc12abef12459b857f12f745e03cd0f00fb6edfa1d693bc)."
    ],
    [
-    1.2,
+    1.1,
     "[Licensed files] Read ecoinvent-3.11-biosphere-flows.json (SHA-256 3eee46c024b200483b058ac60ea3f1a3d328344adde847b701e315f770bb690e)."
    ],
    [
-    1.2,
+    1.1,
     "[Licensed files] Read ecoinvent-3.11-ef-v31-methods.json (SHA-256 e0f4569d85b570420b4817f1727ac9c4ff7f7cbf91aca71fd94bc24ab0eabc8c)."
    ],
    [
-    1.2,
+    1.1,
     "[Licensed files] Read harmonised-flows-simple.json.gz (SHA-256 47850016a251ca00d4f806f305293eaa735e3cb59219ea2a27ef7ceb12028271)."
    ],
    [
-    1.2,
+    1.1,
     "[Registry] dds-build-registry"
    ],
    [
-    26.4,
-    "[Registry] dds-build-registry finished in 25.2 s (exit 0)."
+    20.5,
+    "[Registry] dds-build-registry finished in 19.5 s (exit 0)."
    ],
    [
-    26.4,
+    20.5,
     "[Registry] dds-build-ef-flows-registry"
    ],
    [
-    29.2,
-    "[Registry] dds-build-ef-flows-registry finished in 2.7 s (exit 0)."
+    22.6,
+    "[Registry] dds-build-ef-flows-registry finished in 2.1 s (exit 0)."
    ],
    [
-    29.2,
+    22.6,
     "[Registry] dds-build-biosphere-catalog"
    ],
    [
-    31.1,
-    "[Registry] dds-build-biosphere-catalog finished in 1.9 s (exit 0)."
+    24.4,
+    "[Registry] dds-build-biosphere-catalog finished in 1.7 s (exit 0)."
    ],
    [
-    31.1,
+    24.4,
     "[Registry] dds-build-method-cfs-registry"
    ],
    [
-    42.6,
-    "[Registry] dds-build-method-cfs-registry finished in 11.5 s (exit 0)."
+    33.4,
+    "[Registry] dds-build-method-cfs-registry finished in 9.0 s (exit 0)."
    ],
    [
-    42.6,
+    33.4,
     "[Registry] dds-build-ecoinvent-catalog"
    ],
    [
-    52.0,
-    "[Registry] dds-build-ecoinvent-catalog finished in 9.4 s (exit 0)."
+    34.6,
+    "[Registry] dds-build-ecoinvent-catalog finished in 1.2 s (exit 0)."
    ],
    [
-    52.0,
+    34.6,
     "[Link] dds-link-all --agribalyse-version 4.0"
    ],
    [
-    150.2,
-    "[Link] dds-link-all --agribalyse-version 4.0 finished in 98.1 s (exit 0)."
+    121.4,
+    "[Link] dds-link-all --agribalyse-version 4.0 finished in 86.8 s (exit 0)."
    ],
    [
-    150.2,
+    121.5,
     "[Link] 45,985 activities"
    ],
    [
-    150.2,
+    121.5,
     "[Link] 45,985 products"
    ],
    [
-    150.2,
+    121.5,
     "[Link] 5,646 biosphere flows"
    ],
    [
-    150.2,
+    121.5,
     "[Link] 237 adapted datasets rebuilt"
    ],
    [
-    150.2,
+    121.5,
     "[Link] PASS  every core greenhouse gas emitted to air has a climate factor"
    ],
    [
-    150.2,
+    121.5,
     "[Score] dds-backtest --agribalyse-version 4.0"
    ],
    [
-    222.5,
-    "[Score] dds-backtest --agribalyse-version 4.0 finished in 72.3 s (exit 0)."
+    188.7,
+    "[Score] dds-backtest --agribalyse-version 4.0 finished in 67.2 s (exit 0)."
    ],
    [
-    222.6,
+    188.7,
     "[Score] FAIL  climate change within 5% of ADEME for at least 99% of products"
    ],
    [
-    222.6,
+    188.7,
     "[Score] 2,423 of 2,452 climate scores are within 5% of ADEME (98.8%). The acceptance target is 99%."
    ],
    [
-    222.6,
+    188.7,
     "[Export] dds-build-bw-package"
    ],
    [
-    234.7,
-    "[Export] dds-build-bw-package finished in 12.1 s (exit 0)."
+    199.1,
+    "[Export] dds-build-bw-package finished in 10.5 s (exit 0)."
    ],
    [
-    234.7,
+    199.1,
     "[Export] PASS  the local Brightway package gives the import's scores"
    ],
    [
-    234.7,
+    199.1,
     "[Export] stripped foreground package"
    ],
    [
-    240.1,
-    "[Export] stripped foreground package finished in 5.4 s (exit 0)."
+    204.1,
+    "[Export] stripped foreground package finished in 4.9 s (exit 0)."
    ],
    [
-    240.1,
+    204.1,
     "[Export] PASS  stripped package: no entry of an ecoinvent column or of a dataset rebuilt from ecoinvent"
    ],
    [
-    240.1,
+    204.1,
     "[Export] PASS  stripped package: no dataset that ADEME copied or adapted from ecoinvent"
    ],
    [
-    240.1,
+    204.1,
     "[Export] PASS  every published process comes from the stripped export that the repository ships"
    ],
    [
-    240.1,
+    204.1,
     "[Export] PASS  no published process shares three or more amounts with any ecoinvent activity"
    ],
    [
-    240.1,
+    204.1,
     "[Export] PASS  joined with the columns left out, the file gives the build's matrices, entry for entry"
    ],
    [
-    240.1,
+    204.1,
     "[Export] 20,220 processes in the stripped package"
    ],
    [
-    240.1,
+    204.1,
     "[Export] 393,443 exchanges in it"
    ],
    [
-    240.1,
+    204.1,
     "[Export] 353 datasets left out"
    ],
    [
-    240.1,
+    204.1,
+    "[Export] names of the rows"
+   ],
+   [
+    205.9,
+    "[Export] names of the rows finished in 1.8 s (exit 0)."
+   ],
+   [
+    205.9,
+    "[Export] results beside ADEME's"
+   ],
+   [
+    209.1,
+    "[Export] results beside ADEME's finished in 3.2 s (exit 0)."
+   ],
+   [
+    209.4,
+    "[Export] agribalyse-4.0-foreground-exchanges.csv.gz  7,732,475 bytes  sha256 75bf91785a7ba8b406d9ee141fecad7547f3f717366a94fdf67487bca98230cf  read back: matches"
+   ],
+   [
+    209.5,
+    "[Export] agribalyse-4.0-row-names.csv.gz  1,014,037 bytes  sha256 5896cff0a69eca4e7316d3f8517b750221fd1bcd8093f4efa4f370fc36bccd0c  read back: matches"
+   ],
+   [
+    209.6,
+    "[Export] food-comparison-4.0.csv  7,358,145 bytes  sha256 629bb0b51f29f737b4ca19ecfa82051d3c9b176fd9ee61369e1f0478af103d55  read back: matches"
+   ],
+   [
+    209.6,
     "Import run: 6 stages completed, 1 acceptance checks failed."
    ]
   ],
-  "sha256": "77fd17e2f4c104873d9b0c3a5fe1824faf3002299b6ddbc14a7ba1d241a4506e"
+  "sha256": "7b7870ba2f7fad7d07f79cde715e70a4946ed4be6486725c9e2d26295b605376"
  },
  "before_after": null,
  "diagnostics": {
@@ -12621,6 +12675,38 @@
  "review": null,
  "pairs": {},
  "tagged": null,
- "releases": [],
+ "releases": [
+  {
+   "tag": "agribalyse-4.0-review-2026-12-11",
+   "published": "2026-12-11T11:35:34Z",
+   "url": "https://github.com/mklarmann/sentier-agribalyse/releases/tag/agribalyse-4.0-review-2026-12-11",
+   "assets": [
+    {
+     "name": "agribalyse-4.0-foreground-exchanges.csv.gz",
+     "size": 7732475,
+     "url": "https://github.com/mklarmann/sentier-agribalyse/releases/download/agribalyse-4.0-review-2026-12-11/agribalyse-4.0-foreground-exchanges.csv.gz",
+     "sha256": "75bf91785a7ba8b406d9ee141fecad7547f3f717366a94fdf67487bca98230cf"
+    },
+    {
+     "name": "agribalyse-4.0-row-names.csv.gz",
+     "size": 1014037,
+     "url": "https://github.com/mklarmann/sentier-agribalyse/releases/download/agribalyse-4.0-review-2026-12-11/agribalyse-4.0-row-names.csv.gz",
+     "sha256": "5896cff0a69eca4e7316d3f8517b750221fd1bcd8093f4efa4f370fc36bccd0c"
+    },
+    {
+     "name": "food-comparison-4.0.csv",
+     "size": 7358145,
+     "url": "https://github.com/mklarmann/sentier-agribalyse/releases/download/agribalyse-4.0-review-2026-12-11/food-comparison-4.0.csv",
+     "sha256": "629bb0b51f29f737b4ca19ecfa82051d3c9b176fd9ee61369e1f0478af103d55"
+    },
+    {
+     "name": "SHA256SUMS",
+     "size": 504,
+     "url": "https://github.com/mklarmann/sentier-agribalyse/releases/download/agribalyse-4.0-review-2026-12-11/SHA256SUMS",
+     "sha256": "48a34678882159893b32a6f8cc5e06387803a58b71133f2daf65b2af7a20ca22"
+    }
+   ]
+  }
+ ],
  "of_tag": null
 }

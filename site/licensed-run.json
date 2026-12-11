@@ -120,7 +120,10 @@
      "Passed — stripped package: nothing on the columns to refill, no copied ecoinvent block.",
      "Passed — stripped package: no correction value on the columns to refill.",
      "Passed — refilled package equals the original, entry for entry.",
-     "Passed — bundle scores equal adapter scores within 1e-05."
+     "Passed — bundle scores equal adapter scores within 1e-05.",
+     "`agribalyse-3.2-foreground.zip`, 10.6 MB, made from this run on 19 November",
+     "`patched-foreground-exchanges.csv.gz`, 6.5 MB, made from this run on 19 November",
+     "`food-comparison.csv`, 6.2 MB, made from this run on 19 November"
     ]
    }
   ],
@@ -133,7 +136,29 @@
   "remarks": [
    "The full Brightway package was written locally. The stripped scoring package was refilled from the licensed snapshot and checked against the original."
   ],
-  "files": []
+  "files": [
+   {
+    "name": "agribalyse-3.2-foreground.zip",
+    "label": "Rebuild kit",
+    "bytes": 10616807,
+    "sha256": "ec854ac56ecc9c1508813e412ccd677193c6bf6730acf5e3eab507769ba5e306",
+    "same": true
+   },
+   {
+    "name": "patched-foreground-exchanges.csv.gz",
+    "label": "Inventory",
+    "bytes": 6506555,
+    "sha256": "ef2d03dc7c9f23b38609258f8ce0e76c918de51ccf2ce8355f79200970c65ef8",
+    "same": true
+   },
+   {
+    "name": "food-comparison.csv",
+    "label": "Results beside ADEME's",
+    "bytes": 6231404,
+    "sha256": "2bffb856f1833e65f04d440edbd91f309b4e6a22b5cb003fb94f8ababe10491a",
+    "same": true
+   }
+  ]
  },
  "transcript": {
   "format": "sentier/transcript/1",
@@ -20625,6 +20650,63 @@
  "review": null,
  "pairs": {},
  "tagged": null,
- "releases": [],
+ "releases": [
+  {
+   "tag": "agribalyse-4.0-review-2026-12-11",
+   "published": "2026-12-11T11:35:34Z",
+   "url": "https://github.com/mklarmann/sentier-agribalyse/releases/tag/agribalyse-4.0-review-2026-12-11",
+   "assets": [
+    {
+     "name": "agribalyse-3.2-foreground-exchanges.csv.gz",
+     "size": 6601014,
+     "url": "https://github.com/mklarmann/sentier-agribalyse/releases/download/agribalyse-4.0-review-2026-12-11/agribalyse-3.2-foreground-exchanges.csv.gz",
+     "sha256": "7283738dd143c48477a2ea4feffef4781e4f5941f412e7b1d3806741a43c1818"
+    },
+    {
+     "name": "agribalyse-3.2-row-names.csv.gz",
+     "size": 911110,
+     "url": "https://github.com/mklarmann/sentier-agribalyse/releases/download/agribalyse-4.0-review-2026-12-11/agribalyse-3.2-row-names.csv.gz",
+     "sha256": "9c52c2890fcc372802217d72bda1e67d690116e1fdd712eaa1ff56ec2d3af6bb"
+    },
+    {
+     "name": "SHA256SUMS",
+     "size": 504,
+     "url": "https://github.com/mklarmann/sentier-agribalyse/releases/download/agribalyse-4.0-review-2026-12-11/SHA256SUMS",
+     "sha256": "48a34678882159893b32a6f8cc5e06387803a58b71133f2daf65b2af7a20ca22"
+    }
+   ]
+  },
+  {
+   "tag": "agribalyse-3.2-review-2026-11-19",
+   "published": "2026-11-19T21:35:42Z",
+   "url": "https://github.com/mklarmann/sentier-agribalyse/releases/tag/agribalyse-3.2-review-2026-11-19",
+   "assets": [
+    {
+     "name": "agribalyse-3.2-foreground.zip",
+     "size": 10616807,
+     "url": "https://github.com/mklarmann/sentier-agribalyse/releases/download/agribalyse-3.2-review-2026-11-19/agribalyse-3.2-foreground.zip",
+     "sha256": "ec854ac56ecc9c1508813e412ccd677193c6bf6730acf5e3eab507769ba5e306"
+    },
+    {
+     "name": "food-comparison.csv",
+     "size": 6231404,
+     "url": "https://github.com/mklarmann/sentier-agribalyse/releases/download/agribalyse-3.2-review-2026-11-19/food-comparison.csv",
+     "sha256": "2bffb856f1833e65f04d440edbd91f309b4e6a22b5cb003fb94f8ababe10491a"
+    },
+    {
+     "name": "patched-foreground-exchanges.csv.gz",
+     "size": 6506555,
+     "url": "https://github.com/mklarmann/sentier-agribalyse/releases/download/agribalyse-3.2-review-2026-11-19/patched-foreground-exchanges.csv.gz",
+     "sha256": "ef2d03dc7c9f23b38609258f8ce0e76c918de51ccf2ce8355f79200970c65ef8"
+    },
+    {
+     "name": "SHA256SUMS",
+     "size": 284,
+     "url": "https://github.com/mklarmann/sentier-agribalyse/releases/download/agribalyse-3.2-review-2026-11-19/SHA256SUMS",
+     "sha256": "21594af79b460081b75b05aa498bf2c9f634dad606502611501fcda2436202f1"
+    }
+   ]
+  }
+ ],
  "of_tag": null
 }
