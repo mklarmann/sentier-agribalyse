@@ -26,7 +26,9 @@ from scipy import sparse as sp
 from config import AgribalyseRelease, Settings
 from scoring.ecoinvent_exchanges import EcoinventExchangesIngester
 from scoring.exchange_frame_builder import ExchangeFrameBuilder
+from scoring.method_slug import MethodSlug
 from scoring.rebuilt_recipe import RebuiltRecipe
+from scoring.scoring_package import ScoringPackageBuilder
 from scoring.skeleton_extractor import SkeletonExtractor
 
 BIO_DB = "ecoinvent-3.9.1-biosphere"
@@ -319,6 +321,41 @@ class TestSkeletonExtractor:
         for _, row in slot.iterrows():
             flow_id = ExchangeFrameBuilder.flow_id_for(("ecoinvent-3.9.1-cutoff", row["code"]))
             assert col_map[flow_id] == row["col_idx"]
+
+    @pytest.mark.parametrize("release", ["ecoinvent-3.9.1", "ecoinvent-3.11"])
+    def test_a_water_use_value_of_an_emptied_column_is_refused(
+        self, setup_package, tmp_path: Path, release: str
+    ):
+        """The value is a sum over the column's water amounts, which are ecoinvent's."""
+        pkg_dir, catalog_path, _, col_id_to_idx, *_ = setup_package
+        rows = pkg_dir / "corrections"
+        rows.mkdir()
+        ecoinvent = (release, *ScoringPackageBuilder.WATER_USE_METHOD[1:])
+        self._save_csr(
+            rows / f"{MethodSlug.encode(ecoinvent)}.csr.npz",
+            sp.csr_matrix(np.ones((1, len(col_id_to_idx)))),
+        )
+
+        with pytest.raises(ValueError, match="sum over ecoinvent's water amounts"):
+            self._extractor(catalog_path).extract(pkg_dir, tmp_path / "skeleton")
+
+        assert not (tmp_path / "skeleton").exists()
+
+    def test_a_water_use_row_of_agribalyse_columns_alone_is_kept(
+        self, setup_package, tmp_path: Path
+    ):
+        pkg_dir, catalog_path, _, col_id_to_idx, *_ = setup_package
+        out = self._extractor(catalog_path).extract(pkg_dir, tmp_path / "first")
+        emptied = json.loads((out / "ecoinvent_slot_cols.json").read_text())
+        row = np.ones((1, len(col_id_to_idx)))
+        row[0, emptied] = 0.0
+        name = f"{MethodSlug.encode(ScoringPackageBuilder.WATER_USE_METHOD)}.csr.npz"
+        (pkg_dir / "corrections").mkdir()
+        self._save_csr(pkg_dir / "corrections" / name, sp.csr_matrix(row))
+
+        out = self._extractor(catalog_path).extract(pkg_dir, tmp_path / "second")
+
+        assert (self._load_csr(out / "corrections" / name).toarray() == row).all()
 
     def test_refuses_to_overwrite_existing_output(self, setup_package, tmp_path: Path):
         pkg_dir, catalog_path, _, _, _, _, _ = setup_package
