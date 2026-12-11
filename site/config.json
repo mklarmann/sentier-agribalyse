@@ -244,8 +244,8 @@
     "reference_label": "ADEME’s results by food",
     "public_scores": {
       "file": "food-scores-4.0.json",
-      "sha256": "aff0275cfdeca8729cfcb6c582708d6d0f1fa6d598e8b27aff8e9cd94a693027",
-      "chain_sha256": "47e852bef9425e12dca76672f499ade47126a2e1fac33d9a9b39e9b0409d822d",
+      "sha256": "0988e5c7b635481a042f0c1d82af8883af273685c12b015922957359bdde28f7",
+      "chain_sha256": "a64d95ade3ed14917579d58ec9f154fb43cf0ed84467984157b47194a8eb81d5",
       "note": "site/comparison.md"
     },
     "scores_download_url": "https://github.com/mklarmann/sentier-agribalyse/releases/download/agribalyse-4.0-build-2026-12-11/food-comparison-4.0.csv"

@@ -8,21 +8,21 @@ The measurements below cover the build from the distributable AGRIBALYSE source.
 
 ## Measured inventory checks
 
-Revision `2f7f8f3`. The review has evidence for 2 of 3 equally weighted checks.
+Revision `6780934`. The review has evidence for 2 of 3 equally weighted checks.
 
 | Check | Result | Observation |
 |---|---|---|
 | Required climate factors | Pass | 1 of 1 audited climate methods covered the required greenhouse-gas flows. |
-| Reproduction of climate results | Fail | 2,163 of 2,450 climate scores fall within 5% of ADEME (88.3%). The acceptance target is 99%. |
+| Reproduction of climate results | Fail | 2,425 of 2,452 climate scores fall within 5% of ADEME (98.9%). The acceptance target is 99%. |
 | Evidence for an EF data-quality rating | Absent | Rated 0 of 3 own criteria. |
 
 ### Reference outputs in the source inventories
 
-Of 17,966 source processes, 16,168 have at least one named product or waste-treatment output with a unit and an explicit, finite, nonzero quantity. 0 fail this check and 1,798 have insufficient evidence. Co-products are assessed together within their process. A parameter or formula requires its evaluated quantity before it can pass. The unit’s suitability and the amount’s accuracy require further evidence.
+Of 19,118 source processes, 17,207 have at least one named product or waste-treatment output with a unit and an explicit, finite, nonzero quantity. 0 fail this check and 1,911 have insufficient evidence. Co-products are assessed together within their process. A parameter or formula requires its evaluated quantity before it can pass. The unit’s suitability and the amount’s accuracy require further evidence.
 
 ### What the AGRIBALYSE source documents
 
-Across 17,966 source processes, 482 declare geography, 459 declare technology and 478 declare a time period. 2,491 describe collection methods and 383 include a representativeness statement.
+Across 19,118 source processes, 574 declare geography, 551 declare technology and 570 declare a time period. 3,110 describe collection methods and 436 include a representativeness statement.
 
 These counts locate evidence for a reviewer. Assigning a product rating requires a documented sampling or estimation basis, independently assessed fit to the product, and the modelling basis of the included datasets. The current review record has no verified ratings for those inputs.
 

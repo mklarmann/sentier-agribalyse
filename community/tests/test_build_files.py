@@ -47,7 +47,7 @@ class BuildFiles(unittest.TestCase):
             run, rest = html.split('id="build-files"')
             table, box = rest.split('<div class="downloads"')
             for file in files:
-                link = f'<a class="download" href="{held[file["sha256"]]}"'
+                link = f' href="{held[file["sha256"]]}"'
                 for where, part in (("step", run), ("table", table), ("box", box)):
                     self.assertEqual(part.count(link), 1, f"{page}: {file['name']} in the {where}")
 

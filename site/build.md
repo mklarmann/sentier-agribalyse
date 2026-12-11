@@ -27,12 +27,12 @@ The build above wrote the AGRIBALYSE inventory for four LCA tools. None of the f
 
 <!-- generated: build-files -->
 
-All four hold the same inventory: 20,220 AGRIBALYSE datasets with 393,443 exchanges, as the import links them.
+All four hold the same inventory: 20,220 AGRIBALYSE datasets with 393,444 exchanges, as the import links them.
 
 - **Brightway:** import the package into a project that already has ecoinvent 3.11 cut-off under the names `ecoinvent-3.11-cutoff` and `ecoinvent-3.11-biosphere`. Without them the import stops with `UnknownObject`.
 - **openLCA, ILCD and SimaPro:** the ecoinvent suppliers are named but empty. Connect them to the ecoinvent 3.11 in your own database.
 
-**These files alone do not give ADEME's results.** 267 AGRIBALYSE datasets hold ecoinvent amounts, so the files name them and leave them empty. A food that uses one of them comes out too low. For complete results run the import below with your ecoinvent 3.11 licence, which rebuilds most of them.
+**These files alone do not give ADEME's results.** 268 AGRIBALYSE datasets hold ecoinvent amounts, so the files name them and leave them empty. A food that uses one of them comes out too low. For complete results run the import below with your ecoinvent 3.11 licence, which rebuilds most of them.
 
 The release also holds the same inventory as CSV tables, and a table of 2,452 foods and 19 indicators with ADEME's value beside the rebuilt one.
 

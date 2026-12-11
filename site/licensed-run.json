@@ -8,9 +8,9 @@
  "read": null,
  "run": null,
  "local": {
-  "started": "2026-12-11T15:21:06+00:00",
-  "seconds": 209.6,
-  "commit": "e671d53a9e168842047daff514bc54c6d05e5ada"
+  "started": "2026-12-11T17:17:18+00:00",
+  "seconds": 899.4,
+  "commit": "6780934e3c06cd21d6982069885c4ce17cc6fdb2"
  },
  "newer": null,
  "jobs": [],
@@ -25,7 +25,7 @@
    {
     "name": "ADEME's export",
     "status": "completed",
-    "seconds": 0.8,
+    "seconds": 1.3,
     "reason": null,
     "figures": [
      {
@@ -48,7 +48,7 @@
    {
     "name": "Licensed files",
     "status": "completed",
-    "seconds": 0.0,
+    "seconds": 0.1,
     "reason": null,
     "figures": [
      {
@@ -67,7 +67,7 @@
    {
     "name": "Registry",
     "status": "completed",
-    "seconds": 33.5,
+    "seconds": 72.8,
     "reason": null,
     "figures": [],
     "notes": []
@@ -75,15 +75,15 @@
    {
     "name": "Link",
     "status": "completed",
-    "seconds": 86.8,
+    "seconds": 125.4,
     "reason": null,
     "figures": [
      {
-      "value": 45985,
+      "value": 45986,
       "label": "activities"
      },
      {
-      "value": 45985,
+      "value": 45986,
       "label": "products"
      },
      {
@@ -91,7 +91,7 @@
       "label": "biosphere flows"
      },
      {
-      "value": 237,
+      "value": 238,
       "label": "adapted datasets rebuilt"
      }
     ],
@@ -102,11 +102,11 @@
    {
     "name": "Score",
     "status": "completed",
-    "seconds": 67.2,
+    "seconds": 92.1,
     "reason": null,
     "figures": [
      {
-      "value": 2423,
+      "value": 2425,
       "label": "climate scores within 5%"
      },
      {
@@ -115,13 +115,13 @@
      }
     ],
     "notes": [
-     "2,423 of 2,452 climate scores are within 5% of ADEME (98.8%). The acceptance target is 99%."
+     "2,425 of 2,452 climate scores are within 5% of ADEME (98.9%). The acceptance target is 99%."
     ]
    },
    {
     "name": "Export",
     "status": "completed",
-    "seconds": 20.9,
+    "seconds": 606.0,
     "reason": null,
     "figures": [
      {
@@ -129,11 +129,11 @@
       "label": "processes in the stripped package"
      },
      {
-      "value": 393443,
+      "value": 393444,
       "label": "exchanges in it"
      },
      {
-      "value": 353,
+      "value": 354,
       "label": "datasets left out"
      }
     ],
@@ -144,9 +144,11 @@
      "Passed — every published process comes from the stripped export that the repository ships.",
      "Passed — no published process shares three or more amounts with any ecoinvent activity.",
      "Passed — joined with the columns left out, the file gives the build's matrices, entry for entry.",
-     "`agribalyse-4.0-foreground-exchanges.csv.gz`, 7.7 MB",
-     "`agribalyse-4.0-row-names.csv.gz`, 1.0 MB",
-     "`food-comparison-4.0.csv`, 7.4 MB"
+     "`agribalyse-4.0-stripped.bw2package`, 5.7 MB",
+     "`agribalyse-4.0-stripped-openlca.zip`, 58.2 MB",
+     "`agribalyse-4.0-stripped-ilcd.zip`, 68.9 MB",
+     "`agribalyse-4.0-stripped-simapro.csv`, 55.7 MB",
+     "The same inventory, the names of its rows and the results of every food beside ADEME's are also written as CSV tables."
     ]
    }
   ],
@@ -162,24 +164,31 @@
   ],
   "files": [
    {
-    "name": "agribalyse-4.0-foreground-exchanges.csv.gz",
-    "label": "Inventory",
-    "bytes": 7732475,
-    "sha256": "75bf91785a7ba8b406d9ee141fecad7547f3f717366a94fdf67487bca98230cf",
+    "name": "agribalyse-4.0-stripped.bw2package",
+    "label": "Brightway",
+    "bytes": 5746405,
+    "sha256": "3b4a95241ab55ff9eb12353a7377d090a4d438df2607c8986cfd9485884f43ce",
     "same": true
    },
    {
-    "name": "agribalyse-4.0-row-names.csv.gz",
-    "label": "Row names",
-    "bytes": 1014037,
-    "sha256": "5896cff0a69eca4e7316d3f8517b750221fd1bcd8093f4efa4f370fc36bccd0c",
+    "name": "agribalyse-4.0-stripped-openlca.zip",
+    "label": "openLCA",
+    "bytes": 58222598,
+    "sha256": "4cd21c96df1c495ef8e6b5d3ec87c7752d36eeb0c18e6c95ad5a2a6e3f7ec732",
     "same": true
    },
    {
-    "name": "food-comparison-4.0.csv",
-    "label": "Results beside ADEME's",
-    "bytes": 7358145,
-    "sha256": "629bb0b51f29f737b4ca19ecfa82051d3c9b176fd9ee61369e1f0478af103d55",
+    "name": "agribalyse-4.0-stripped-ilcd.zip",
+    "label": "ILCD",
+    "bytes": 68934281,
+    "sha256": "001ccc4cca8bad6f8b249fe4a73c1b32241adae3a35fd1ac8326ea50c2aa6573",
+    "same": true
+   },
+   {
+    "name": "agribalyse-4.0-stripped-simapro.csv",
+    "label": "SimaPro",
+    "bytes": 55678624,
+    "sha256": "3d6f51945ea4670c26a9efef2b22a153d2b6cc9b291b1f7d984971a7d1b63a1d",
     "same": true
    }
   ]
@@ -188,224 +197,255 @@
   "format": "sentier/transcript/1",
   "command": [
    "python",
-   "-u",
    "record_build.py",
-   "agribalyse-merge-all-11dec",
+   "agribalyse-40-build-4",
    "agribalyse-fork-site-11dec",
    "agribalyse-40-run"
   ],
-  "started": "2026-12-11T15:21:06+00:00",
-  "seconds": 209.6,
+  "started": "2026-12-11T17:17:18+00:00",
+  "seconds": 899.4,
   "exit_code": 1,
   "stopped_by": null,
   "cut": false,
   "lines": [
    [
-    0.2,
+    1.3,
     "[ADEME's export] source/AGB40_ecoinvent_free.CSV.xz: 4,015,080 bytes as shipped"
    ],
    [
-    0.9,
+    2.2,
     "[ADEME's export] unpacked: 123,058,990 bytes, sha256 3755ac2c56deadbf28bf6ceec5fabd1ec6c756c499a88fffbe383d80a14c40cb"
    ],
    [
-    1.0,
+    2.6,
     "[ADEME's export] 19,118 processes in the export; 3,054 ecoinvent datasets were taken out before it was shipped"
    ],
    [
-    1.0,
+    2.6,
     "[ADEME's export] the export is the file its manifest records"
    ],
    [
-    1.0,
+    2.6,
     "[Licensed files] Read ecoinvent-3.11-cutoff-exchanges.parquet (SHA-256 28b2685c0d4f78114db0660fb07d7394527396b7cf649495bbb05737644c7ccc)."
    ],
    [
-    1.0,
+    2.6,
     "[Licensed files] Read ecoinvent-3.11-cutoff-activities.json (SHA-256 d69c1962b3a8dca63fc12abef12459b857f12f745e03cd0f00fb6edfa1d693bc)."
    ],
    [
-    1.1,
+    2.6,
     "[Licensed files] Read ecoinvent-3.11-biosphere-flows.json (SHA-256 3eee46c024b200483b058ac60ea3f1a3d328344adde847b701e315f770bb690e)."
    ],
    [
-    1.1,
+    2.6,
     "[Licensed files] Read ecoinvent-3.11-ef-v31-methods.json (SHA-256 e0f4569d85b570420b4817f1727ac9c4ff7f7cbf91aca71fd94bc24ab0eabc8c)."
    ],
    [
-    1.1,
+    2.7,
     "[Licensed files] Read harmonised-flows-simple.json.gz (SHA-256 47850016a251ca00d4f806f305293eaa735e3cb59219ea2a27ef7ceb12028271)."
    ],
    [
-    1.1,
+    2.7,
     "[Registry] dds-build-registry"
    ],
    [
-    20.5,
-    "[Registry] dds-build-registry finished in 19.5 s (exit 0)."
+    34.8,
+    "[Registry] dds-build-registry finished in 32.2 s (exit 0)."
    ],
    [
-    20.5,
+    34.8,
     "[Registry] dds-build-ef-flows-registry"
    ],
    [
-    22.6,
-    "[Registry] dds-build-ef-flows-registry finished in 2.1 s (exit 0)."
+    41.6,
+    "[Registry] dds-build-ef-flows-registry finished in 6.8 s (exit 0)."
    ],
    [
-    22.6,
+    41.6,
     "[Registry] dds-build-biosphere-catalog"
    ],
    [
-    24.4,
-    "[Registry] dds-build-biosphere-catalog finished in 1.7 s (exit 0)."
+    45.8,
+    "[Registry] dds-build-biosphere-catalog finished in 4.1 s (exit 0)."
    ],
    [
-    24.4,
+    45.8,
     "[Registry] dds-build-method-cfs-registry"
    ],
    [
-    33.4,
-    "[Registry] dds-build-method-cfs-registry finished in 9.0 s (exit 0)."
+    70.9,
+    "[Registry] dds-build-method-cfs-registry finished in 25.1 s (exit 0)."
    ],
    [
-    33.4,
+    70.9,
     "[Registry] dds-build-ecoinvent-catalog"
    ],
    [
-    34.6,
-    "[Registry] dds-build-ecoinvent-catalog finished in 1.2 s (exit 0)."
+    75.5,
+    "[Registry] dds-build-ecoinvent-catalog finished in 4.6 s (exit 0)."
    ],
    [
-    34.6,
+    75.5,
     "[Link] dds-link-all --agribalyse-version 4.0"
    ],
    [
-    121.4,
-    "[Link] dds-link-all --agribalyse-version 4.0 finished in 86.8 s (exit 0)."
+    200.8,
+    "[Link] dds-link-all --agribalyse-version 4.0 finished in 125.3 s (exit 0)."
    ],
    [
-    121.5,
-    "[Link] 45,985 activities"
+    200.8,
+    "[Link] 45,986 activities"
    ],
    [
-    121.5,
-    "[Link] 45,985 products"
+    200.8,
+    "[Link] 45,986 products"
    ],
    [
-    121.5,
+    200.8,
     "[Link] 5,646 biosphere flows"
    ],
    [
-    121.5,
-    "[Link] 237 adapted datasets rebuilt"
+    200.8,
+    "[Link] 238 adapted datasets rebuilt"
    ],
    [
-    121.5,
+    200.8,
     "[Link] PASS  every core greenhouse gas emitted to air has a climate factor"
    ],
    [
-    121.5,
+    200.8,
     "[Score] dds-backtest --agribalyse-version 4.0"
    ],
    [
-    188.7,
-    "[Score] dds-backtest --agribalyse-version 4.0 finished in 67.2 s (exit 0)."
+    292.9,
+    "[Score] dds-backtest --agribalyse-version 4.0 finished in 92.0 s (exit 0)."
    ],
    [
-    188.7,
+    292.9,
     "[Score] FAIL  climate change within 5% of ADEME for at least 99% of products"
    ],
    [
-    188.7,
-    "[Score] 2,423 of 2,452 climate scores are within 5% of ADEME (98.8%). The acceptance target is 99%."
+    292.9,
+    "[Score] 2,425 of 2,452 climate scores are within 5% of ADEME (98.9%). The acceptance target is 99%."
    ],
    [
-    188.7,
+    292.9,
     "[Export] dds-build-bw-package"
    ],
    [
-    199.1,
-    "[Export] dds-build-bw-package finished in 10.5 s (exit 0)."
+    319.8,
+    "[Export] dds-build-bw-package finished in 26.9 s (exit 0)."
    ],
    [
-    199.1,
+    319.8,
     "[Export] PASS  the local Brightway package gives the import's scores"
    ],
    [
-    199.1,
+    319.8,
     "[Export] stripped foreground package"
    ],
    [
-    204.1,
-    "[Export] stripped foreground package finished in 4.9 s (exit 0)."
+    327.5,
+    "[Export] stripped foreground package finished in 7.7 s (exit 0)."
    ],
    [
-    204.1,
+    327.5,
     "[Export] PASS  stripped package: no entry of an ecoinvent column or of a dataset rebuilt from ecoinvent"
    ],
    [
-    204.1,
+    327.5,
     "[Export] PASS  stripped package: no dataset that ADEME copied or adapted from ecoinvent"
    ],
    [
-    204.1,
+    327.5,
     "[Export] PASS  every published process comes from the stripped export that the repository ships"
    ],
    [
-    204.1,
+    327.5,
     "[Export] PASS  no published process shares three or more amounts with any ecoinvent activity"
    ],
    [
-    204.1,
+    327.5,
     "[Export] PASS  joined with the columns left out, the file gives the build's matrices, entry for entry"
    ],
    [
-    204.1,
+    327.5,
     "[Export] 20,220 processes in the stripped package"
    ],
    [
-    204.1,
-    "[Export] 393,443 exchanges in it"
+    327.5,
+    "[Export] 393,444 exchanges in it"
    ],
    [
-    204.1,
-    "[Export] 353 datasets left out"
+    327.5,
+    "[Export] 354 datasets left out"
    ],
    [
-    204.1,
+    327.5,
     "[Export] names of the rows"
    ],
    [
-    205.9,
-    "[Export] names of the rows finished in 1.8 s (exit 0)."
+    332.8,
+    "[Export] names of the rows finished in 5.3 s (exit 0)."
    ],
    [
-    205.9,
+    332.8,
     "[Export] results beside ADEME's"
    ],
    [
-    209.1,
-    "[Export] results beside ADEME's finished in 3.2 s (exit 0)."
+    337.8,
+    "[Export] results beside ADEME's finished in 5.0 s (exit 0)."
    ],
    [
-    209.4,
-    "[Export] agribalyse-4.0-foreground-exchanges.csv.gz  7,732,475 bytes  sha256 75bf91785a7ba8b406d9ee141fecad7547f3f717366a94fdf67487bca98230cf  read back: matches"
+    338.2,
+    "[Export] agribalyse-4.0-foreground-exchanges.csv.gz  7,733,254 bytes  sha256 9cb78b306267c7e4101741c3b502f3bb9fa161895779ab4fb13bd9ea2c85a4f0  read back: matches"
    ],
    [
-    209.5,
-    "[Export] agribalyse-4.0-row-names.csv.gz  1,014,037 bytes  sha256 5896cff0a69eca4e7316d3f8517b750221fd1bcd8093f4efa4f370fc36bccd0c  read back: matches"
+    338.3,
+    "[Export] agribalyse-4.0-row-names.csv.gz  1,014,242 bytes  sha256 4825cd67d81a3a55d283601413d52c059188f1b672dc23c4534063e5f629af56  read back: matches"
    ],
    [
-    209.6,
-    "[Export] food-comparison-4.0.csv  7,358,145 bytes  sha256 629bb0b51f29f737b4ca19ecfa82051d3c9b176fd9ee61369e1f0478af103d55  read back: matches"
+    338.3,
+    "[Export] food-comparison-4.0.csv  7,358,291 bytes  sha256 b0f299f4647b312f823a50534a75c0f3d4de392176dbbb1c286d0d42c3a31ca3  read back: matches"
    ],
    [
-    209.6,
+    338.3,
+    "[Export] names and links of the datasets"
+   ],
+   [
+    347.7,
+    "[Export] names and links of the datasets finished in 9.4 s (exit 0)."
+   ],
+   [
+    347.7,
+    "[Export] files for Brightway, openLCA, ILCD and SimaPro"
+   ],
+   [
+    898.7,
+    "[Export] files for Brightway, openLCA, ILCD and SimaPro finished in 551.0 s (exit 0)."
+   ],
+   [
+    898.7,
+    "[Export] agribalyse-4.0-stripped.bw2package  5,746,405 bytes  sha256 3b4a95241ab55ff9eb12353a7377d090a4d438df2607c8986cfd9485884f43ce  read back: matches"
+   ],
+   [
+    898.8,
+    "[Export] agribalyse-4.0-stripped-openlca.zip  58,222,598 bytes  sha256 4cd21c96df1c495ef8e6b5d3ec87c7752d36eeb0c18e6c95ad5a2a6e3f7ec732  read back: matches"
+   ],
+   [
+    898.9,
+    "[Export] agribalyse-4.0-stripped-ilcd.zip  68,934,281 bytes  sha256 001ccc4cca8bad6f8b249fe4a73c1b32241adae3a35fd1ac8326ea50c2aa6573  read back: matches"
+   ],
+   [
+    898.9,
+    "[Export] agribalyse-4.0-stripped-simapro.csv  55,678,624 bytes  sha256 3d6f51945ea4670c26a9efef2b22a153d2b6cc9b291b1f7d984971a7d1b63a1d  read back: matches"
+   ],
+   [
+    898.9,
     "Import run: 6 stages completed, 1 acceptance checks failed."
    ]
   ],
-  "sha256": "7b7870ba2f7fad7d07f79cde715e70a4946ed4be6486725c9e2d26295b605376"
+  "sha256": "3e292d277fca3bbbd30d2b06a96905324e550788b1ea2460f3a22035b3d24be4"
  },
  "before_after": null,
  "diagnostics": {
@@ -714,10 +754,10 @@
    {
     "id": "current",
     "label": "Current import",
-    "about": "The same export with the changes in review, among them toxicity factors matched by environmental compartment.",
+    "about": "The same export with the corrections since then: water use scored as SimaPro scores it, only the factors that ADEME's method lists, toxicity factors by environmental compartment, canned fish without a second can, and wastewater treatment of the country that ADEME names.",
     "kind": "build",
     "identity": {
-     "Adapter revision": "e671d53a9e168842047daff514bc54c6d05e5ada",
+     "Adapter revision": "6780934e3c06cd21d6982069885c4ce17cc6fdb2",
      "Export SHA-256": "3755ac2c56deadbf28bf6ceec5fabd1ec6c756c499a88fffbe383d80a14c40cb"
     },
     "join": {
@@ -761,8 +801,8 @@
     "id": "current",
     "from": "first",
     "to": "current",
-    "label": "Changes in review",
-    "about": "The same export with the changes in review, among them toxicity factors matched by environmental compartment.",
+    "label": "Corrections of the import",
+    "about": "The same export with the corrections since then: water use scored as SimaPro scores it, only the factors that ADEME's method lists, toxicity factors by environmental compartment, canned fish without a second can, and wastewater treatment of the country that ADEME names.",
     "kind": "build change",
     "explained": false,
     "link": null,
@@ -1510,9 +1550,9 @@
      "climate": {
       "pairs": 2452,
       "classes": {
-       "agrees": 1922,
+       "agrees": 1724,
        "within noise": 0,
-       "differs": 529,
+       "differs": 727,
        "beyond 10x": 0,
        "zero reference": 0,
        "zero result": 0,
@@ -1526,31 +1566,31 @@
        "both": 0
       },
       "directions": {
-       "up": 529,
-       "down": 0
+       "up": 640,
+       "down": 87
       },
       "bands": {
        "down, factor over 10": 0,
        "down, factor 2-10": 0,
-       "down, factor 1.25-2": 0,
+       "down, factor 1.25-2": 2,
        "down, factor 1.1-1.25": 0,
-       "down, factor 1-1.1": 0,
-       "up, factor 1-1.1": 529,
+       "down, factor 1-1.1": 85,
+       "up, factor 1-1.1": 640,
        "up, factor 1.1-1.25": 0,
        "up, factor 1.25-2": 0,
        "up, factor 2-10": 0,
        "up, factor over 10": 0
       },
       "verdicts": null,
-      "closer": 81,
-      "further": 448
+      "closer": 180,
+      "further": 547
      },
      "ozone": {
       "pairs": 2452,
       "classes": {
-       "agrees": 897,
+       "agrees": 858,
        "within noise": 0,
-       "differs": 1553,
+       "differs": 1592,
        "beyond 10x": 0,
        "zero reference": 0,
        "zero result": 0,
@@ -1564,31 +1604,31 @@
        "both": 0
       },
       "directions": {
-       "up": 1553,
-       "down": 0
+       "up": 1524,
+       "down": 68
       },
       "bands": {
        "down, factor over 10": 0,
        "down, factor 2-10": 0,
        "down, factor 1.25-2": 0,
        "down, factor 1.1-1.25": 0,
-       "down, factor 1-1.1": 0,
-       "up, factor 1-1.1": 1552,
+       "down, factor 1-1.1": 68,
+       "up, factor 1-1.1": 1523,
        "up, factor 1.1-1.25": 1,
        "up, factor 1.25-2": 0,
        "up, factor 2-10": 0,
        "up, factor over 10": 0
       },
       "verdicts": null,
-      "closer": 43,
-      "further": 1510
+      "closer": 114,
+      "further": 1478
      },
      "radiation": {
       "pairs": 2452,
       "classes": {
-       "agrees": 2108,
+       "agrees": 1677,
        "within noise": 0,
-       "differs": 343,
+       "differs": 774,
        "beyond 10x": 0,
        "zero reference": 0,
        "zero result": 0,
@@ -1603,14 +1643,14 @@
       },
       "directions": {
        "up": 0,
-       "down": 343
+       "down": 774
       },
       "bands": {
        "down, factor over 10": 0,
        "down, factor 2-10": 0,
-       "down, factor 1.25-2": 0,
-       "down, factor 1.1-1.25": 0,
-       "down, factor 1-1.1": 343,
+       "down, factor 1.25-2": 2,
+       "down, factor 1.1-1.25": 2,
+       "down, factor 1-1.1": 770,
        "up, factor 1-1.1": 0,
        "up, factor 1.1-1.25": 0,
        "up, factor 1.25-2": 0,
@@ -1618,15 +1658,15 @@
        "up, factor over 10": 0
       },
       "verdicts": null,
-      "closer": 97,
-      "further": 246
+      "closer": 154,
+      "further": 620
      },
      "photo_ox": {
       "pairs": 2452,
       "classes": {
-       "agrees": 1503,
+       "agrees": 1369,
        "within noise": 0,
-       "differs": 948,
+       "differs": 1082,
        "beyond 10x": 0,
        "zero reference": 0,
        "zero result": 0,
@@ -1640,31 +1680,31 @@
        "both": 0
       },
       "directions": {
-       "up": 948,
-       "down": 0
+       "up": 1031,
+       "down": 51
       },
       "bands": {
        "down, factor over 10": 0,
        "down, factor 2-10": 0,
        "down, factor 1.25-2": 0,
-       "down, factor 1.1-1.25": 0,
-       "down, factor 1-1.1": 0,
-       "up, factor 1-1.1": 948,
+       "down, factor 1.1-1.25": 2,
+       "down, factor 1-1.1": 49,
+       "up, factor 1-1.1": 1031,
        "up, factor 1.1-1.25": 0,
        "up, factor 1.25-2": 0,
        "up, factor 2-10": 0,
        "up, factor over 10": 0
       },
       "verdicts": null,
-      "closer": 247,
-      "further": 701
+      "closer": 322,
+      "further": 760
      },
      "pm": {
       "pairs": 2452,
       "classes": {
-       "agrees": 1690,
+       "agrees": 1556,
        "within noise": 0,
-       "differs": 761,
+       "differs": 895,
        "beyond 10x": 0,
        "zero reference": 0,
        "zero result": 0,
@@ -1678,31 +1718,31 @@
        "both": 0
       },
       "directions": {
-       "up": 727,
-       "down": 34
+       "up": 833,
+       "down": 62
       },
       "bands": {
        "down, factor over 10": 0,
        "down, factor 2-10": 0,
-       "down, factor 1.25-2": 0,
-       "down, factor 1.1-1.25": 0,
-       "down, factor 1-1.1": 34,
-       "up, factor 1-1.1": 727,
+       "down, factor 1.25-2": 1,
+       "down, factor 1.1-1.25": 1,
+       "down, factor 1-1.1": 60,
+       "up, factor 1-1.1": 833,
        "up, factor 1.1-1.25": 0,
        "up, factor 1.25-2": 0,
        "up, factor 2-10": 0,
        "up, factor over 10": 0
       },
       "verdicts": null,
-      "closer": 167,
-      "further": 594
+      "closer": 224,
+      "further": 671
      },
      "ht_nc": {
       "pairs": 2452,
       "classes": {
-       "agrees": 205,
+       "agrees": 41,
        "within noise": 0,
-       "differs": 2246,
+       "differs": 2410,
        "beyond 10x": 0,
        "zero reference": 0,
        "zero result": 0,
@@ -1716,31 +1756,31 @@
        "both": 0
       },
       "directions": {
-       "up": 554,
-       "down": 1692
+       "up": 401,
+       "down": 2009
       },
       "bands": {
        "down, factor over 10": 0,
-       "down, factor 2-10": 0,
-       "down, factor 1.25-2": 4,
-       "down, factor 1.1-1.25": 59,
-       "down, factor 1-1.1": 1629,
-       "up, factor 1-1.1": 541,
+       "down, factor 2-10": 12,
+       "down, factor 1.25-2": 18,
+       "down, factor 1.1-1.25": 63,
+       "down, factor 1-1.1": 1916,
+       "up, factor 1-1.1": 385,
        "up, factor 1.1-1.25": 2,
-       "up, factor 1.25-2": 0,
+       "up, factor 1.25-2": 3,
        "up, factor 2-10": 11,
        "up, factor over 10": 0
       },
       "verdicts": null,
-      "closer": 1763,
-      "further": 483
+      "closer": 2018,
+      "further": 392
      },
      "ht_c": {
       "pairs": 2452,
       "classes": {
-       "agrees": 225,
+       "agrees": 222,
        "within noise": 0,
-       "differs": 2225,
+       "differs": 2228,
        "beyond 10x": 0,
        "zero reference": 0,
        "zero result": 0,
@@ -1754,31 +1794,31 @@
        "both": 0
       },
       "directions": {
-       "up": 177,
-       "down": 2048
+       "up": 179,
+       "down": 2049
       },
       "bands": {
        "down, factor over 10": 0,
-       "down, factor 2-10": 0,
-       "down, factor 1.25-2": 97,
-       "down, factor 1.1-1.25": 1050,
+       "down, factor 2-10": 1,
+       "down, factor 1.25-2": 98,
+       "down, factor 1.1-1.25": 1049,
        "down, factor 1-1.1": 901,
-       "up, factor 1-1.1": 177,
+       "up, factor 1-1.1": 179,
        "up, factor 1.1-1.25": 0,
        "up, factor 1.25-2": 0,
        "up, factor 2-10": 0,
        "up, factor over 10": 0
       },
       "verdicts": null,
-      "closer": 1852,
+      "closer": 1855,
       "further": 373
      },
      "acid": {
       "pairs": 2452,
       "classes": {
-       "agrees": 2451,
+       "agrees": 2254,
        "within noise": 0,
-       "differs": 0,
+       "differs": 197,
        "beyond 10x": 0,
        "zero reference": 0,
        "zero result": 0,
@@ -1792,31 +1832,31 @@
        "both": 0
       },
       "directions": {
-       "up": 0,
-       "down": 0
+       "up": 167,
+       "down": 30
       },
       "bands": {
        "down, factor over 10": 0,
        "down, factor 2-10": 0,
-       "down, factor 1.25-2": 0,
-       "down, factor 1.1-1.25": 0,
-       "down, factor 1-1.1": 0,
-       "up, factor 1-1.1": 0,
+       "down, factor 1.25-2": 1,
+       "down, factor 1.1-1.25": 1,
+       "down, factor 1-1.1": 28,
+       "up, factor 1-1.1": 167,
        "up, factor 1.1-1.25": 0,
        "up, factor 1.25-2": 0,
        "up, factor 2-10": 0,
        "up, factor over 10": 0
       },
       "verdicts": null,
-      "closer": 0,
-      "further": 0
+      "closer": 33,
+      "further": 164
      },
      "e_fw": {
       "pairs": 2452,
       "classes": {
-       "agrees": 2451,
+       "agrees": 2193,
        "within noise": 0,
-       "differs": 0,
+       "differs": 258,
        "beyond 10x": 0,
        "zero reference": 0,
        "zero result": 0,
@@ -1830,31 +1870,31 @@
        "both": 0
       },
       "directions": {
-       "up": 0,
-       "down": 0
+       "up": 175,
+       "down": 83
       },
       "bands": {
        "down, factor over 10": 0,
        "down, factor 2-10": 0,
-       "down, factor 1.25-2": 0,
-       "down, factor 1.1-1.25": 0,
-       "down, factor 1-1.1": 0,
-       "up, factor 1-1.1": 0,
+       "down, factor 1.25-2": 1,
+       "down, factor 1.1-1.25": 1,
+       "down, factor 1-1.1": 81,
+       "up, factor 1-1.1": 172,
        "up, factor 1.1-1.25": 0,
-       "up, factor 1.25-2": 0,
+       "up, factor 1.25-2": 3,
        "up, factor 2-10": 0,
        "up, factor over 10": 0
       },
       "verdicts": null,
-      "closer": 0,
-      "further": 0
+      "closer": 118,
+      "further": 140
      },
      "e_m": {
       "pairs": 2452,
       "classes": {
-       "agrees": 2451,
+       "agrees": 2260,
        "within noise": 0,
-       "differs": 0,
+       "differs": 191,
        "beyond 10x": 0,
        "zero reference": 0,
        "zero result": 0,
@@ -1868,31 +1908,31 @@
        "both": 0
       },
       "directions": {
-       "up": 0,
-       "down": 0
+       "up": 175,
+       "down": 16
       },
       "bands": {
        "down, factor over 10": 0,
        "down, factor 2-10": 0,
-       "down, factor 1.25-2": 0,
+       "down, factor 1.25-2": 1,
        "down, factor 1.1-1.25": 0,
-       "down, factor 1-1.1": 0,
-       "up, factor 1-1.1": 0,
+       "down, factor 1-1.1": 15,
+       "up, factor 1-1.1": 175,
        "up, factor 1.1-1.25": 0,
        "up, factor 1.25-2": 0,
        "up, factor 2-10": 0,
        "up, factor over 10": 0
       },
       "verdicts": null,
-      "closer": 0,
-      "further": 0
+      "closer": 78,
+      "further": 113
      },
      "e_t": {
       "pairs": 2452,
       "classes": {
-       "agrees": 2448,
+       "agrees": 2269,
        "within noise": 0,
-       "differs": 0,
+       "differs": 179,
        "beyond 10x": 0,
        "zero reference": 0,
        "zero result": 0,
@@ -1906,32 +1946,32 @@
        "both": 0
       },
       "directions": {
-       "up": 0,
-       "down": 0
+       "up": 163,
+       "down": 16
       },
       "bands": {
        "down, factor over 10": 0,
        "down, factor 2-10": 0,
        "down, factor 1.25-2": 0,
-       "down, factor 1.1-1.25": 0,
-       "down, factor 1-1.1": 0,
-       "up, factor 1-1.1": 0,
+       "down, factor 1.1-1.25": 2,
+       "down, factor 1-1.1": 14,
+       "up, factor 1-1.1": 163,
        "up, factor 1.1-1.25": 0,
        "up, factor 1.25-2": 0,
        "up, factor 2-10": 0,
        "up, factor over 10": 0
       },
       "verdicts": null,
-      "closer": 0,
-      "further": 0
+      "closer": 25,
+      "further": 154
      },
      "ecotox": {
       "pairs": 2452,
       "classes": {
-       "agrees": 188,
+       "agrees": 5,
        "within noise": 0,
-       "differs": 2262,
-       "beyond 10x": 0,
+       "differs": 2438,
+       "beyond 10x": 7,
        "zero reference": 0,
        "zero result": 0,
        "sign change": 0,
@@ -1944,31 +1984,31 @@
        "both": 0
       },
       "directions": {
-       "up": 176,
-       "down": 2086
+       "up": 89,
+       "down": 2356
       },
       "bands": {
-       "down, factor over 10": 0,
-       "down, factor 2-10": 0,
-       "down, factor 1.25-2": 34,
-       "down, factor 1.1-1.25": 119,
-       "down, factor 1-1.1": 1933,
-       "up, factor 1-1.1": 174,
+       "down, factor over 10": 7,
+       "down, factor 2-10": 13,
+       "down, factor 1.25-2": 62,
+       "down, factor 1.1-1.25": 309,
+       "down, factor 1-1.1": 1965,
+       "up, factor 1-1.1": 87,
        "up, factor 1.1-1.25": 0,
        "up, factor 1.25-2": 2,
        "up, factor 2-10": 0,
        "up, factor over 10": 0
       },
       "verdicts": null,
-      "closer": 2114,
-      "further": 148
+      "closer": 2247,
+      "further": 198
      },
      "land": {
       "pairs": 2452,
       "classes": {
-       "agrees": 2448,
+       "agrees": 2293,
        "within noise": 0,
-       "differs": 0,
+       "differs": 155,
        "beyond 10x": 0,
        "zero reference": 0,
        "zero result": 0,
@@ -1982,35 +2022,35 @@
        "both": 0
       },
       "directions": {
-       "up": 0,
-       "down": 0
+       "up": 153,
+       "down": 2
       },
       "bands": {
        "down, factor over 10": 0,
        "down, factor 2-10": 0,
        "down, factor 1.25-2": 0,
-       "down, factor 1.1-1.25": 0,
+       "down, factor 1.1-1.25": 2,
        "down, factor 1-1.1": 0,
-       "up, factor 1-1.1": 0,
+       "up, factor 1-1.1": 153,
        "up, factor 1.1-1.25": 0,
        "up, factor 1.25-2": 0,
        "up, factor 2-10": 0,
        "up, factor over 10": 0
       },
       "verdicts": null,
-      "closer": 0,
-      "further": 0
+      "closer": 138,
+      "further": 17
      },
      "water": {
       "pairs": 2452,
       "classes": {
-       "agrees": 971,
+       "agrees": 0,
        "within noise": 0,
-       "differs": 1480,
-       "beyond 10x": 0,
+       "differs": 2437,
+       "beyond 10x": 13,
        "zero reference": 0,
        "zero result": 0,
-       "sign change": 0,
+       "sign change": 1,
        "near zero": 1,
        "missing": 0
       },
@@ -2020,31 +2060,31 @@
        "both": 0
       },
       "directions": {
-       "up": 3,
-       "down": 1477
+       "up": 371,
+       "down": 2080
       },
       "bands": {
-       "down, factor over 10": 0,
-       "down, factor 2-10": 0,
-       "down, factor 1.25-2": 0,
-       "down, factor 1.1-1.25": 5,
-       "down, factor 1-1.1": 1472,
-       "up, factor 1-1.1": 3,
-       "up, factor 1.1-1.25": 0,
-       "up, factor 1.25-2": 0,
-       "up, factor 2-10": 0,
-       "up, factor over 10": 0
+       "down, factor over 10": 2,
+       "down, factor 2-10": 338,
+       "down, factor 1.25-2": 756,
+       "down, factor 1.1-1.25": 595,
+       "down, factor 1-1.1": 388,
+       "up, factor 1-1.1": 171,
+       "up, factor 1.1-1.25": 73,
+       "up, factor 1.25-2": 65,
+       "up, factor 2-10": 51,
+       "up, factor over 10": 11
       },
       "verdicts": null,
-      "closer": 1266,
-      "further": 214
+      "closer": 2407,
+      "further": 44
      },
      "energy": {
       "pairs": 2452,
       "classes": {
-       "agrees": 2451,
+       "agrees": 2072,
        "within noise": 0,
-       "differs": 0,
+       "differs": 379,
        "beyond 10x": 0,
        "zero reference": 0,
        "zero result": 0,
@@ -2059,14 +2099,14 @@
       },
       "directions": {
        "up": 0,
-       "down": 0
+       "down": 379
       },
       "bands": {
        "down, factor over 10": 0,
        "down, factor 2-10": 0,
        "down, factor 1.25-2": 0,
-       "down, factor 1.1-1.25": 0,
-       "down, factor 1-1.1": 0,
+       "down, factor 1.1-1.25": 2,
+       "down, factor 1-1.1": 377,
        "up, factor 1-1.1": 0,
        "up, factor 1.1-1.25": 0,
        "up, factor 1.25-2": 0,
@@ -2074,15 +2114,15 @@
        "up, factor over 10": 0
       },
       "verdicts": null,
-      "closer": 0,
-      "further": 0
+      "closer": 280,
+      "further": 99
      },
      "mater": {
       "pairs": 2452,
       "classes": {
-       "agrees": 2451,
+       "agrees": 0,
        "within noise": 0,
-       "differs": 0,
+       "differs": 2451,
        "beyond 10x": 0,
        "zero reference": 0,
        "zero result": 0,
@@ -2097,14 +2137,14 @@
       },
       "directions": {
        "up": 0,
-       "down": 0
+       "down": 2451
       },
       "bands": {
        "down, factor over 10": 0,
-       "down, factor 2-10": 0,
-       "down, factor 1.25-2": 0,
-       "down, factor 1.1-1.25": 0,
-       "down, factor 1-1.1": 0,
+       "down, factor 2-10": 1,
+       "down, factor 1.25-2": 8,
+       "down, factor 1.1-1.25": 43,
+       "down, factor 1-1.1": 2399,
        "up, factor 1-1.1": 0,
        "up, factor 1.1-1.25": 0,
        "up, factor 1.25-2": 0,
@@ -2112,15 +2152,15 @@
        "up, factor over 10": 0
       },
       "verdicts": null,
-      "closer": 0,
-      "further": 0
+      "closer": 2374,
+      "further": 77
      },
      "cc_bio": {
       "pairs": 2452,
       "classes": {
-       "agrees": 2423,
+       "agrees": 2251,
        "within noise": 0,
-       "differs": 0,
+       "differs": 172,
        "beyond 10x": 0,
        "zero reference": 0,
        "zero result": 0,
@@ -2134,31 +2174,31 @@
        "both": 0
       },
       "directions": {
-       "up": 0,
-       "down": 0
+       "up": 170,
+       "down": 2
       },
       "bands": {
        "down, factor over 10": 0,
        "down, factor 2-10": 0,
        "down, factor 1.25-2": 0,
        "down, factor 1.1-1.25": 0,
-       "down, factor 1-1.1": 0,
-       "up, factor 1-1.1": 0,
-       "up, factor 1.1-1.25": 0,
-       "up, factor 1.25-2": 0,
+       "down, factor 1-1.1": 2,
+       "up, factor 1-1.1": 165,
+       "up, factor 1.1-1.25": 2,
+       "up, factor 1.25-2": 3,
        "up, factor 2-10": 0,
        "up, factor over 10": 0
       },
       "verdicts": null,
-      "closer": 0,
-      "further": 0
+      "closer": 98,
+      "further": 74
      },
      "cc_fos": {
       "pairs": 2452,
       "classes": {
-       "agrees": 1850,
+       "agrees": 1628,
        "within noise": 0,
-       "differs": 601,
+       "differs": 823,
        "beyond 10x": 0,
        "zero reference": 0,
        "zero result": 0,
@@ -2172,32 +2212,32 @@
        "both": 0
       },
       "directions": {
-       "up": 601,
-       "down": 0
+       "up": 713,
+       "down": 110
       },
       "bands": {
        "down, factor over 10": 0,
        "down, factor 2-10": 0,
-       "down, factor 1.25-2": 0,
-       "down, factor 1.1-1.25": 0,
-       "down, factor 1-1.1": 0,
-       "up, factor 1-1.1": 601,
+       "down, factor 1.25-2": 1,
+       "down, factor 1.1-1.25": 1,
+       "down, factor 1-1.1": 108,
+       "up, factor 1-1.1": 713,
        "up, factor 1.1-1.25": 0,
        "up, factor 1.25-2": 0,
        "up, factor 2-10": 0,
        "up, factor over 10": 0
       },
       "verdicts": null,
-      "closer": 169,
-      "further": 432
+      "closer": 297,
+      "further": 526
      },
      "cc_luc": {
       "pairs": 2452,
       "classes": {
-       "agrees": 2366,
+       "agrees": 2251,
        "within noise": 0,
-       "differs": 0,
-       "beyond 10x": 0,
+       "differs": 114,
+       "beyond 10x": 1,
        "zero reference": 0,
        "zero result": 0,
        "sign change": 0,
@@ -2210,24 +2250,24 @@
        "both": 0
       },
       "directions": {
-       "up": 0,
-       "down": 0
+       "up": 113,
+       "down": 2
       },
       "bands": {
-       "down, factor over 10": 0,
+       "down, factor over 10": 1,
        "down, factor 2-10": 0,
-       "down, factor 1.25-2": 0,
+       "down, factor 1.25-2": 1,
        "down, factor 1.1-1.25": 0,
        "down, factor 1-1.1": 0,
-       "up, factor 1-1.1": 0,
+       "up, factor 1-1.1": 113,
        "up, factor 1.1-1.25": 0,
        "up, factor 1.25-2": 0,
        "up, factor 2-10": 0,
        "up, factor over 10": 0
       },
       "verdicts": null,
-      "closer": 0,
-      "further": 0
+      "closer": 20,
+      "further": 95
      }
     }
    },
@@ -2235,9 +2275,9 @@
     "climate": {
      "pairs": 2452,
      "classes": {
-      "agrees": 2424,
+      "agrees": 2426,
       "within noise": 0,
-      "differs": 27,
+      "differs": 25,
       "beyond 10x": 0,
       "zero reference": 0,
       "zero result": 0,
@@ -2251,18 +2291,18 @@
       "both": 0
      },
      "directions": {
-      "up": 9,
+      "up": 7,
       "down": 18
      },
      "bands": {
       "down, factor over 10": 0,
       "down, factor 2-10": 0,
       "down, factor 1.25-2": 0,
-      "down, factor 1.1-1.25": 5,
-      "down, factor 1-1.1": 13,
+      "down, factor 1.1-1.25": 2,
+      "down, factor 1-1.1": 16,
       "up, factor 1-1.1": 0,
       "up, factor 1.1-1.25": 4,
-      "up, factor 1.25-2": 5,
+      "up, factor 1.25-2": 3,
       "up, factor 2-10": 0,
       "up, factor over 10": 0
      },
@@ -2273,9 +2313,9 @@
     "ozone": {
      "pairs": 2452,
      "classes": {
-      "agrees": 1601,
+      "agrees": 1602,
       "within noise": 0,
-      "differs": 849,
+      "differs": 848,
       "beyond 10x": 0,
       "zero reference": 0,
       "zero result": 0,
@@ -2289,7 +2329,7 @@
       "both": 0
      },
      "directions": {
-      "up": 846,
+      "up": 845,
       "down": 3
      },
      "bands": {
@@ -2298,7 +2338,7 @@
       "down, factor 1.25-2": 1,
       "down, factor 1.1-1.25": 2,
       "down, factor 1-1.1": 0,
-      "up, factor 1-1.1": 449,
+      "up, factor 1-1.1": 448,
       "up, factor 1.1-1.25": 187,
       "up, factor 1.25-2": 130,
       "up, factor 2-10": 80,
@@ -2309,6 +2349,272 @@
      "further": null
     },
     "radiation": {
+     "pairs": 2452,
+     "classes": {
+      "agrees": 2438,
+      "within noise": 0,
+      "differs": 13,
+      "beyond 10x": 0,
+      "zero reference": 0,
+      "zero result": 0,
+      "sign change": 0,
+      "near zero": 1,
+      "missing": 0
+     },
+     "missing": {
+      "before": 0,
+      "after": 0,
+      "both": 0
+     },
+     "directions": {
+      "up": 8,
+      "down": 5
+     },
+     "bands": {
+      "down, factor over 10": 0,
+      "down, factor 2-10": 0,
+      "down, factor 1.25-2": 0,
+      "down, factor 1.1-1.25": 0,
+      "down, factor 1-1.1": 5,
+      "up, factor 1-1.1": 7,
+      "up, factor 1.1-1.25": 1,
+      "up, factor 1.25-2": 0,
+      "up, factor 2-10": 0,
+      "up, factor over 10": 0
+     },
+     "verdicts": null,
+     "closer": null,
+     "further": null
+    },
+    "photo_ox": {
+     "pairs": 2452,
+     "classes": {
+      "agrees": 2434,
+      "within noise": 0,
+      "differs": 17,
+      "beyond 10x": 0,
+      "zero reference": 0,
+      "zero result": 0,
+      "sign change": 0,
+      "near zero": 1,
+      "missing": 0
+     },
+     "missing": {
+      "before": 0,
+      "after": 0,
+      "both": 0
+     },
+     "directions": {
+      "up": 7,
+      "down": 10
+     },
+     "bands": {
+      "down, factor over 10": 0,
+      "down, factor 2-10": 0,
+      "down, factor 1.25-2": 2,
+      "down, factor 1.1-1.25": 3,
+      "down, factor 1-1.1": 5,
+      "up, factor 1-1.1": 3,
+      "up, factor 1.1-1.25": 3,
+      "up, factor 1.25-2": 1,
+      "up, factor 2-10": 0,
+      "up, factor over 10": 0
+     },
+     "verdicts": null,
+     "closer": null,
+     "further": null
+    },
+    "pm": {
+     "pairs": 2452,
+     "classes": {
+      "agrees": 2435,
+      "within noise": 0,
+      "differs": 16,
+      "beyond 10x": 0,
+      "zero reference": 0,
+      "zero result": 0,
+      "sign change": 0,
+      "near zero": 1,
+      "missing": 0
+     },
+     "missing": {
+      "before": 0,
+      "after": 0,
+      "both": 0
+     },
+     "directions": {
+      "up": 13,
+      "down": 3
+     },
+     "bands": {
+      "down, factor over 10": 0,
+      "down, factor 2-10": 0,
+      "down, factor 1.25-2": 2,
+      "down, factor 1.1-1.25": 0,
+      "down, factor 1-1.1": 1,
+      "up, factor 1-1.1": 6,
+      "up, factor 1.1-1.25": 4,
+      "up, factor 1.25-2": 3,
+      "up, factor 2-10": 0,
+      "up, factor over 10": 0
+     },
+     "verdicts": null,
+     "closer": null,
+     "further": null
+    },
+    "ht_nc": {
+     "pairs": 2452,
+     "classes": {
+      "agrees": 2417,
+      "within noise": 0,
+      "differs": 34,
+      "beyond 10x": 0,
+      "zero reference": 0,
+      "zero result": 0,
+      "sign change": 0,
+      "near zero": 1,
+      "missing": 0
+     },
+     "missing": {
+      "before": 0,
+      "after": 0,
+      "both": 0
+     },
+     "directions": {
+      "up": 13,
+      "down": 21
+     },
+     "bands": {
+      "down, factor over 10": 0,
+      "down, factor 2-10": 0,
+      "down, factor 1.25-2": 3,
+      "down, factor 1.1-1.25": 5,
+      "down, factor 1-1.1": 13,
+      "up, factor 1-1.1": 9,
+      "up, factor 1.1-1.25": 2,
+      "up, factor 1.25-2": 2,
+      "up, factor 2-10": 0,
+      "up, factor over 10": 0
+     },
+     "verdicts": null,
+     "closer": null,
+     "further": null
+    },
+    "ht_c": {
+     "pairs": 2452,
+     "classes": {
+      "agrees": 2056,
+      "within noise": 0,
+      "differs": 394,
+      "beyond 10x": 0,
+      "zero reference": 0,
+      "zero result": 0,
+      "sign change": 0,
+      "near zero": 2,
+      "missing": 0
+     },
+     "missing": {
+      "before": 0,
+      "after": 0,
+      "both": 0
+     },
+     "directions": {
+      "up": 16,
+      "down": 378
+     },
+     "bands": {
+      "down, factor over 10": 0,
+      "down, factor 2-10": 76,
+      "down, factor 1.25-2": 69,
+      "down, factor 1.1-1.25": 48,
+      "down, factor 1-1.1": 185,
+      "up, factor 1-1.1": 8,
+      "up, factor 1.1-1.25": 8,
+      "up, factor 1.25-2": 0,
+      "up, factor 2-10": 0,
+      "up, factor over 10": 0
+     },
+     "verdicts": null,
+     "closer": null,
+     "further": null
+    },
+    "acid": {
+     "pairs": 2452,
+     "classes": {
+      "agrees": 2104,
+      "within noise": 0,
+      "differs": 347,
+      "beyond 10x": 0,
+      "zero reference": 0,
+      "zero result": 0,
+      "sign change": 0,
+      "near zero": 1,
+      "missing": 0
+     },
+     "missing": {
+      "before": 0,
+      "after": 0,
+      "both": 0
+     },
+     "directions": {
+      "up": 345,
+      "down": 2
+     },
+     "bands": {
+      "down, factor over 10": 0,
+      "down, factor 2-10": 0,
+      "down, factor 1.25-2": 2,
+      "down, factor 1.1-1.25": 0,
+      "down, factor 1-1.1": 0,
+      "up, factor 1-1.1": 119,
+      "up, factor 1.1-1.25": 193,
+      "up, factor 1.25-2": 33,
+      "up, factor 2-10": 0,
+      "up, factor over 10": 0
+     },
+     "verdicts": null,
+     "closer": null,
+     "further": null
+    },
+    "e_fw": {
+     "pairs": 2452,
+     "classes": {
+      "agrees": 2409,
+      "within noise": 0,
+      "differs": 42,
+      "beyond 10x": 0,
+      "zero reference": 0,
+      "zero result": 0,
+      "sign change": 0,
+      "near zero": 1,
+      "missing": 0
+     },
+     "missing": {
+      "before": 0,
+      "after": 0,
+      "both": 0
+     },
+     "directions": {
+      "up": 26,
+      "down": 16
+     },
+     "bands": {
+      "down, factor over 10": 0,
+      "down, factor 2-10": 0,
+      "down, factor 1.25-2": 2,
+      "down, factor 1.1-1.25": 4,
+      "down, factor 1-1.1": 10,
+      "up, factor 1-1.1": 10,
+      "up, factor 1.1-1.25": 6,
+      "up, factor 1.25-2": 7,
+      "up, factor 2-10": 3,
+      "up, factor over 10": 0
+     },
+     "verdicts": null,
+     "closer": null,
+     "further": null
+    },
+    "e_m": {
      "pairs": 2452,
      "classes": {
       "agrees": 2433,
@@ -2327,17 +2633,55 @@
       "both": 0
      },
      "directions": {
-      "up": 13,
-      "down": 5
+      "up": 5,
+      "down": 13
+     },
+     "bands": {
+      "down, factor over 10": 0,
+      "down, factor 2-10": 1,
+      "down, factor 1.25-2": 3,
+      "down, factor 1.1-1.25": 5,
+      "down, factor 1-1.1": 4,
+      "up, factor 1-1.1": 4,
+      "up, factor 1.1-1.25": 1,
+      "up, factor 1.25-2": 0,
+      "up, factor 2-10": 0,
+      "up, factor over 10": 0
+     },
+     "verdicts": null,
+     "closer": null,
+     "further": null
+    },
+    "e_t": {
+     "pairs": 2452,
+     "classes": {
+      "agrees": 2302,
+      "within noise": 0,
+      "differs": 146,
+      "beyond 10x": 0,
+      "zero reference": 0,
+      "zero result": 0,
+      "sign change": 0,
+      "near zero": 4,
+      "missing": 0
+     },
+     "missing": {
+      "before": 0,
+      "after": 0,
+      "both": 0
+     },
+     "directions": {
+      "up": 144,
+      "down": 2
      },
      "bands": {
       "down, factor over 10": 0,
       "down, factor 2-10": 0,
-      "down, factor 1.25-2": 0,
+      "down, factor 1.25-2": 2,
       "down, factor 1.1-1.25": 0,
-      "down, factor 1-1.1": 5,
-      "up, factor 1-1.1": 8,
-      "up, factor 1.1-1.25": 3,
+      "down, factor 1-1.1": 0,
+      "up, factor 1-1.1": 95,
+      "up, factor 1.1-1.25": 47,
       "up, factor 1.25-2": 2,
       "up, factor 2-10": 0,
       "up, factor over 10": 0
@@ -2346,7 +2690,159 @@
      "closer": null,
      "further": null
     },
-    "photo_ox": {
+    "ecotox": {
+     "pairs": 2452,
+     "classes": {
+      "agrees": 2344,
+      "within noise": 0,
+      "differs": 106,
+      "beyond 10x": 0,
+      "zero reference": 0,
+      "zero result": 0,
+      "sign change": 0,
+      "near zero": 2,
+      "missing": 0
+     },
+     "missing": {
+      "before": 0,
+      "after": 0,
+      "both": 0
+     },
+     "directions": {
+      "up": 53,
+      "down": 53
+     },
+     "bands": {
+      "down, factor over 10": 0,
+      "down, factor 2-10": 4,
+      "down, factor 1.25-2": 6,
+      "down, factor 1.1-1.25": 4,
+      "down, factor 1-1.1": 39,
+      "up, factor 1-1.1": 36,
+      "up, factor 1.1-1.25": 13,
+      "up, factor 1.25-2": 1,
+      "up, factor 2-10": 3,
+      "up, factor over 10": 0
+     },
+     "verdicts": null,
+     "closer": null,
+     "further": null
+    },
+    "land": {
+     "pairs": 2452,
+     "classes": {
+      "agrees": 2359,
+      "within noise": 0,
+      "differs": 89,
+      "beyond 10x": 0,
+      "zero reference": 0,
+      "zero result": 0,
+      "sign change": 0,
+      "near zero": 4,
+      "missing": 0
+     },
+     "missing": {
+      "before": 0,
+      "after": 0,
+      "both": 0
+     },
+     "directions": {
+      "up": 48,
+      "down": 41
+     },
+     "bands": {
+      "down, factor over 10": 0,
+      "down, factor 2-10": 1,
+      "down, factor 1.25-2": 15,
+      "down, factor 1.1-1.25": 4,
+      "down, factor 1-1.1": 21,
+      "up, factor 1-1.1": 40,
+      "up, factor 1.1-1.25": 8,
+      "up, factor 1.25-2": 0,
+      "up, factor 2-10": 0,
+      "up, factor over 10": 0
+     },
+     "verdicts": null,
+     "closer": null,
+     "further": null
+    },
+    "water": {
+     "pairs": 2452,
+     "classes": {
+      "agrees": 2323,
+      "within noise": 0,
+      "differs": 128,
+      "beyond 10x": 0,
+      "zero reference": 0,
+      "zero result": 0,
+      "sign change": 0,
+      "near zero": 1,
+      "missing": 0
+     },
+     "missing": {
+      "before": 0,
+      "after": 0,
+      "both": 0
+     },
+     "directions": {
+      "up": 111,
+      "down": 17
+     },
+     "bands": {
+      "down, factor over 10": 0,
+      "down, factor 2-10": 5,
+      "down, factor 1.25-2": 5,
+      "down, factor 1.1-1.25": 1,
+      "down, factor 1-1.1": 6,
+      "up, factor 1-1.1": 76,
+      "up, factor 1.1-1.25": 24,
+      "up, factor 1.25-2": 11,
+      "up, factor 2-10": 0,
+      "up, factor over 10": 0
+     },
+     "verdicts": null,
+     "closer": null,
+     "further": null
+    },
+    "energy": {
+     "pairs": 2452,
+     "classes": {
+      "agrees": 2438,
+      "within noise": 0,
+      "differs": 13,
+      "beyond 10x": 0,
+      "zero reference": 0,
+      "zero result": 0,
+      "sign change": 0,
+      "near zero": 1,
+      "missing": 0
+     },
+     "missing": {
+      "before": 0,
+      "after": 0,
+      "both": 0
+     },
+     "directions": {
+      "up": 7,
+      "down": 6
+     },
+     "bands": {
+      "down, factor over 10": 0,
+      "down, factor 2-10": 0,
+      "down, factor 1.25-2": 0,
+      "down, factor 1.1-1.25": 4,
+      "down, factor 1-1.1": 2,
+      "up, factor 1-1.1": 1,
+      "up, factor 1.1-1.25": 3,
+      "up, factor 1.25-2": 3,
+      "up, factor 2-10": 0,
+      "up, factor over 10": 0
+     },
+     "verdicts": null,
+     "closer": null,
+     "further": null
+    },
+    "mater": {
      "pairs": 2452,
      "classes": {
       "agrees": 2432,
@@ -2371,469 +2867,13 @@
      "bands": {
       "down, factor over 10": 0,
       "down, factor 2-10": 0,
-      "down, factor 1.25-2": 2,
-      "down, factor 1.1-1.25": 3,
-      "down, factor 1-1.1": 5,
-      "up, factor 1-1.1": 3,
-      "up, factor 1.1-1.25": 5,
-      "up, factor 1.25-2": 1,
-      "up, factor 2-10": 0,
-      "up, factor over 10": 0
-     },
-     "verdicts": null,
-     "closer": null,
-     "further": null
-    },
-    "pm": {
-     "pairs": 2452,
-     "classes": {
-      "agrees": 2430,
-      "within noise": 0,
-      "differs": 21,
-      "beyond 10x": 0,
-      "zero reference": 0,
-      "zero result": 0,
-      "sign change": 0,
-      "near zero": 1,
-      "missing": 0
-     },
-     "missing": {
-      "before": 0,
-      "after": 0,
-      "both": 0
-     },
-     "directions": {
-      "up": 15,
-      "down": 6
-     },
-     "bands": {
-      "down, factor over 10": 0,
-      "down, factor 2-10": 0,
-      "down, factor 1.25-2": 2,
-      "down, factor 1.1-1.25": 0,
-      "down, factor 1-1.1": 4,
-      "up, factor 1-1.1": 6,
-      "up, factor 1.1-1.25": 5,
-      "up, factor 1.25-2": 4,
-      "up, factor 2-10": 0,
-      "up, factor over 10": 0
-     },
-     "verdicts": null,
-     "closer": null,
-     "further": null
-    },
-    "ht_nc": {
-     "pairs": 2452,
-     "classes": {
-      "agrees": 2376,
-      "within noise": 0,
-      "differs": 75,
-      "beyond 10x": 0,
-      "zero reference": 0,
-      "zero result": 0,
-      "sign change": 0,
-      "near zero": 1,
-      "missing": 0
-     },
-     "missing": {
-      "before": 0,
-      "after": 0,
-      "both": 0
-     },
-     "directions": {
-      "up": 54,
-      "down": 21
-     },
-     "bands": {
-      "down, factor over 10": 0,
-      "down, factor 2-10": 0,
-      "down, factor 1.25-2": 6,
-      "down, factor 1.1-1.25": 5,
-      "down, factor 1-1.1": 10,
-      "up, factor 1-1.1": 18,
-      "up, factor 1.1-1.25": 8,
-      "up, factor 1.25-2": 21,
-      "up, factor 2-10": 7,
-      "up, factor over 10": 0
-     },
-     "verdicts": null,
-     "closer": null,
-     "further": null
-    },
-    "ht_c": {
-     "pairs": 2452,
-     "classes": {
-      "agrees": 2053,
-      "within noise": 0,
-      "differs": 397,
-      "beyond 10x": 0,
-      "zero reference": 0,
-      "zero result": 0,
-      "sign change": 0,
-      "near zero": 2,
-      "missing": 0
-     },
-     "missing": {
-      "before": 0,
-      "after": 0,
-      "both": 0
-     },
-     "directions": {
-      "up": 17,
-      "down": 380
-     },
-     "bands": {
-      "down, factor over 10": 0,
-      "down, factor 2-10": 75,
-      "down, factor 1.25-2": 69,
-      "down, factor 1.1-1.25": 48,
-      "down, factor 1-1.1": 188,
-      "up, factor 1-1.1": 8,
-      "up, factor 1.1-1.25": 9,
-      "up, factor 1.25-2": 0,
-      "up, factor 2-10": 0,
-      "up, factor over 10": 0
-     },
-     "verdicts": null,
-     "closer": null,
-     "further": null
-    },
-    "acid": {
-     "pairs": 2452,
-     "classes": {
-      "agrees": 2102,
-      "within noise": 0,
-      "differs": 349,
-      "beyond 10x": 0,
-      "zero reference": 0,
-      "zero result": 0,
-      "sign change": 0,
-      "near zero": 1,
-      "missing": 0
-     },
-     "missing": {
-      "before": 0,
-      "after": 0,
-      "both": 0
-     },
-     "directions": {
-      "up": 347,
-      "down": 2
-     },
-     "bands": {
-      "down, factor over 10": 0,
-      "down, factor 2-10": 0,
-      "down, factor 1.25-2": 2,
-      "down, factor 1.1-1.25": 0,
-      "down, factor 1-1.1": 0,
-      "up, factor 1-1.1": 119,
-      "up, factor 1.1-1.25": 194,
-      "up, factor 1.25-2": 34,
-      "up, factor 2-10": 0,
-      "up, factor over 10": 0
-     },
-     "verdicts": null,
-     "closer": null,
-     "further": null
-    },
-    "e_fw": {
-     "pairs": 2452,
-     "classes": {
-      "agrees": 2404,
-      "within noise": 0,
-      "differs": 47,
-      "beyond 10x": 0,
-      "zero reference": 0,
-      "zero result": 0,
-      "sign change": 0,
-      "near zero": 1,
-      "missing": 0
-     },
-     "missing": {
-      "before": 0,
-      "after": 0,
-      "both": 0
-     },
-     "directions": {
-      "up": 28,
-      "down": 19
-     },
-     "bands": {
-      "down, factor over 10": 0,
-      "down, factor 2-10": 0,
-      "down, factor 1.25-2": 5,
-      "down, factor 1.1-1.25": 4,
-      "down, factor 1-1.1": 10,
-      "up, factor 1-1.1": 10,
-      "up, factor 1.1-1.25": 7,
-      "up, factor 1.25-2": 8,
-      "up, factor 2-10": 3,
-      "up, factor over 10": 0
-     },
-     "verdicts": null,
-     "closer": null,
-     "further": null
-    },
-    "e_m": {
-     "pairs": 2452,
-     "classes": {
-      "agrees": 2428,
-      "within noise": 0,
-      "differs": 23,
-      "beyond 10x": 0,
-      "zero reference": 0,
-      "zero result": 0,
-      "sign change": 0,
-      "near zero": 1,
-      "missing": 0
-     },
-     "missing": {
-      "before": 0,
-      "after": 0,
-      "both": 0
-     },
-     "directions": {
-      "up": 7,
-      "down": 16
-     },
-     "bands": {
-      "down, factor over 10": 0,
-      "down, factor 2-10": 1,
-      "down, factor 1.25-2": 3,
-      "down, factor 1.1-1.25": 8,
+      "down, factor 1.25-2": 4,
+      "down, factor 1.1-1.25": 2,
       "down, factor 1-1.1": 4,
       "up, factor 1-1.1": 5,
-      "up, factor 1.1-1.25": 1,
-      "up, factor 1.25-2": 1,
-      "up, factor 2-10": 0,
-      "up, factor over 10": 0
-     },
-     "verdicts": null,
-     "closer": null,
-     "further": null
-    },
-    "e_t": {
-     "pairs": 2452,
-     "classes": {
-      "agrees": 2297,
-      "within noise": 0,
-      "differs": 151,
-      "beyond 10x": 0,
-      "zero reference": 0,
-      "zero result": 0,
-      "sign change": 0,
-      "near zero": 4,
-      "missing": 0
-     },
-     "missing": {
-      "before": 0,
-      "after": 0,
-      "both": 0
-     },
-     "directions": {
-      "up": 146,
-      "down": 5
-     },
-     "bands": {
-      "down, factor over 10": 0,
-      "down, factor 2-10": 0,
-      "down, factor 1.25-2": 2,
-      "down, factor 1.1-1.25": 0,
-      "down, factor 1-1.1": 3,
-      "up, factor 1-1.1": 95,
-      "up, factor 1.1-1.25": 49,
-      "up, factor 1.25-2": 2,
-      "up, factor 2-10": 0,
-      "up, factor over 10": 0
-     },
-     "verdicts": null,
-     "closer": null,
-     "further": null
-    },
-    "ecotox": {
-     "pairs": 2452,
-     "classes": {
-      "agrees": 1958,
-      "within noise": 0,
-      "differs": 485,
-      "beyond 10x": 7,
-      "zero reference": 0,
-      "zero result": 0,
-      "sign change": 0,
-      "near zero": 2,
-      "missing": 0
-     },
-     "missing": {
-      "before": 0,
-      "after": 0,
-      "both": 0
-     },
-     "directions": {
-      "up": 444,
-      "down": 48
-     },
-     "bands": {
-      "down, factor over 10": 0,
-      "down, factor 2-10": 4,
-      "down, factor 1.25-2": 5,
-      "down, factor 1.1-1.25": 3,
-      "down, factor 1-1.1": 36,
-      "up, factor 1-1.1": 296,
-      "up, factor 1.1-1.25": 98,
-      "up, factor 1.25-2": 32,
-      "up, factor 2-10": 11,
-      "up, factor over 10": 7
-     },
-     "verdicts": null,
-     "closer": null,
-     "further": null
-    },
-    "land": {
-     "pairs": 2452,
-     "classes": {
-      "agrees": 2357,
-      "within noise": 0,
-      "differs": 91,
-      "beyond 10x": 0,
-      "zero reference": 0,
-      "zero result": 0,
-      "sign change": 0,
-      "near zero": 4,
-      "missing": 0
-     },
-     "missing": {
-      "before": 0,
-      "after": 0,
-      "both": 0
-     },
-     "directions": {
-      "up": 50,
-      "down": 41
-     },
-     "bands": {
-      "down, factor over 10": 0,
-      "down, factor 2-10": 1,
-      "down, factor 1.25-2": 15,
-      "down, factor 1.1-1.25": 4,
-      "down, factor 1-1.1": 21,
-      "up, factor 1-1.1": 40,
-      "up, factor 1.1-1.25": 10,
+      "up, factor 1.1-1.25": 4,
       "up, factor 1.25-2": 0,
       "up, factor 2-10": 0,
-      "up, factor over 10": 0
-     },
-     "verdicts": null,
-     "closer": null,
-     "further": null
-    },
-    "water": {
-     "pairs": 2452,
-     "classes": {
-      "agrees": 231,
-      "within noise": 0,
-      "differs": 2206,
-      "beyond 10x": 13,
-      "zero reference": 0,
-      "zero result": 0,
-      "sign change": 1,
-      "near zero": 1,
-      "missing": 0
-     },
-     "missing": {
-      "before": 0,
-      "after": 0,
-      "both": 0
-     },
-     "directions": {
-      "up": 1955,
-      "down": 265
-     },
-     "bands": {
-      "down, factor over 10": 11,
-      "down, factor 2-10": 53,
-      "down, factor 1.25-2": 67,
-      "down, factor 1.1-1.25": 74,
-      "down, factor 1-1.1": 60,
-      "up, factor 1-1.1": 227,
-      "up, factor 1.1-1.25": 630,
-      "up, factor 1.25-2": 761,
-      "up, factor 2-10": 334,
-      "up, factor over 10": 2
-     },
-     "verdicts": null,
-     "closer": null,
-     "further": null
-    },
-    "energy": {
-     "pairs": 2452,
-     "classes": {
-      "agrees": 2436,
-      "within noise": 0,
-      "differs": 15,
-      "beyond 10x": 0,
-      "zero reference": 0,
-      "zero result": 0,
-      "sign change": 0,
-      "near zero": 1,
-      "missing": 0
-     },
-     "missing": {
-      "before": 0,
-      "after": 0,
-      "both": 0
-     },
-     "directions": {
-      "up": 9,
-      "down": 6
-     },
-     "bands": {
-      "down, factor over 10": 0,
-      "down, factor 2-10": 0,
-      "down, factor 1.25-2": 0,
-      "down, factor 1.1-1.25": 4,
-      "down, factor 1-1.1": 2,
-      "up, factor 1-1.1": 1,
-      "up, factor 1.1-1.25": 5,
-      "up, factor 1.25-2": 3,
-      "up, factor 2-10": 0,
-      "up, factor over 10": 0
-     },
-     "verdicts": null,
-     "closer": null,
-     "further": null
-    },
-    "mater": {
-     "pairs": 2452,
-     "classes": {
-      "agrees": 2293,
-      "within noise": 0,
-      "differs": 158,
-      "beyond 10x": 0,
-      "zero reference": 0,
-      "zero result": 0,
-      "sign change": 0,
-      "near zero": 1,
-      "missing": 0
-     },
-     "missing": {
-      "before": 0,
-      "after": 0,
-      "both": 0
-     },
-     "directions": {
-      "up": 153,
-      "down": 5
-     },
-     "bands": {
-      "down, factor over 10": 0,
-      "down, factor 2-10": 0,
-      "down, factor 1.25-2": 2,
-      "down, factor 1.1-1.25": 2,
-      "down, factor 1-1.1": 1,
-      "up, factor 1-1.1": 97,
-      "up, factor 1.1-1.25": 47,
-      "up, factor 1.25-2": 8,
-      "up, factor 2-10": 1,
       "up, factor over 10": 0
      },
      "verdicts": null,
@@ -2843,9 +2883,9 @@
     "cc_bio": {
      "pairs": 2452,
      "classes": {
-      "agrees": 2335,
+      "agrees": 2342,
       "within noise": 0,
-      "differs": 88,
+      "differs": 81,
       "beyond 10x": 0,
       "zero reference": 0,
       "zero result": 0,
@@ -2860,14 +2900,14 @@
      },
      "directions": {
       "up": 11,
-      "down": 77
+      "down": 70
      },
      "bands": {
       "down, factor over 10": 0,
       "down, factor 2-10": 9,
-      "down, factor 1.25-2": 45,
-      "down, factor 1.1-1.25": 12,
-      "down, factor 1-1.1": 11,
+      "down, factor 1.25-2": 42,
+      "down, factor 1.1-1.25": 10,
+      "down, factor 1-1.1": 9,
       "up, factor 1-1.1": 5,
       "up, factor 1.1-1.25": 5,
       "up, factor 1.25-2": 0,
@@ -2881,9 +2921,9 @@
     "cc_fos": {
      "pairs": 2452,
      "classes": {
-      "agrees": 2405,
+      "agrees": 2407,
       "within noise": 0,
-      "differs": 36,
+      "differs": 34,
       "beyond 10x": 10,
       "zero reference": 0,
       "zero result": 0,
@@ -2897,18 +2937,18 @@
       "both": 0
      },
      "directions": {
-      "up": 15,
+      "up": 13,
       "down": 31
      },
      "bands": {
       "down, factor over 10": 10,
       "down, factor 2-10": 1,
       "down, factor 1.25-2": 0,
-      "down, factor 1.1-1.25": 6,
-      "down, factor 1-1.1": 14,
+      "down, factor 1.1-1.25": 3,
+      "down, factor 1-1.1": 17,
       "up, factor 1-1.1": 4,
-      "up, factor 1.1-1.25": 7,
-      "up, factor 1.25-2": 4,
+      "up, factor 1.1-1.25": 6,
+      "up, factor 1.25-2": 3,
       "up, factor 2-10": 0,
       "up, factor over 10": 0
      },
@@ -2919,10 +2959,10 @@
     "cc_luc": {
      "pairs": 2452,
      "classes": {
-      "agrees": 2334,
+      "agrees": 2336,
       "within noise": 0,
-      "differs": 30,
-      "beyond 10x": 2,
+      "differs": 29,
+      "beyond 10x": 1,
       "zero reference": 0,
       "zero result": 0,
       "sign change": 0,
@@ -2935,7 +2975,7 @@
       "both": 0
      },
      "directions": {
-      "up": 9,
+      "up": 7,
       "down": 23
      },
      "bands": {
@@ -2946,9 +2986,9 @@
       "down, factor 1-1.1": 1,
       "up, factor 1-1.1": 3,
       "up, factor 1.1-1.25": 3,
-      "up, factor 1.25-2": 1,
+      "up, factor 1.25-2": 0,
       "up, factor 2-10": 1,
-      "up, factor over 10": 1
+      "up, factor over 10": 0
      },
      "verdicts": null,
      "closer": null,
@@ -2959,174 +2999,174 @@
   "attribution": {
    "climate": {
     "dominant": {
-     "first": 27,
+     "first": 25,
      "current": 0
     },
     "not_attributable": 0,
     "spread": 0,
-    "unexplained_moved": 544
+    "unexplained_moved": 739
    },
    "ozone": {
     "dominant": {
-     "first": 842,
+     "first": 841,
      "current": 1
     },
     "not_attributable": 0,
     "spread": 6,
-    "unexplained_moved": 1694
+    "unexplained_moved": 1728
    },
    "radiation": {
+    "dominant": {
+     "first": 13,
+     "current": 0
+    },
+    "not_attributable": 0,
+    "spread": 0,
+    "unexplained_moved": 782
+   },
+   "photo_ox": {
+    "dominant": {
+     "first": 17,
+     "current": 0
+    },
+    "not_attributable": 0,
+    "spread": 0,
+    "unexplained_moved": 1092
+   },
+   "pm": {
+    "dominant": {
+     "first": 16,
+     "current": 0
+    },
+    "not_attributable": 0,
+    "spread": 0,
+    "unexplained_moved": 906
+   },
+   "ht_nc": {
+    "dominant": {
+     "first": 32,
+     "current": 1
+    },
+    "not_attributable": 0,
+    "spread": 1,
+    "unexplained_moved": 2410
+   },
+   "ht_c": {
+    "dominant": {
+     "first": 272,
+     "current": 103
+    },
+    "not_attributable": 0,
+    "spread": 19,
+    "unexplained_moved": 2274
+   },
+   "acid": {
+    "dominant": {
+     "first": 347,
+     "current": 0
+    },
+    "not_attributable": 0,
+    "spread": 0,
+    "unexplained_moved": 524
+   },
+   "e_fw": {
+    "dominant": {
+     "first": 42,
+     "current": 0
+    },
+    "not_attributable": 0,
+    "spread": 0,
+    "unexplained_moved": 300
+   },
+   "e_m": {
     "dominant": {
      "first": 18,
      "current": 0
     },
     "not_attributable": 0,
     "spread": 0,
-    "unexplained_moved": 359
-   },
-   "photo_ox": {
-    "dominant": {
-     "first": 19,
-     "current": 0
-    },
-    "not_attributable": 0,
-    "spread": 0,
-    "unexplained_moved": 958
-   },
-   "pm": {
-    "dominant": {
-     "first": 21,
-     "current": 0
-    },
-    "not_attributable": 0,
-    "spread": 0,
-    "unexplained_moved": 776
-   },
-   "ht_nc": {
-    "dominant": {
-     "first": 73,
-     "current": 1
-    },
-    "not_attributable": 0,
-    "spread": 1,
-    "unexplained_moved": 2253
-   },
-   "ht_c": {
-    "dominant": {
-     "first": 277,
-     "current": 101
-    },
-    "not_attributable": 0,
-    "spread": 19,
-    "unexplained_moved": 2271
-   },
-   "acid": {
-    "dominant": {
-     "first": 349,
-     "current": 0
-    },
-    "not_attributable": 0,
-    "spread": 0,
-    "unexplained_moved": 349
-   },
-   "e_fw": {
-    "dominant": {
-     "first": 47,
-     "current": 0
-    },
-    "not_attributable": 0,
-    "spread": 0,
-    "unexplained_moved": 47
-   },
-   "e_m": {
-    "dominant": {
-     "first": 23,
-     "current": 0
-    },
-    "not_attributable": 0,
-    "spread": 0,
-    "unexplained_moved": 23
+    "unexplained_moved": 209
    },
    "e_t": {
     "dominant": {
-     "first": 151,
+     "first": 146,
      "current": 0
     },
     "not_attributable": 0,
     "spread": 0,
-    "unexplained_moved": 151
+    "unexplained_moved": 320
    },
    "ecotox": {
     "dominant": {
-     "first": 467,
-     "current": 12
+     "first": 75,
+     "current": 19
     },
     "not_attributable": 0,
-    "spread": 13,
-    "unexplained_moved": 2291
+    "spread": 12,
+    "unexplained_moved": 2445
    },
    "land": {
     "dominant": {
-     "first": 91,
+     "first": 89,
      "current": 0
     },
     "not_attributable": 0,
     "spread": 0,
-    "unexplained_moved": 91
+    "unexplained_moved": 238
    },
    "water": {
     "dominant": {
-     "first": 2220,
-     "current": 0
+     "first": 117,
+     "current": 11
     },
     "not_attributable": 0,
     "spread": 0,
-    "unexplained_moved": 2383
+    "unexplained_moved": 2451
    },
    "energy": {
     "dominant": {
-     "first": 15,
+     "first": 13,
      "current": 0
     },
     "not_attributable": 0,
     "spread": 0,
-    "unexplained_moved": 15
+    "unexplained_moved": 391
    },
    "mater": {
     "dominant": {
-     "first": 158,
-     "current": 0
+     "first": 14,
+     "current": 3
     },
     "not_attributable": 0,
-    "spread": 0,
-    "unexplained_moved": 158
+    "spread": 2,
+    "unexplained_moved": 2451
    },
    "cc_bio": {
     "dominant": {
-     "first": 88,
+     "first": 81,
      "current": 0
     },
     "not_attributable": 0,
     "spread": 0,
-    "unexplained_moved": 88
+    "unexplained_moved": 252
    },
    "cc_fos": {
     "dominant": {
-     "first": 46,
+     "first": 44,
      "current": 0
     },
     "not_attributable": 0,
     "spread": 0,
-    "unexplained_moved": 628
+    "unexplained_moved": 847
    },
    "cc_luc": {
     "dominant": {
-     "first": 32,
+     "first": 30,
      "current": 0
     },
     "not_attributable": 0,
     "spread": 0,
-    "unexplained_moved": 32
+    "unexplained_moved": 142
    }
   },
   "items": [
@@ -3145,17 +3185,17 @@
      "ozone": [
       2.088956e-08,
       2.698673132974823e-08,
-      2.6986934021956564e-08
+      2.698693402195656e-08
      ],
      "radiation": [
       0.13205543,
       0.1319105464660309,
-      0.13191047235076814
+      0.13191047235076817
      ],
      "photo_ox": [
       0.0048145708,
       0.004829609423039925,
-      0.004829612120171506
+      0.004829612120171505
      ],
      "pm": [
       6.1707598e-08,
@@ -3165,7 +3205,7 @@
      "ht_nc": [
       1.2462335e-08,
       1.2665894731408801e-08,
-      1.266604389979188e-08
+      1.2665908840615015e-08
      ],
      "ht_c": [
       3.6472315e-10,
@@ -3195,7 +3235,7 @@
      "ecotox": [
       4.1857552,
       4.38017255542032,
-      4.380739328129094
+      4.379970430550798
      ],
      "land": [
       79.608,
@@ -3205,7 +3245,7 @@
      "water": [
       -15.777884,
       31.358313328046815,
-      31.358313328046815
+      -15.778712963895554
      ],
      "energy": [
       15.418942,
@@ -3215,7 +3255,7 @@
      "mater": [
       8.5472308e-06,
       8.715802017494265e-06,
-      8.715802017494265e-06
+      8.58543155977389e-06
      ],
      "cc_bio": [
       0.013919866,
@@ -3301,8 +3341,8 @@
      ],
      "water": [
       "sign change",
-      "agrees",
-      "sign change"
+      "sign change",
+      "agrees"
      ],
      "energy": [
       "agrees",
@@ -3311,7 +3351,7 @@
      ],
      "mater": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "cc_bio": [
@@ -3388,7 +3428,7 @@
      ],
      "ecotox": [
       null,
-      "up",
+      "down",
       null
      ],
      "land": [
@@ -3398,8 +3438,8 @@
      ],
      "water": [
       "up",
-      null,
-      "up"
+      "down",
+      null
      ],
      "energy": [
       null,
@@ -3408,7 +3448,7 @@
      ],
      "mater": [
       null,
-      null,
+      "down",
       null
      ],
      "cc_bio": [
@@ -3485,7 +3525,7 @@
      ],
      "ecotox": [
       null,
-      "up, factor 1-1.1",
+      "down, factor 1-1.1",
       null
      ],
      "land": [
@@ -3505,7 +3545,7 @@
      ],
      "mater": [
       null,
-      null,
+      "down, factor 1-1.1",
       null
      ],
      "cc_bio": [
@@ -3537,104 +3577,104 @@
      "climate": [
       7.2015801,
       9.502493978381773,
-      9.502542547789567
+      7.191180064053273
      ],
      "ozone": [
       9.9051036e-08,
       1.7740564132310042e-07,
-      1.7744460174189244e-07
+      1.6226501180985926e-07
      ],
      "radiation": [
       0.56550981,
       0.6594808960862589,
-      0.6594541901543753
+      0.5648372964849868
      ],
      "photo_ox": [
       0.038856384,
       0.04513700841928875,
-      0.04513723869811648
+      0.03843378120277752
      ],
      "pm": [
       3.204327e-07,
       4.7265777617376455e-07,
-      4.749047327581397e-07
+      3.188688125268153e-07
      ],
      "ht_nc": [
       3.9418845e-08,
       6.733212644218025e-08,
-      6.732950102202517e-08
+      4.154708039386008e-08
      ],
      "ht_c": [
       2.6427314e-09,
       3.051633943641487e-09,
-      3.059442361319247e-09
+      1.14738482199781e-09
      ],
      "acid": [
       0.036670405,
       0.04792857140639225,
-      0.04792857140639224
+      0.03760094896594924
      ],
      "e_fw": [
       0.0049006927,
       0.006176902895080109,
-      0.006176902895080109
+      0.004897595491098831
      ],
      "e_m": [
       0.016382147,
       0.023726492147581463,
-      0.02372649214758146
+      0.016258162241213577
      ],
      "e_t": [
       0.12745867,
       0.15787017194705827,
-      0.15787017194705824
+      0.1304321494855629
      ],
      "ecotox": [
       45.349014,
       78.87225020877878,
-      78.92164375551937
+      47.080663483621365
      ],
      "land": [
       308.07866,
       367.3730725446977,
-      367.3730725446977
+      307.87821019934694
      ],
      "water": [
       1.0377637,
       3.1968630534137144,
-      3.1968630534137144
+      1.0317853788359186
      ],
      "energy": [
       75.066425,
       91.15953395434161,
-      91.1595339543416
+      74.57193103039391
      ],
      "mater": [
       2.0410178e-05,
       6.389980064975906e-05,
-      6.389980064975905e-05
+      2.0263437743216643e-05
      ],
      "cc_bio": [
       2.108705,
       2.1158885674304195,
-      2.115888567430419
+      2.1083631902457842
      ],
      "cc_fos": [
       5.0853523,
       6.546358382941,
-      6.546406952348796
+      5.075302075011329
      ],
      "cc_luc": [
       0.0075228364,
       0.8402470280103517,
-      0.8402470280103517
+      0.007514798796158676
      ]
     },
     "classes": {
      "climate": [
       "differs",
       "differs",
-      "differs"
+      "agrees"
      ],
      "ozone": [
       "differs",
@@ -3644,17 +3684,17 @@
      "radiation": [
       "differs",
       "differs",
-      "differs"
+      "agrees"
      ],
      "photo_ox": [
       "differs",
       "differs",
-      "differs"
+      "agrees"
      ],
      "pm": [
       "differs",
       "differs",
-      "differs"
+      "agrees"
      ],
      "ht_nc": [
       "differs",
@@ -3668,90 +3708,90 @@
      ],
      "acid": [
       "differs",
-      "agrees",
-      "differs"
+      "differs",
+      "agrees"
      ],
      "e_fw": [
       "differs",
-      "agrees",
-      "differs"
+      "differs",
+      "agrees"
      ],
      "e_m": [
       "differs",
-      "agrees",
-      "differs"
+      "differs",
+      "agrees"
      ],
      "e_t": [
       "differs",
-      "agrees",
-      "differs"
+      "differs",
+      "agrees"
      ],
      "ecotox": [
       "differs",
       "differs",
-      "differs"
+      "agrees"
      ],
      "land": [
       "differs",
-      "agrees",
-      "differs"
+      "differs",
+      "agrees"
      ],
      "water": [
       "differs",
-      "agrees",
-      "differs"
+      "differs",
+      "agrees"
      ],
      "energy": [
       "differs",
-      "agrees",
-      "differs"
+      "differs",
+      "agrees"
      ],
      "mater": [
       "differs",
-      "agrees",
-      "differs"
+      "differs",
+      "agrees"
      ],
      "cc_bio": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "cc_fos": [
       "differs",
       "differs",
-      "differs"
+      "agrees"
      ],
      "cc_luc": [
       "beyond 10x",
-      "agrees",
-      "beyond 10x"
+      "beyond 10x",
+      "agrees"
      ]
     },
     "directions": {
      "climate": [
       "up",
-      "up",
-      "up"
+      "down",
+      null
      ],
      "ozone": [
       "up",
-      "up",
+      "down",
       "up"
      ],
      "radiation": [
       "up",
       "down",
-      "up"
+      null
      ],
      "photo_ox": [
       "up",
-      "up",
-      "up"
+      "down",
+      null
      ],
      "pm": [
       "up",
-      "up",
-      "up"
+      "down",
+      null
      ],
      "ht_nc": [
       "up",
@@ -3760,165 +3800,165 @@
      ],
      "ht_c": [
       "up",
-      "up",
-      "up"
+      "down",
+      "down"
      ],
      "acid": [
       "up",
-      null,
-      "up"
+      "down",
+      null
      ],
      "e_fw": [
       "up",
-      null,
-      "up"
+      "down",
+      null
      ],
      "e_m": [
       "up",
-      null,
-      "up"
+      "down",
+      null
      ],
      "e_t": [
       "up",
-      null,
-      "up"
+      "down",
+      null
      ],
      "ecotox": [
       "up",
-      "up",
-      "up"
+      "down",
+      null
      ],
      "land": [
       "up",
-      null,
-      "up"
+      "down",
+      null
      ],
      "water": [
       "up",
-      null,
-      "up"
+      "down",
+      null
      ],
      "energy": [
       "up",
-      null,
-      "up"
+      "down",
+      null
      ],
      "mater": [
       "up",
-      null,
-      "up"
+      "down",
+      null
      ],
      "cc_bio": [
       null,
-      null,
+      "down",
       null
      ],
      "cc_fos": [
       "up",
-      "up",
-      "up"
+      "down",
+      null
      ],
      "cc_luc": [
       "up",
-      null,
-      "up"
+      "down",
+      null
      ]
     },
     "bands": {
      "climate": [
       "up, factor 1.25-2",
-      "up, factor 1-1.1",
-      "up, factor 1.25-2"
+      "down, factor 1.25-2",
+      null
      ],
      "ozone": [
       "up, factor 1.25-2",
-      "up, factor 1-1.1",
+      "down, factor 1-1.1",
       "up, factor 1.25-2"
      ],
      "radiation": [
       "up, factor 1.1-1.25",
-      "down, factor 1-1.1",
-      "up, factor 1.1-1.25"
+      "down, factor 1.1-1.25",
+      null
      ],
      "photo_ox": [
       "up, factor 1.1-1.25",
-      "up, factor 1-1.1",
-      "up, factor 1.1-1.25"
+      "down, factor 1.1-1.25",
+      null
      ],
      "pm": [
       "up, factor 1.25-2",
-      "up, factor 1-1.1",
-      "up, factor 1.25-2"
+      "down, factor 1.25-2",
+      null
      ],
      "ht_nc": [
       "up, factor 1.25-2",
-      "down, factor 1-1.1",
-      "up, factor 1.25-2"
+      "down, factor 1.25-2",
+      "up, factor 1-1.1"
      ],
      "ht_c": [
       "up, factor 1.1-1.25",
-      "up, factor 1-1.1",
-      "up, factor 1.1-1.25"
+      "down, factor 2-10",
+      "down, factor 2-10"
      ],
      "acid": [
       "up, factor 1.25-2",
-      null,
-      "up, factor 1.25-2"
+      "down, factor 1.25-2",
+      null
      ],
      "e_fw": [
       "up, factor 1.25-2",
-      null,
-      "up, factor 1.25-2"
+      "down, factor 1.25-2",
+      null
      ],
      "e_m": [
       "up, factor 1.25-2",
-      null,
-      "up, factor 1.25-2"
+      "down, factor 1.25-2",
+      null
      ],
      "e_t": [
       "up, factor 1.1-1.25",
-      null,
-      "up, factor 1.1-1.25"
+      "down, factor 1.1-1.25",
+      null
      ],
      "ecotox": [
       "up, factor 1.25-2",
-      "up, factor 1-1.1",
-      "up, factor 1.25-2"
+      "down, factor 1.25-2",
+      null
      ],
      "land": [
       "up, factor 1.1-1.25",
-      null,
-      "up, factor 1.1-1.25"
+      "down, factor 1.1-1.25",
+      null
      ],
      "water": [
       "up, factor 2-10",
-      null,
-      "up, factor 2-10"
+      "down, factor 2-10",
+      null
      ],
      "energy": [
       "up, factor 1.1-1.25",
-      null,
-      "up, factor 1.1-1.25"
+      "down, factor 1.1-1.25",
+      null
      ],
      "mater": [
       "up, factor 2-10",
-      null,
-      "up, factor 2-10"
+      "down, factor 2-10",
+      null
      ],
      "cc_bio": [
       null,
-      null,
+      "down, factor 1-1.1",
       null
      ],
      "cc_fos": [
       "up, factor 1.25-2",
-      "up, factor 1-1.1",
-      "up, factor 1.25-2"
+      "down, factor 1.25-2",
+      null
      ],
      "cc_luc": [
       "up, factor over 10",
-      null,
-      "up, factor over 10"
+      "down, factor over 10",
+      null
      ]
     },
     "verdicts": null,
@@ -3934,97 +3974,97 @@
      "climate": [
       23.799591,
       22.855158236417925,
-      22.855158241124222
+      22.85515753024443
      ],
      "ozone": [
       2.5369179e-06,
       2.5431182903774416e-06,
-      2.5431183042026333e-06
+      2.5431182769358783e-06
      ],
      "radiation": [
       2.2892787,
       2.2880210496848834,
-      2.288021048687913
+      2.2880189007848992
      ],
      "photo_ox": [
       0.09531137,
       0.09534549196468084,
-      0.09534549219160306
+      0.09534549054113702
      ],
      "pm": [
       1.5947815e-06,
       1.594516126837396e-06,
-      1.5945163724119778e-06
+      1.5945163517180985e-06
      ],
      "ht_nc": [
       2.8983545e-07,
       2.907438626873283e-07,
-      2.8768834403762947e-07
+      2.875708217612233e-07
      ],
      "ht_c": [
       8.3761589e-09,
       8.624687813735995e-09,
-      8.42293389865526e-09
+      8.422933775938541e-09
      ],
      "acid": [
       0.14701053,
       0.1490417525089623,
-      0.1490417525089623
+      0.14904175050372925
      ],
      "e_fw": [
       0.010417985,
       0.010426241364553203,
-      0.010426241364553201
+      0.0104262412354981
      ],
      "e_m": [
       0.14853464,
       0.14781097771843366,
-      0.14781097771843363
+      0.14781097717719144
      ],
      "e_t": [
       0.394532,
       0.3962206668468135,
-      0.3962206668468135
+      0.3962206628492498
      ],
      "ecotox": [
       363.0515,
       366.3398892633715,
-      365.5927932295148
+      364.7286005428409
      ],
      "land": [
       325.98142,
       316.4147561270322,
-      316.4147561270321
+      316.41476038729553
      ],
      "water": [
       216.80366,
       3.843036388393977,
-      3.8429986828534
+      216.17972333643476
      ],
      "energy": [
       288.94448,
       288.9542853501425,
-      288.9542853501425
+      288.9542234633332
      ],
      "mater": [
       6.9756362e-05,
       7.186493774931855e-05,
-      7.186493774931855e-05
+      6.966703349040555e-05
      ],
      "cc_bio": [
       0.37132497,
       0.3729078359007023,
-      0.37290783590070237
+      0.3729078360853715
      ],
      "cc_fos": [
       22.532091,
       21.570550682917588,
-      21.570550687623886
+      21.570549976979976
      ],
      "cc_luc": [
       0.89617547,
       0.9116997175996318,
-      0.9116997175996319
+      0.9116997171790906
      ]
     },
     "classes": {
@@ -4095,8 +4135,8 @@
      ],
      "water": [
       "beyond 10x",
-      "differs",
-      "beyond 10x"
+      "beyond 10x",
+      "agrees"
      ],
      "energy": [
       "agrees",
@@ -4105,7 +4145,7 @@
      ],
      "mater": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "cc_bio": [
@@ -4192,8 +4232,8 @@
      ],
      "water": [
       "down",
-      "down",
-      "down"
+      "up",
+      null
      ],
      "energy": [
       null,
@@ -4202,7 +4242,7 @@
      ],
      "mater": [
       null,
-      null,
+      "down",
       null
      ],
      "cc_bio": [
@@ -4289,8 +4329,8 @@
      ],
      "water": [
       "down, factor over 10",
-      "down, factor 1-1.1",
-      "down, factor over 10"
+      "up, factor over 10",
+      null
      ],
      "energy": [
       null,
@@ -4299,7 +4339,7 @@
      ],
      "mater": [
       null,
-      null,
+      "down, factor 1-1.1",
       null
      ],
      "cc_bio": [
@@ -4331,97 +4371,97 @@
      "climate": [
       18.726105,
       17.943992963735937,
-      17.94399296753495
+      17.943992419113656
      ],
      "ozone": [
       2.036691e-06,
       2.0413736818672844e-06,
-      2.0413736930272023e-06
+      2.041373671991765e-06
      ],
      "radiation": [
       1.9428251,
       1.9425159398815348,
-      1.942515939076764
+      1.9425142820375678
      ],
      "photo_ox": [
       0.073475568,
       0.07350937990757879,
-      0.07350938009075411
+      0.0735093788174717
      ],
      "pm": [
       1.226611e-06,
       1.2265994860160162e-06,
-      1.2265996871170418e-06
+      1.2265996711523687e-06
      ],
      "ht_nc": [
       2.3040048e-07,
       2.3127871125921434e-07,
-      2.2876955338863915e-07
+      2.2867333775394564e-07
      ],
      "ht_c": [
       6.60854e-09,
       6.846688100434965e-09,
-      6.686342348768308e-09
+      6.686342254096243e-09
      ],
      "acid": [
       0.11666342,
       0.11672048223416114,
-      0.11672048223416115
+      0.11672048068718734
      ],
      "e_fw": [
       0.0092859967,
       0.00929233613094129,
-      0.009292336130941293
+      0.009292336031379368
      ],
      "e_m": [
       0.12217428,
       0.12158160997501864,
-      0.12158160997501866
+      0.12158160955746734
      ],
      "e_t": [
       0.30566359,
       0.3050354875609662,
-      0.30503548756096627
+      0.3050354844769721
      ],
      "ecotox": [
       303.28738,
       305.97478203521035,
-      305.3777668700487
+      304.6702197056727
      ],
      "land": [
       258.88834,
       251.09275154427456,
-      251.09275154427468
+      251.09275483093342
      ],
      "water": [
       177.55472,
       3.158331239746939,
-      3.1583312394907876
+      177.044004895039
      ],
      "energy": [
       220.10396,
       220.10971037548578,
-      220.10971037548583
+      220.1096626317711
      ],
      "mater": [
       5.624941e-05,
       5.794655539490792e-05,
-      5.7946555394907924e-05
+      5.617193677684187e-05
      ],
      "cc_bio": [
       0.91549461,
       0.9167959216712679,
-      0.9167959216712681
+      0.9167959218137343
      ],
      "cc_fos": [
       17.078368,
       16.282239206771628,
-      16.28223921057064
+      16.282238662331316
      ],
      "cc_luc": [
       0.73224228,
       0.7449578352930395,
-      0.7449578352930394
+      0.7449578349686046
      ]
     },
     "classes": {
@@ -4492,8 +4532,8 @@
      ],
      "water": [
       "beyond 10x",
-      "agrees",
-      "beyond 10x"
+      "beyond 10x",
+      "agrees"
      ],
      "energy": [
       "agrees",
@@ -4502,7 +4542,7 @@
      ],
      "mater": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "cc_bio": [
@@ -4589,8 +4629,8 @@
      ],
      "water": [
       "down",
-      null,
-      "down"
+      "up",
+      null
      ],
      "energy": [
       null,
@@ -4599,7 +4639,7 @@
      ],
      "mater": [
       null,
-      null,
+      "down",
       null
      ],
      "cc_bio": [
@@ -4686,8 +4726,8 @@
      ],
      "water": [
       "down, factor over 10",
-      null,
-      "down, factor over 10"
+      "up, factor over 10",
+      null
      ],
      "energy": [
       null,
@@ -4696,7 +4736,7 @@
      ],
      "mater": [
       null,
-      null,
+      "down, factor 1-1.1",
       null
      ],
      "cc_bio": [
@@ -4728,97 +4768,97 @@
      "climate": [
       10.729797,
       10.315826637153652,
-      10.315826639741692
+      10.315826348789793
      ],
      "ozone": [
       2.1896742e-06,
       2.1923855061516105e-06,
-      2.1923855137542225e-06
+      2.192385502594369e-06
      ],
      "radiation": [
       1.9302963,
       1.9298366106765448,
-      1.9298366101283002
+      1.9298357310254015
      ],
      "photo_ox": [
       0.04180355,
       0.041814838698658464,
-      0.041814838823445305
+      0.0418148381479355
      ],
      "pm": [
       6.9710814e-07,
       6.970386476710634e-07,
-      6.970387543604494e-07
+      6.970387458907696e-07
      ],
      "ht_nc": [
       1.3618136e-07,
       1.3697624794501588e-07,
-      1.3562669499659742e-07
+      1.3537408595473445e-07
      ],
      "ht_c": [
       3.8712337e-09,
       4.007432015335776e-09,
-      3.900199879669099e-09
+      3.900199829443078e-09
      ],
      "acid": [
       0.067142197,
       0.06730803498998683,
-      0.06730803498998682
+      0.06730803416927651
      ],
      "e_fw": [
       0.0050967869,
       0.005100393004141305,
-      0.005100393004141305
+      0.005100392951321087
      ],
      "e_m": [
       0.067459814,
       0.0671441047939758,
-      0.06714410479397578
+      0.06714410457245394
      ],
      "e_t": [
       0.17996695,
       0.17978352182739354,
-      0.17978352182739352
+      0.17978352019125357
      ],
      "ecotox": [
       165.33719,
       167.9354263306255,
-      167.47104641936437
+      166.0511794857383
      ],
      "land": [
       157.1459,
       152.7234271772584,
-      152.72342717725846
+      152.72342892091717
      ],
      "water": [
       94.438816,
       2.084132450056534,
-      2.0841324498770177
+      94.16772092599253
      ],
      "energy": [
       144.42752,
       144.43377338645826,
-      144.43377338645823
+      144.43374805716115
      ],
      "mater": [
       6.2758274e-05,
       6.369687688002125e-05,
-      6.369687688002124e-05
+      6.27201258091466e-05
      ],
      "cc_bio": [
       0.49046201,
       0.4911521366837394,
-      0.4911521366837394
+      0.49115213675932196
      ],
      "cc_fos": [
       9.8428229,
       9.421417916239179,
-      9.421417918827219
+      9.421417627971858
      ],
      "cc_luc": [
       0.3965117,
       0.4032565842307361,
-      0.4032565842307362
+      0.40325658405861553
      ]
     },
     "classes": {
@@ -4889,8 +4929,8 @@
      ],
      "water": [
       "beyond 10x",
-      "agrees",
-      "beyond 10x"
+      "beyond 10x",
+      "agrees"
      ],
      "energy": [
       "agrees",
@@ -4899,7 +4939,7 @@
      ],
      "mater": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "cc_bio": [
@@ -4986,8 +5026,8 @@
      ],
      "water": [
       "down",
-      null,
-      "down"
+      "up",
+      null
      ],
      "energy": [
       null,
@@ -4996,7 +5036,7 @@
      ],
      "mater": [
       null,
-      null,
+      "down",
       null
      ],
      "cc_bio": [
@@ -5083,8 +5123,8 @@
      ],
      "water": [
       "down, factor over 10",
-      null,
-      "down, factor over 10"
+      "up, factor over 10",
+      null
      ],
      "energy": [
       null,
@@ -5093,7 +5133,7 @@
      ],
      "mater": [
       null,
-      null,
+      "down, factor 1-1.1",
       null
      ],
      "cc_bio": [
@@ -5125,97 +5165,97 @@
      "climate": [
       9.2626825,
       8.943830890271421,
-      8.943831558851178
+      8.943831318943298
      ],
      "ozone": [
       2.3313013e-06,
       2.3345031307150775e-06,
-      2.3345061280430103e-06
+      2.334506118841019e-06
      ],
      "radiation": [
       1.8393937,
       1.8351250700038506,
-      1.8351248640355107
+      1.8351241391607158
      ],
      "photo_ox": [
       0.03570452,
       0.03572789645620913,
-      0.03572793690796504
+      0.03572793635096536
      ],
      "pm": [
       6.2036462e-07,
       6.206032986352452e-07,
-      6.206039064351559e-07
+      6.206038994513811e-07
      ],
      "ht_nc": [
       1.1592567e-07,
       1.1657853993319054e-07,
-      1.1554441202356551e-07
+      1.1529366659201115e-07
      ],
      "ht_c": [
       3.5836212e-09,
       3.692886654340708e-09,
-      3.588794288129887e-09
+      3.5887942467154177e-09
      ],
      "acid": [
       0.062010039,
       0.062216550553447866,
-      0.06221655055344785
+      0.06221654987672137
      ],
      "e_fw": [
       0.0041985329,
       0.004196515504356483,
-      0.004196515504356482
+      0.004196515460802938
      ],
      "e_m": [
       0.056448473,
       0.05620459673892185,
-      0.05620459673892185
+      0.05620459655626319
      ],
      "e_t": [
       0.17844485,
       0.17843273877825436,
-      0.17843273877825427
+      0.17843273742915552
      ],
      "ecotox": [
       142.40935,
       145.01314495982217,
-      144.3337934555705
+      142.93539665011983
      ],
      "land": [
       164.35445,
       160.2293809231279,
-      160.22938092312785
+      160.22938236088234
      ],
      "water": [
       74.454112,
       1.6981840167920266,
-      1.698151598082648
+      74.23991968276755
      ],
      "energy": [
       128.35203,
       128.37059872765548,
-      128.3705987276555
+      128.37057784208108
      ],
      "mater": [
       6.7700099e-05,
       6.850651266922062e-05,
-      6.850651266922151e-05
+      6.767572235845294e-05
      ],
      "cc_bio": [
       0.41034353,
       0.4110578114482812,
-      0.41105781144828124
+      0.41105781151060355
      ],
      "cc_fos": [
       8.4588855,
       8.133978811360024,
-      8.133979479939777
+      8.1339792401115
      ],
      "cc_luc": [
       0.39345346,
       0.39879426746311825,
-      0.39879426746311825
+      0.398794267321194
      ]
     },
     "classes": {
@@ -5286,8 +5326,8 @@
      ],
      "water": [
       "beyond 10x",
-      "differs",
-      "beyond 10x"
+      "beyond 10x",
+      "agrees"
      ],
      "energy": [
       "agrees",
@@ -5296,7 +5336,7 @@
      ],
      "mater": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "cc_bio": [
@@ -5383,8 +5423,8 @@
      ],
      "water": [
       "down",
-      "down",
-      "down"
+      "up",
+      null
      ],
      "energy": [
       null,
@@ -5393,7 +5433,7 @@
      ],
      "mater": [
       null,
-      null,
+      "down",
       null
      ],
      "cc_bio": [
@@ -5480,8 +5520,8 @@
      ],
      "water": [
       "down, factor over 10",
-      "down, factor 1-1.1",
-      "down, factor over 10"
+      "up, factor over 10",
+      null
      ],
      "energy": [
       null,
@@ -5490,7 +5530,7 @@
      ],
      "mater": [
       null,
-      null,
+      "down, factor 1-1.1",
       null
      ],
      "cc_bio": [
@@ -5522,7 +5562,7 @@
      "climate": [
       6.2554252,
       6.256643158599463,
-      6.256643606378374
+      6.256643606378372
      ],
      "ozone": [
       6.5850962e-08,
@@ -5532,12 +5572,12 @@
      "radiation": [
       0.47257762,
       0.472476461463391,
-      0.4724763445432861
+      0.47247634454328613
      ],
      "photo_ox": [
       0.012129153,
       0.012131410773952423,
-      0.012131416837208801
+      0.0121314168372088
      ],
      "pm": [
       7.5032563e-07,
@@ -5547,7 +5587,7 @@
      "ht_nc": [
       7.6669544e-08,
       7.780082741014474e-08,
-      7.697246813552118e-08
+      7.684469982907841e-08
      ],
      "ht_c": [
       2.3903812e-09,
@@ -5562,7 +5602,7 @@
      "e_fw": [
       0.0005298373,
       0.0005302216206892067,
-      0.0005302216206892067
+      0.0005302216206892066
      ],
      "e_m": [
       0.023558881,
@@ -5577,7 +5617,7 @@
      "ecotox": [
       53.615332,
       55.75435500859683,
-      53.6263292855732
+      52.96056278805214
      ],
      "land": [
       279.41218,
@@ -5587,7 +5627,7 @@
      "water": [
       36.907767,
       0.8776434894581211,
-      0.875100999154824
+      36.90763837349959
      ],
      "energy": [
       31.752485,
@@ -5597,7 +5637,7 @@
      "mater": [
       1.7147234e-05,
       1.7438430666676113e-05,
-      1.743843066667611e-05
+      1.7152086684572414e-05
      ],
      "cc_bio": [
       2.9969724,
@@ -5683,8 +5723,8 @@
      ],
      "water": [
       "beyond 10x",
-      "differs",
-      "beyond 10x"
+      "beyond 10x",
+      "agrees"
      ],
      "energy": [
       "agrees",
@@ -5693,7 +5733,7 @@
      ],
      "mater": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "cc_bio": [
@@ -5780,8 +5820,8 @@
      ],
      "water": [
       "down",
-      "down",
-      "down"
+      "up",
+      null
      ],
      "energy": [
       null,
@@ -5790,7 +5830,7 @@
      ],
      "mater": [
       null,
-      null,
+      "down",
       null
      ],
      "cc_bio": [
@@ -5877,8 +5917,8 @@
      ],
      "water": [
       "down, factor over 10",
-      "down, factor 1-1.1",
-      "down, factor over 10"
+      "up, factor over 10",
+      null
      ],
      "energy": [
       null,
@@ -5887,7 +5927,7 @@
      ],
      "mater": [
       null,
-      null,
+      "down, factor 1-1.1",
       null
      ],
      "cc_bio": [
@@ -5919,97 +5959,97 @@
      "climate": [
       10.966547,
       10.567032135319367,
-      10.567032137827189
+      10.567031855894777
      ],
      "ozone": [
       2.4853569e-06,
       2.4884070000185637e-06,
-      2.488407007385495e-06
+      2.488406996571598e-06
      ],
      "radiation": [
       1.4867308,
       1.4856993422322042,
-      1.485699341700956
+      1.485698489850246
      ],
      "photo_ox": [
       0.04252195,
       0.04252179098418481,
-      0.04252179110510325
+      0.04252179045053419
      ],
      "pm": [
       6.945875e-07,
       6.943610180927757e-07,
-      6.943611214747912e-07
+      6.943611132676718e-07
      ],
      "ht_nc": [
       1.3531441e-07,
       1.3591118484575537e-07,
-      1.3460346811334887e-07
+      1.343585002847509e-07
      ],
      "ht_c": [
       3.9123543e-09,
       3.999111295338123e-09,
-      3.895203410517853e-09
+      3.895203361848838e-09
      ],
      "acid": [
       0.066511815,
       0.06658971717154555,
-      0.06658971717154556
+      0.06658971637627718
      ],
      "e_fw": [
       0.0051060409,
       0.005109374118085459,
-      0.0051093741180854605
+      0.005109374066902663
      ],
      "e_m": [
       0.065994583,
       0.06568657172200992,
-      0.06568657172200992
+      0.06568657150735514
      ],
      "e_t": [
       0.17892749,
       0.1786318134557879,
-      0.17863181345578796
+      0.17863181187036803
      ],
      "ecotox": [
       162.94938,
       165.42303899280174,
-      164.973054858785
+      163.59617860713135
      ],
      "land": [
       165.3842,
       161.11608942045766,
-      161.11608942045768
+      161.11609111006285
      ],
      "water": [
       91.699778,
       2.233202880935397,
-      2.2332028807614437
+      91.43583591125446
      ],
      "energy": [
       140.03315,
       140.02409452035022,
-      140.0240945203503
+      140.0240699762614
      ],
      "mater": [
       6.7517264e-05,
       6.844628319396759e-05,
-      6.844628319396757e-05
+      6.748953213377811e-05
      ],
      "cc_bio": [
       0.48968693,
       0.4902283376992732,
-      0.4902283376992731
+      0.49022833777251196
      ],
      "cc_fos": [
       10.090626,
       9.684031246182967,
-      9.68403124869079
+      9.684030966851921
      ],
      "cc_luc": [
       0.38623396,
       0.3927725514371269,
-      0.39277255143712697
+      0.392772551270342
      ]
     },
     "classes": {
@@ -6080,8 +6120,8 @@
      ],
      "water": [
       "beyond 10x",
-      "agrees",
-      "beyond 10x"
+      "beyond 10x",
+      "agrees"
      ],
      "energy": [
       "agrees",
@@ -6090,7 +6130,7 @@
      ],
      "mater": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "cc_bio": [
@@ -6177,8 +6217,8 @@
      ],
      "water": [
       "down",
-      null,
-      "down"
+      "up",
+      null
      ],
      "energy": [
       null,
@@ -6187,7 +6227,7 @@
      ],
      "mater": [
       null,
-      null,
+      "down",
       null
      ],
      "cc_bio": [
@@ -6274,8 +6314,8 @@
      ],
      "water": [
       "down, factor over 10",
-      null,
-      "down, factor over 10"
+      "up, factor over 10",
+      null
      ],
      "energy": [
       null,
@@ -6284,7 +6324,7 @@
      ],
      "mater": [
       null,
-      null,
+      "down, factor 1-1.1",
       null
      ],
      "cc_bio": [
@@ -6316,103 +6356,103 @@
      "climate": [
       8.5797039,
       8.252999512169579,
-      8.253001106473244
+      8.253031642381941
      ],
      "ozone": [
       8.5554273e-07,
       8.575479999721129e-07,
-      8.57608037184416e-07
+      8.576080648141574e-07
      ],
      "radiation": [
       2.2489397,
       2.248824570079727,
-      2.2488245414250074
+      2.24879294494879
      ],
      "photo_ox": [
       0.033663267,
       0.03365961717823186,
-      0.03365962896500962
+      0.03365968372456088
      ],
      "pm": [
       5.809827e-07,
       5.808597525819224e-07,
-      5.808598553951518e-07
+      5.808612074097948e-07
      ],
      "ht_nc": [
       1.0738418e-07,
       1.0799516995343995e-07,
-      1.0690486748195575e-07
+      1.0668295601105803e-07
      ],
      "ht_c": [
       3.0200019e-09,
       3.1243252123335146e-09,
-      3.0576109207226574e-09
+      3.05766254036216e-09
      ],
      "acid": [
       0.055646516,
       0.05590690800871106,
-      0.05590690800871106
+      0.05590709686772417
      ],
      "e_fw": [
       0.004073311,
       0.004075222905802071,
-      0.00407522290580207
+      0.004075354749582128
      ],
      "e_m": [
       0.053735022,
       0.05348398917290266,
-      0.05348398917290266
+      0.053484304347394734
      ],
      "e_t": [
       0.15294179,
       0.15294170702817325,
-      0.15294170702817322
+      0.15294225883975768
      ],
      "ecotox": [
       133.67124,
       135.51380022634478,
-      135.24969404978293
+      133.94536054664545
      ],
      "land": [
       127.91594,
       124.41279885036347,
-      124.41279885036354
+      124.41299438748513
      ],
      "water": [
       74.474808,
       2.3563024748530066,
-      2.356301627088385
+      74.26319337468554
      ],
      "energy": [
       128.75371,
       128.7288626975523,
-      128.72886269755227
+      128.72834849544336
      ],
      "mater": [
       2.8431456e-05,
       2.9579509696664604e-05,
-      2.9579509696664638e-05
+      2.8375810605789024e-05
      ],
      "cc_bio": [
       0.39391003,
       0.3944387905391375,
-      0.39443879053913755
+      0.39445174412265827
      ],
      "cc_fos": [
       7.765299,
       7.432894837473895,
-      7.432896431777562
+      7.432913942828688
      ],
      "cc_luc": [
       0.42049491,
       0.42566588415654705,
-      0.4256658841565471
+      0.42566595543059627
      ]
     },
     "classes": {
      "climate": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "ozone": [
@@ -6422,17 +6462,17 @@
      ],
      "radiation": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "photo_ox": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "pm": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "ht_nc": [
@@ -6447,22 +6487,22 @@
      ],
      "acid": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "e_fw": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "e_m": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "e_t": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "ecotox": [
@@ -6472,32 +6512,32 @@
      ],
      "land": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "water": [
       "beyond 10x",
-      "agrees",
-      "beyond 10x"
+      "beyond 10x",
+      "agrees"
      ],
      "energy": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "mater": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "cc_bio": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "cc_fos": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "cc_luc": [
@@ -6509,7 +6549,7 @@
     "directions": {
      "climate": [
       null,
-      null,
+      "up",
       null
      ],
      "ozone": [
@@ -6519,17 +6559,17 @@
      ],
      "radiation": [
       null,
-      null,
+      "down",
       null
      ],
      "photo_ox": [
       null,
-      null,
+      "up",
       null
      ],
      "pm": [
       null,
-      null,
+      "up",
       null
      ],
      "ht_nc": [
@@ -6544,22 +6584,22 @@
      ],
      "acid": [
       null,
-      null,
+      "up",
       null
      ],
      "e_fw": [
       null,
-      null,
+      "up",
       null
      ],
      "e_m": [
       null,
-      null,
+      "up",
       null
      ],
      "e_t": [
       null,
-      null,
+      "up",
       null
      ],
      "ecotox": [
@@ -6569,32 +6609,32 @@
      ],
      "land": [
       null,
-      null,
+      "up",
       null
      ],
      "water": [
       "down",
-      null,
-      "down"
+      "up",
+      null
      ],
      "energy": [
       null,
-      null,
+      "down",
       null
      ],
      "mater": [
       null,
-      null,
+      "down",
       null
      ],
      "cc_bio": [
       null,
-      null,
+      "up",
       null
      ],
      "cc_fos": [
       null,
-      null,
+      "up",
       null
      ],
      "cc_luc": [
@@ -6606,7 +6646,7 @@
     "bands": {
      "climate": [
       null,
-      null,
+      "up, factor 1-1.1",
       null
      ],
      "ozone": [
@@ -6616,17 +6656,17 @@
      ],
      "radiation": [
       null,
-      null,
+      "down, factor 1-1.1",
       null
      ],
      "photo_ox": [
       null,
-      null,
+      "up, factor 1-1.1",
       null
      ],
      "pm": [
       null,
-      null,
+      "up, factor 1-1.1",
       null
      ],
      "ht_nc": [
@@ -6641,22 +6681,22 @@
      ],
      "acid": [
       null,
-      null,
+      "up, factor 1-1.1",
       null
      ],
      "e_fw": [
       null,
-      null,
+      "up, factor 1-1.1",
       null
      ],
      "e_m": [
       null,
-      null,
+      "up, factor 1-1.1",
       null
      ],
      "e_t": [
       null,
-      null,
+      "up, factor 1-1.1",
       null
      ],
      "ecotox": [
@@ -6666,32 +6706,32 @@
      ],
      "land": [
       null,
-      null,
+      "up, factor 1-1.1",
       null
      ],
      "water": [
       "down, factor over 10",
-      null,
-      "down, factor over 10"
+      "up, factor over 10",
+      null
      ],
      "energy": [
       null,
-      null,
+      "down, factor 1-1.1",
       null
      ],
      "mater": [
       null,
-      null,
+      "down, factor 1-1.1",
       null
      ],
      "cc_bio": [
       null,
-      null,
+      "up, factor 1-1.1",
       null
      ],
      "cc_fos": [
       null,
-      null,
+      "up, factor 1-1.1",
       null
      ],
      "cc_luc": [
@@ -6713,103 +6753,103 @@
      "climate": [
       9.0532171,
       8.730246951892639,
-      8.730250154267841
+      8.730280696957438
      ],
      "ozone": [
       8.7194147e-07,
       8.740718731402125e-07,
-      8.741322258011327e-07
+      8.741322534370094e-07
      ],
      "radiation": [
       1.2630785,
       1.2624680980072263,
-      1.2624680270775046
+      1.2624364235848633
      ],
      "photo_ox": [
       0.035291729,
       0.03528545622995542,
-      0.03528546943237481
+      0.035285524204086115
      ],
      "pm": [
       5.9599733e-07,
       5.958104221533383e-07,
-      5.958105249893988e-07
+      5.958118773042738e-07
      ],
      "ht_nc": [
       1.1110318e-07,
       1.1163363587862426e-07,
-      1.1054311752855064e-07
+      1.1032101523242563e-07
      ],
      "ht_c": [
       3.1420728e-09,
       3.224628738624687e-09,
-      3.160242678739764e-09
+      3.1602943098421024e-09
      ],
      "acid": [
       0.056501577,
       0.05678466713851017,
-      0.05678466713851017
+      0.05678485603946191
      ],
      "e_fw": [
       0.0041637562,
       0.004165942345506283,
-      0.004165942345506282
+      0.004166074218564028
      ],
      "e_m": [
       0.054088848,
       0.05383771809776183,
-      0.0538377180977618
+      0.053838033342242624
      ],
      "e_t": [
       0.15588636,
       0.15591155105771431,
-      0.15591155105771431
+      0.15591210299183572
      ],
      "ecotox": [
       135.62454,
       137.46028245716204,
-      137.1963778219001
+      135.89096700962094
      ],
      "land": [
       136.98768,
       133.47246644948973,
-      133.47246644948973
+      133.4726620300333
      ],
      "water": [
       74.643657,
       2.4914980757778213,
-      2.491497227824942
+      74.4319362149896
      ],
      "energy": [
       116.31209,
       116.28479355841692,
-      116.28479355841694
+      116.2842792421224
      ],
      "mater": [
       2.9745379e-05,
       3.090338241187121e-05,
-      3.090338241187125e-05
+      2.9692326332931973e-05
      ],
      "cc_bio": [
       0.40197704,
       0.4024991373482796,
-      0.4024991373482795
+      0.4025120938083179
      ],
      "cc_fos": [
       8.2292693,
       7.900605746613271,
-      7.900608948988475
+      7.900626463928159
      ],
      "cc_luc": [
       0.42197079,
       0.4271420679310882,
-      0.42714206793108833
+      0.4271421392209649
      ]
     },
     "classes": {
      "climate": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "ozone": [
@@ -6819,17 +6859,17 @@
      ],
      "radiation": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "photo_ox": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "pm": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "ht_nc": [
@@ -6844,22 +6884,22 @@
      ],
      "acid": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "e_fw": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "e_m": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "e_t": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "ecotox": [
@@ -6869,32 +6909,32 @@
      ],
      "land": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "water": [
       "beyond 10x",
-      "agrees",
-      "beyond 10x"
+      "beyond 10x",
+      "agrees"
      ],
      "energy": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "mater": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "cc_bio": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "cc_fos": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "cc_luc": [
@@ -6906,7 +6946,7 @@
     "directions": {
      "climate": [
       null,
-      null,
+      "up",
       null
      ],
      "ozone": [
@@ -6916,17 +6956,17 @@
      ],
      "radiation": [
       null,
-      null,
+      "down",
       null
      ],
      "photo_ox": [
       null,
-      null,
+      "up",
       null
      ],
      "pm": [
       null,
-      null,
+      "up",
       null
      ],
      "ht_nc": [
@@ -6941,22 +6981,22 @@
      ],
      "acid": [
       null,
-      null,
+      "up",
       null
      ],
      "e_fw": [
       null,
-      null,
+      "up",
       null
      ],
      "e_m": [
       null,
-      null,
+      "up",
       null
      ],
      "e_t": [
       null,
-      null,
+      "up",
       null
      ],
      "ecotox": [
@@ -6966,32 +7006,32 @@
      ],
      "land": [
       null,
-      null,
+      "up",
       null
      ],
      "water": [
       "down",
-      null,
-      "down"
+      "up",
+      null
      ],
      "energy": [
       null,
-      null,
+      "down",
       null
      ],
      "mater": [
       null,
-      null,
+      "down",
       null
      ],
      "cc_bio": [
       null,
-      null,
+      "up",
       null
      ],
      "cc_fos": [
       null,
-      null,
+      "up",
       null
      ],
      "cc_luc": [
@@ -7003,7 +7043,7 @@
     "bands": {
      "climate": [
       null,
-      null,
+      "up, factor 1-1.1",
       null
      ],
      "ozone": [
@@ -7013,17 +7053,17 @@
      ],
      "radiation": [
       null,
-      null,
+      "down, factor 1-1.1",
       null
      ],
      "photo_ox": [
       null,
-      null,
+      "up, factor 1-1.1",
       null
      ],
      "pm": [
       null,
-      null,
+      "up, factor 1-1.1",
       null
      ],
      "ht_nc": [
@@ -7038,22 +7078,22 @@
      ],
      "acid": [
       null,
-      null,
+      "up, factor 1-1.1",
       null
      ],
      "e_fw": [
       null,
-      null,
+      "up, factor 1-1.1",
       null
      ],
      "e_m": [
       null,
-      null,
+      "up, factor 1-1.1",
       null
      ],
      "e_t": [
       null,
-      null,
+      "up, factor 1-1.1",
       null
      ],
      "ecotox": [
@@ -7063,32 +7103,32 @@
      ],
      "land": [
       null,
-      null,
+      "up, factor 1-1.1",
       null
      ],
      "water": [
       "down, factor over 10",
-      null,
-      "down, factor over 10"
+      "up, factor over 10",
+      null
      ],
      "energy": [
       null,
-      null,
+      "down, factor 1-1.1",
       null
      ],
      "mater": [
       null,
-      null,
+      "down, factor 1-1.1",
       null
      ],
      "cc_bio": [
       null,
-      null,
+      "up, factor 1-1.1",
       null
      ],
      "cc_fos": [
       null,
-      null,
+      "up, factor 1-1.1",
       null
      ],
      "cc_luc": [
@@ -7135,7 +7175,7 @@
      "ht_nc": [
       1.3963975e-08,
       9.38917568289057e-08,
-      9.196539241700473e-08
+      1.3878234341019698e-08
      ],
      "ht_c": [
       1.9174995e-10,
@@ -7165,17 +7205,17 @@
      "ecotox": [
       16.280777,
       447.0655230555659,
-      446.49163587540966
+      15.76109231280671
      ],
      "land": [
       30.781648,
       29.98733340426801,
-      29.987333404268004
+      29.987333404268007
      ],
      "water": [
       1.2435272,
       1.604933211446553,
-      1.6049332112372983
+      1.2430875801488552
      ],
      "energy": [
       6.3669752,
@@ -7185,7 +7225,7 @@
      "mater": [
       4.5062891e-06,
       4.545842403326056e-06,
-      4.545842403326055e-06
+      4.472752336578919e-06
      ],
      "cc_bio": [
       0.032378805,
@@ -7232,7 +7272,7 @@
      "ht_nc": [
       "differs",
       "differs",
-      "differs"
+      "agrees"
      ],
      "ht_c": [
       "differs",
@@ -7261,8 +7301,8 @@
      ],
      "ecotox": [
       "beyond 10x",
-      "differs",
-      "beyond 10x"
+      "beyond 10x",
+      "agrees"
      ],
      "land": [
       "agrees",
@@ -7271,8 +7311,8 @@
      ],
      "water": [
       "differs",
-      "agrees",
-      "differs"
+      "differs",
+      "agrees"
      ],
      "energy": [
       "agrees",
@@ -7281,7 +7321,7 @@
      ],
      "mater": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "cc_bio": [
@@ -7329,7 +7369,7 @@
      "ht_nc": [
       "up",
       "down",
-      "up"
+      null
      ],
      "ht_c": [
       "up",
@@ -7359,7 +7399,7 @@
      "ecotox": [
       "up",
       "down",
-      "up"
+      null
      ],
      "land": [
       null,
@@ -7368,8 +7408,8 @@
      ],
      "water": [
       "up",
-      null,
-      "up"
+      "down",
+      null
      ],
      "energy": [
       null,
@@ -7378,7 +7418,7 @@
      ],
      "mater": [
       null,
-      null,
+      "down",
       null
      ],
      "cc_bio": [
@@ -7425,8 +7465,8 @@
      ],
      "ht_nc": [
       "up, factor 2-10",
-      "down, factor 1-1.1",
-      "up, factor 2-10"
+      "down, factor 2-10",
+      null
      ],
      "ht_c": [
       "up, factor 1.1-1.25",
@@ -7455,8 +7495,8 @@
      ],
      "ecotox": [
       "up, factor over 10",
-      "down, factor 1-1.1",
-      "up, factor over 10"
+      "down, factor over 10",
+      null
      ],
      "land": [
       null,
@@ -7465,8 +7505,8 @@
      ],
      "water": [
       "up, factor 1.25-2",
-      null,
-      "up, factor 1.25-2"
+      "down, factor 1.25-2",
+      null
      ],
      "energy": [
       null,
@@ -7475,7 +7515,7 @@
      ],
      "mater": [
       null,
-      null,
+      "down, factor 1-1.1",
       null
      ],
      "cc_bio": [
@@ -7532,7 +7572,7 @@
      "ht_nc": [
       1.3963975e-08,
       9.38917568289057e-08,
-      9.196539241700473e-08
+      1.3878234341019698e-08
      ],
      "ht_c": [
       1.9174995e-10,
@@ -7562,17 +7602,17 @@
      "ecotox": [
       16.280777,
       447.0655230555659,
-      446.49163587540966
+      15.76109231280671
      ],
      "land": [
       30.781648,
       29.98733340426801,
-      29.987333404268004
+      29.987333404268007
      ],
      "water": [
       1.2435272,
       1.604933211446553,
-      1.6049332112372983
+      1.2430875801488552
      ],
      "energy": [
       6.3669752,
@@ -7582,7 +7622,7 @@
      "mater": [
       4.5062891e-06,
       4.545842403326056e-06,
-      4.5458424033260555e-06
+      4.472752336578919e-06
      ],
      "cc_bio": [
       0.032378805,
@@ -7629,7 +7669,7 @@
      "ht_nc": [
       "differs",
       "differs",
-      "differs"
+      "agrees"
      ],
      "ht_c": [
       "differs",
@@ -7658,8 +7698,8 @@
      ],
      "ecotox": [
       "beyond 10x",
-      "differs",
-      "beyond 10x"
+      "beyond 10x",
+      "agrees"
      ],
      "land": [
       "agrees",
@@ -7668,8 +7708,8 @@
      ],
      "water": [
       "differs",
-      "agrees",
-      "differs"
+      "differs",
+      "agrees"
      ],
      "energy": [
       "agrees",
@@ -7678,7 +7718,7 @@
      ],
      "mater": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "cc_bio": [
@@ -7726,7 +7766,7 @@
      "ht_nc": [
       "up",
       "down",
-      "up"
+      null
      ],
      "ht_c": [
       "up",
@@ -7756,7 +7796,7 @@
      "ecotox": [
       "up",
       "down",
-      "up"
+      null
      ],
      "land": [
       null,
@@ -7765,8 +7805,8 @@
      ],
      "water": [
       "up",
-      null,
-      "up"
+      "down",
+      null
      ],
      "energy": [
       null,
@@ -7775,7 +7815,7 @@
      ],
      "mater": [
       null,
-      null,
+      "down",
       null
      ],
      "cc_bio": [
@@ -7822,8 +7862,8 @@
      ],
      "ht_nc": [
       "up, factor 2-10",
-      "down, factor 1-1.1",
-      "up, factor 2-10"
+      "down, factor 2-10",
+      null
      ],
      "ht_c": [
       "up, factor 1.1-1.25",
@@ -7852,8 +7892,8 @@
      ],
      "ecotox": [
       "up, factor over 10",
-      "down, factor 1-1.1",
-      "up, factor over 10"
+      "down, factor over 10",
+      null
      ],
      "land": [
       null,
@@ -7862,8 +7902,8 @@
      ],
      "water": [
       "up, factor 1.25-2",
-      null,
-      "up, factor 1.25-2"
+      "down, factor 1.25-2",
+      null
      ],
      "energy": [
       null,
@@ -7872,7 +7912,7 @@
      ],
      "mater": [
       null,
-      null,
+      "down, factor 1-1.1",
       null
      ],
      "cc_bio": [
@@ -7929,7 +7969,7 @@
      "ht_nc": [
       1.3963975e-08,
       9.389175682890568e-08,
-      9.196539241700472e-08
+      1.3878234341019698e-08
      ],
      "ht_c": [
       1.9174995e-10,
@@ -7959,7 +7999,7 @@
      "ecotox": [
       16.280777,
       447.06552305556585,
-      446.4916358754096
+      15.76109231280671
      ],
      "land": [
       30.781648,
@@ -7969,7 +8009,7 @@
      "water": [
       1.2435272,
       1.6049332114465527,
-      1.6049332112372983
+      1.2430875801488548
      ],
      "energy": [
       6.3669752,
@@ -7979,7 +8019,7 @@
      "mater": [
       4.5062891e-06,
       4.545842403326056e-06,
-      4.545842403326055e-06
+      4.472752336578919e-06
      ],
      "cc_bio": [
       0.032378805,
@@ -8026,7 +8066,7 @@
      "ht_nc": [
       "differs",
       "differs",
-      "differs"
+      "agrees"
      ],
      "ht_c": [
       "differs",
@@ -8055,8 +8095,8 @@
      ],
      "ecotox": [
       "beyond 10x",
-      "differs",
-      "beyond 10x"
+      "beyond 10x",
+      "agrees"
      ],
      "land": [
       "agrees",
@@ -8065,8 +8105,8 @@
      ],
      "water": [
       "differs",
-      "agrees",
-      "differs"
+      "differs",
+      "agrees"
      ],
      "energy": [
       "agrees",
@@ -8075,7 +8115,7 @@
      ],
      "mater": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "cc_bio": [
@@ -8123,7 +8163,7 @@
      "ht_nc": [
       "up",
       "down",
-      "up"
+      null
      ],
      "ht_c": [
       "up",
@@ -8153,7 +8193,7 @@
      "ecotox": [
       "up",
       "down",
-      "up"
+      null
      ],
      "land": [
       null,
@@ -8162,8 +8202,8 @@
      ],
      "water": [
       "up",
-      null,
-      "up"
+      "down",
+      null
      ],
      "energy": [
       null,
@@ -8172,7 +8212,7 @@
      ],
      "mater": [
       null,
-      null,
+      "down",
       null
      ],
      "cc_bio": [
@@ -8219,8 +8259,8 @@
      ],
      "ht_nc": [
       "up, factor 2-10",
-      "down, factor 1-1.1",
-      "up, factor 2-10"
+      "down, factor 2-10",
+      null
      ],
      "ht_c": [
       "up, factor 1.1-1.25",
@@ -8249,8 +8289,8 @@
      ],
      "ecotox": [
       "up, factor over 10",
-      "down, factor 1-1.1",
-      "up, factor over 10"
+      "down, factor over 10",
+      null
      ],
      "land": [
       null,
@@ -8259,8 +8299,8 @@
      ],
      "water": [
       "up, factor 1.25-2",
-      null,
-      "up, factor 1.25-2"
+      "down, factor 1.25-2",
+      null
      ],
      "energy": [
       null,
@@ -8269,404 +8309,7 @@
      ],
      "mater": [
       null,
-      null,
-      null
-     ],
-     "cc_bio": [
-      null,
-      null,
-      null
-     ],
-     "cc_fos": [
-      null,
-      null,
-      null
-     ],
-     "cc_luc": [
-      null,
-      null,
-      null
-     ]
-    },
-    "verdicts": null,
-    "breakdowns": null
-   },
-   {
-    "id": "2054",
-    "name": "Pear nectar",
-    "place": null,
-    "group": "boissons",
-    "unit": "kg of product",
-    "values": {
-     "climate": [
-      0.58750414,
-      0.5882115936122366,
-      0.5882129119554507
-     ],
-     "ozone": [
-      5.4409755e-07,
-      5.458338529128784e-07,
-      5.458608627259522e-07
-     ],
-     "radiation": [
-      0.21591753,
-      0.21497919466568366,
-      0.21497915984294538
-     ],
-     "photo_ox": [
-      0.00268903,
-      0.0026781800291923188,
-      0.002678199055023764
-     ],
-     "pm": [
-      3.8111131e-08,
-      3.811367685787282e-08,
-      3.811367685787282e-08
-     ],
-     "ht_nc": [
-      1.1622931e-08,
-      7.070979577654146e-08,
-      6.929526187059786e-08
-     ],
-     "ht_c": [
-      2.0663861e-10,
-      2.23193651251232e-10,
-      1.9907831530138462e-10
-     ],
-     "acid": [
-      0.0042861379,
-      0.004289334925924528,
-      0.0042893349259245294
-     ],
-     "e_fw": [
-      0.00011433455,
-      0.00011511069103583888,
-      0.00011511069103583888
-     ],
-     "e_m": [
-      0.0012593702,
-      0.001257895392138293,
-      0.0012578953921382934
-     ],
-     "e_t": [
-      0.015793826,
-      0.015766852169696782,
-      0.015766852169696782
-     ],
-     "ecotox": [
-      14.072322,
-      332.4662873041911,
-      332.04391101223104
-     ],
-     "land": [
-      25.653759,
-      25.271616977442218,
-      25.271616977442218
-     ],
-     "water": [
-      0.84421898,
-      1.341152422246435,
-      1.3411524220918976
-     ],
-     "energy": [
-      11.904681,
-      11.880619588224857,
-      11.880619588224858
-     ],
-     "mater": [
-      1.7402009e-05,
-      1.7470823016112388e-05,
-      1.7470823016112384e-05
-     ],
-     "cc_bio": [
-      0.0085248818,
-      0.00856322413076024,
-      0.00856322413076024
-     ],
-     "cc_fos": [
-      0.59149866,
-      0.5922260485256775,
-      0.5922273668688917
-     ],
-     "cc_luc": [
-      -0.012519404,
-      -0.012577679044201118,
-      -0.012577679044201125
-     ]
-    },
-    "classes": {
-     "climate": [
-      "agrees",
-      "differs",
-      "agrees"
-     ],
-     "ozone": [
-      "agrees",
-      "differs",
-      "agrees"
-     ],
-     "radiation": [
-      "agrees",
-      "agrees",
-      "agrees"
-     ],
-     "photo_ox": [
-      "agrees",
-      "differs",
-      "agrees"
-     ],
-     "pm": [
-      "agrees",
-      "agrees",
-      "agrees"
-     ],
-     "ht_nc": [
-      "differs",
-      "differs",
-      "differs"
-     ],
-     "ht_c": [
-      "differs",
-      "differs",
-      "agrees"
-     ],
-     "acid": [
-      "agrees",
-      "agrees",
-      "agrees"
-     ],
-     "e_fw": [
-      "agrees",
-      "agrees",
-      "agrees"
-     ],
-     "e_m": [
-      "agrees",
-      "agrees",
-      "agrees"
-     ],
-     "e_t": [
-      "agrees",
-      "agrees",
-      "agrees"
-     ],
-     "ecotox": [
-      "beyond 10x",
-      "differs",
-      "beyond 10x"
-     ],
-     "land": [
-      "agrees",
-      "agrees",
-      "agrees"
-     ],
-     "water": [
-      "differs",
-      "agrees",
-      "differs"
-     ],
-     "energy": [
-      "agrees",
-      "agrees",
-      "agrees"
-     ],
-     "mater": [
-      "agrees",
-      "agrees",
-      "agrees"
-     ],
-     "cc_bio": [
-      "agrees",
-      "agrees",
-      "agrees"
-     ],
-     "cc_fos": [
-      "agrees",
-      "differs",
-      "agrees"
-     ],
-     "cc_luc": [
-      "agrees",
-      "agrees",
-      "agrees"
-     ]
-    },
-    "directions": {
-     "climate": [
-      null,
-      "up",
-      null
-     ],
-     "ozone": [
-      null,
-      "up",
-      null
-     ],
-     "radiation": [
-      null,
-      null,
-      null
-     ],
-     "photo_ox": [
-      null,
-      "up",
-      null
-     ],
-     "pm": [
-      null,
-      null,
-      null
-     ],
-     "ht_nc": [
-      "up",
-      "down",
-      "up"
-     ],
-     "ht_c": [
-      "up",
-      "down",
-      null
-     ],
-     "acid": [
-      null,
-      null,
-      null
-     ],
-     "e_fw": [
-      null,
-      null,
-      null
-     ],
-     "e_m": [
-      null,
-      null,
-      null
-     ],
-     "e_t": [
-      null,
-      null,
-      null
-     ],
-     "ecotox": [
-      "up",
-      "down",
-      "up"
-     ],
-     "land": [
-      null,
-      null,
-      null
-     ],
-     "water": [
-      "up",
-      null,
-      "up"
-     ],
-     "energy": [
-      null,
-      null,
-      null
-     ],
-     "mater": [
-      null,
-      null,
-      null
-     ],
-     "cc_bio": [
-      null,
-      null,
-      null
-     ],
-     "cc_fos": [
-      null,
-      "up",
-      null
-     ],
-     "cc_luc": [
-      null,
-      null,
-      null
-     ]
-    },
-    "bands": {
-     "climate": [
-      null,
-      "up, factor 1-1.1",
-      null
-     ],
-     "ozone": [
-      null,
-      "up, factor 1-1.1",
-      null
-     ],
-     "radiation": [
-      null,
-      null,
-      null
-     ],
-     "photo_ox": [
-      null,
-      "up, factor 1-1.1",
-      null
-     ],
-     "pm": [
-      null,
-      null,
-      null
-     ],
-     "ht_nc": [
-      "up, factor 2-10",
       "down, factor 1-1.1",
-      "up, factor 2-10"
-     ],
-     "ht_c": [
-      "up, factor 1-1.1",
-      "down, factor 1.1-1.25",
-      null
-     ],
-     "acid": [
-      null,
-      null,
-      null
-     ],
-     "e_fw": [
-      null,
-      null,
-      null
-     ],
-     "e_m": [
-      null,
-      null,
-      null
-     ],
-     "e_t": [
-      null,
-      null,
-      null
-     ],
-     "ecotox": [
-      "up, factor over 10",
-      "down, factor 1-1.1",
-      "up, factor over 10"
-     ],
-     "land": [
-      null,
-      null,
-      null
-     ],
-     "water": [
-      "up, factor 1.25-2",
-      null,
-      "up, factor 1.25-2"
-     ],
-     "energy": [
-      null,
-      null,
-      null
-     ],
-     "mater": [
-      null,
-      null,
       null
      ],
      "cc_bio": [
@@ -8676,7 +8319,7 @@
      ],
      "cc_fos": [
       null,
-      "up, factor 1-1.1",
+      null,
       null
      ],
      "cc_luc": [
@@ -8708,7 +8351,7 @@
      "radiation": [
       0.8449794,
       0.843940120570206,
-      0.8439401182370073
+      0.8439401182370074
      ],
      "photo_ox": [
       0.002788786,
@@ -8723,7 +8366,7 @@
      "ht_nc": [
       1.2516409e-08,
       5.753114371764129e-08,
-      5.644040368382281e-08
+      1.2226087961425932e-08
      ],
      "ht_c": [
       2.4160346e-09,
@@ -8753,7 +8396,7 @@
      "ecotox": [
       11.054686,
       254.6764516401928,
-      254.3515069626664
+      10.464331895838622
      ],
      "land": [
       22.226816,
@@ -8763,17 +8406,17 @@
      "water": [
       0.85084899,
       1.0606407700457743,
-      1.0606407699272917
+      0.8493739029260985
      ],
      "energy": [
       24.977524,
       24.930386287188167,
-      24.93038628718817
+      24.930386287188174
      ],
      "mater": [
       4.6359463e-06,
       4.6829481541990685e-06,
-      4.6829481541990685e-06
+      4.621828837954065e-06
      ],
      "cc_bio": [
       0.041555226,
@@ -8820,7 +8463,7 @@
      "ht_nc": [
       "differs",
       "differs",
-      "differs"
+      "agrees"
      ],
      "ht_c": [
       "differs",
@@ -8849,8 +8492,8 @@
      ],
      "ecotox": [
       "beyond 10x",
-      "differs",
-      "beyond 10x"
+      "beyond 10x",
+      "differs"
      ],
      "land": [
       "agrees",
@@ -8859,8 +8502,8 @@
      ],
      "water": [
       "differs",
-      "agrees",
-      "differs"
+      "differs",
+      "agrees"
      ],
      "energy": [
       "agrees",
@@ -8869,7 +8512,7 @@
      ],
      "mater": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "cc_bio": [
@@ -8917,7 +8560,7 @@
      "ht_nc": [
       "up",
       "down",
-      "up"
+      null
      ],
      "ht_c": [
       "down",
@@ -8947,7 +8590,7 @@
      "ecotox": [
       "up",
       "down",
-      "up"
+      "down"
      ],
      "land": [
       null,
@@ -8956,8 +8599,8 @@
      ],
      "water": [
       "up",
-      null,
-      "up"
+      "down",
+      null
      ],
      "energy": [
       null,
@@ -8966,7 +8609,7 @@
      ],
      "mater": [
       null,
-      null,
+      "down",
       null
      ],
      "cc_bio": [
@@ -9013,8 +8656,8 @@
      ],
      "ht_nc": [
       "up, factor 2-10",
-      "down, factor 1-1.1",
-      "up, factor 2-10"
+      "down, factor 2-10",
+      null
      ],
      "ht_c": [
       "down, factor 2-10",
@@ -9043,8 +8686,8 @@
      ],
      "ecotox": [
       "up, factor over 10",
-      "down, factor 1-1.1",
-      "up, factor over 10"
+      "down, factor over 10",
+      "down, factor 1-1.1"
      ],
      "land": [
       null,
@@ -9053,8 +8696,8 @@
      ],
      "water": [
       "up, factor 1.1-1.25",
-      null,
-      "up, factor 1.1-1.25"
+      "down, factor 1.1-1.25",
+      null
      ],
      "energy": [
       null,
@@ -9063,7 +8706,7 @@
      ],
      "mater": [
       null,
-      null,
+      "down, factor 1-1.1",
       null
      ],
      "cc_bio": [
@@ -9086,6 +8729,403 @@
     "breakdowns": null
    },
    {
+    "id": "2054",
+    "name": "Pear nectar",
+    "place": null,
+    "group": "boissons",
+    "unit": "kg of product",
+    "values": {
+     "climate": [
+      0.58750414,
+      0.5882115936122366,
+      0.5882129119554508
+     ],
+     "ozone": [
+      5.4409755e-07,
+      5.458338529128784e-07,
+      5.458608627259522e-07
+     ],
+     "radiation": [
+      0.21591753,
+      0.21497919466568366,
+      0.21497915984294544
+     ],
+     "photo_ox": [
+      0.00268903,
+      0.0026781800291923188,
+      0.002678199055023764
+     ],
+     "pm": [
+      3.8111131e-08,
+      3.811367685787282e-08,
+      3.811367685787282e-08
+     ],
+     "ht_nc": [
+      1.1622931e-08,
+      7.070979577654146e-08,
+      1.1627025736691939e-08
+     ],
+     "ht_c": [
+      2.0663861e-10,
+      2.23193651251232e-10,
+      1.9907831530138462e-10
+     ],
+     "acid": [
+      0.0042861379,
+      0.004289334925924528,
+      0.004289334925924529
+     ],
+     "e_fw": [
+      0.00011433455,
+      0.00011511069103583888,
+      0.00011511069103583888
+     ],
+     "e_m": [
+      0.0012593702,
+      0.001257895392138293,
+      0.0012578953921382934
+     ],
+     "e_t": [
+      0.015793826,
+      0.015766852169696782,
+      0.015766852169696782
+     ],
+     "ecotox": [
+      14.072322,
+      332.4662873041911,
+      13.9298572937461
+     ],
+     "land": [
+      25.653759,
+      25.271616977442218,
+      25.271616977442218
+     ],
+     "water": [
+      0.84421898,
+      1.341152422246435,
+      0.8377716087172837
+     ],
+     "energy": [
+      11.904681,
+      11.880619588224857,
+      11.880619588224858
+     ],
+     "mater": [
+      1.7402009e-05,
+      1.7470823016112388e-05,
+      1.7400510322321252e-05
+     ],
+     "cc_bio": [
+      0.0085248818,
+      0.00856322413076024,
+      0.00856322413076024
+     ],
+     "cc_fos": [
+      0.59149866,
+      0.5922260485256775,
+      0.5922273668688917
+     ],
+     "cc_luc": [
+      -0.012519404,
+      -0.012577679044201118,
+      -0.012577679044201125
+     ]
+    },
+    "classes": {
+     "climate": [
+      "agrees",
+      "differs",
+      "agrees"
+     ],
+     "ozone": [
+      "agrees",
+      "differs",
+      "agrees"
+     ],
+     "radiation": [
+      "agrees",
+      "agrees",
+      "agrees"
+     ],
+     "photo_ox": [
+      "agrees",
+      "differs",
+      "agrees"
+     ],
+     "pm": [
+      "agrees",
+      "agrees",
+      "agrees"
+     ],
+     "ht_nc": [
+      "differs",
+      "differs",
+      "agrees"
+     ],
+     "ht_c": [
+      "differs",
+      "differs",
+      "agrees"
+     ],
+     "acid": [
+      "agrees",
+      "agrees",
+      "agrees"
+     ],
+     "e_fw": [
+      "agrees",
+      "agrees",
+      "agrees"
+     ],
+     "e_m": [
+      "agrees",
+      "agrees",
+      "agrees"
+     ],
+     "e_t": [
+      "agrees",
+      "agrees",
+      "agrees"
+     ],
+     "ecotox": [
+      "beyond 10x",
+      "beyond 10x",
+      "agrees"
+     ],
+     "land": [
+      "agrees",
+      "agrees",
+      "agrees"
+     ],
+     "water": [
+      "differs",
+      "differs",
+      "agrees"
+     ],
+     "energy": [
+      "agrees",
+      "agrees",
+      "agrees"
+     ],
+     "mater": [
+      "agrees",
+      "differs",
+      "agrees"
+     ],
+     "cc_bio": [
+      "agrees",
+      "agrees",
+      "agrees"
+     ],
+     "cc_fos": [
+      "agrees",
+      "differs",
+      "agrees"
+     ],
+     "cc_luc": [
+      "agrees",
+      "agrees",
+      "agrees"
+     ]
+    },
+    "directions": {
+     "climate": [
+      null,
+      "up",
+      null
+     ],
+     "ozone": [
+      null,
+      "up",
+      null
+     ],
+     "radiation": [
+      null,
+      null,
+      null
+     ],
+     "photo_ox": [
+      null,
+      "up",
+      null
+     ],
+     "pm": [
+      null,
+      null,
+      null
+     ],
+     "ht_nc": [
+      "up",
+      "down",
+      null
+     ],
+     "ht_c": [
+      "up",
+      "down",
+      null
+     ],
+     "acid": [
+      null,
+      null,
+      null
+     ],
+     "e_fw": [
+      null,
+      null,
+      null
+     ],
+     "e_m": [
+      null,
+      null,
+      null
+     ],
+     "e_t": [
+      null,
+      null,
+      null
+     ],
+     "ecotox": [
+      "up",
+      "down",
+      null
+     ],
+     "land": [
+      null,
+      null,
+      null
+     ],
+     "water": [
+      "up",
+      "down",
+      null
+     ],
+     "energy": [
+      null,
+      null,
+      null
+     ],
+     "mater": [
+      null,
+      "down",
+      null
+     ],
+     "cc_bio": [
+      null,
+      null,
+      null
+     ],
+     "cc_fos": [
+      null,
+      "up",
+      null
+     ],
+     "cc_luc": [
+      null,
+      null,
+      null
+     ]
+    },
+    "bands": {
+     "climate": [
+      null,
+      "up, factor 1-1.1",
+      null
+     ],
+     "ozone": [
+      null,
+      "up, factor 1-1.1",
+      null
+     ],
+     "radiation": [
+      null,
+      null,
+      null
+     ],
+     "photo_ox": [
+      null,
+      "up, factor 1-1.1",
+      null
+     ],
+     "pm": [
+      null,
+      null,
+      null
+     ],
+     "ht_nc": [
+      "up, factor 2-10",
+      "down, factor 2-10",
+      null
+     ],
+     "ht_c": [
+      "up, factor 1-1.1",
+      "down, factor 1.1-1.25",
+      null
+     ],
+     "acid": [
+      null,
+      null,
+      null
+     ],
+     "e_fw": [
+      null,
+      null,
+      null
+     ],
+     "e_m": [
+      null,
+      null,
+      null
+     ],
+     "e_t": [
+      null,
+      null,
+      null
+     ],
+     "ecotox": [
+      "up, factor over 10",
+      "down, factor over 10",
+      null
+     ],
+     "land": [
+      null,
+      null,
+      null
+     ],
+     "water": [
+      "up, factor 1.25-2",
+      "down, factor 1.25-2",
+      null
+     ],
+     "energy": [
+      null,
+      null,
+      null
+     ],
+     "mater": [
+      null,
+      "down, factor 1-1.1",
+      null
+     ],
+     "cc_bio": [
+      null,
+      null,
+      null
+     ],
+     "cc_fos": [
+      null,
+      "up, factor 1-1.1",
+      null
+     ],
+     "cc_luc": [
+      null,
+      null,
+      null
+     ]
+    },
+    "verdicts": null,
+    "breakdowns": null
+   },
+   {
     "id": "19051",
     "name": "Milk, skimmed, pasteurised",
     "place": null,
@@ -9095,7 +9135,7 @@
      "climate": [
       1.03,
       1.0345594161578004,
-      1.0345595001100225
+      1.0345595001100227
      ],
      "ozone": [
       1.96e-08,
@@ -9110,17 +9150,17 @@
      "photo_ox": [
       0.00264,
       0.0026408017902825147,
-      0.002640802945083495
+      0.0026408029450834944
      ],
      "pm": [
       8.52e-08,
       8.531132260910407e-08,
-      8.531132260910403e-08
+      8.531132260910406e-08
      ],
      "ht_nc": [
       1.51e-08,
       1.5143349123929077e-08,
-      1.510736868805215e-08
+      1.5098794423380438e-08
      ],
      "ht_c": [
       3.99e-10,
@@ -9130,37 +9170,37 @@
      "acid": [
       0.0111,
       0.011083661757443356,
-      0.011083661757443353
+      0.011083661757443356
      ],
      "e_fw": [
       0.000104,
       0.0001039849892299139,
-      0.00010398498922991387
+      0.00010398498922991388
      ],
      "e_m": [
       0.00295,
       0.0029554054785259887,
-      0.0029554054785259918
+      0.002955405478525992
      ],
      "e_t": [
       0.0466,
       0.0466410642244542,
-      0.04664106422445419
+      0.046641064224454194
      ],
      "ecotox": [
       7.3,
       7.4534118903014415,
-      7.327782882318619
+      7.269500801576766
      ],
      "land": [
       35.9,
       35.980087214773434,
-      35.98008721477339
+      35.980087214773405
      ],
      "water": [
       0.114,
       0.11435480098866582,
-      0.11430765208812327
+      0.11318157308145727
      ],
      "energy": [
       10.3,
@@ -9170,7 +9210,7 @@
      "mater": [
       3.8e-06,
       3.861469787922882e-06,
-      3.861469787922882e-06
+      3.8032994240863606e-06
      ],
      "cc_bio": [
       0.39014053,
@@ -9185,7 +9225,7 @@
      "cc_luc": [
       0.062821914,
       0.0628429109293533,
-      0.06284291092935321
+      0.06284291092935322
      ]
     },
     "classes": {
@@ -9266,7 +9306,7 @@
      ],
      "mater": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "cc_bio": [
@@ -9363,7 +9403,7 @@
      ],
      "mater": [
       null,
-      null,
+      "down",
       null
      ],
      "cc_bio": [
@@ -9460,7 +9500,7 @@
      ],
      "mater": [
       null,
-      null,
+      "down, factor 1-1.1",
       null
      ],
      "cc_bio": [
@@ -9497,7 +9537,7 @@
      "ozone": [
       2.02e-08,
       2.0959202281722286e-08,
-      2.095938839673448e-08
+      2.0959388396734477e-08
      ],
      "radiation": [
       0.226,
@@ -9517,7 +9557,7 @@
      "ht_nc": [
       1.68e-08,
       1.6881929467780846e-08,
-      1.6840522481027402e-08
+      1.6830660520285932e-08
      ],
      "ht_c": [
       4.42e-10,
@@ -9527,7 +9567,7 @@
      "acid": [
       0.0125,
       0.012573907100821756,
-      0.01257390710082176
+      0.012573907100821761
      ],
      "e_fw": [
       0.000109,
@@ -9537,7 +9577,7 @@
      "e_m": [
       0.00335,
       0.00334953911334607,
-      0.0033495391133460685
+      0.003349539113346069
      ],
      "e_t": [
       0.0531,
@@ -9547,27 +9587,27 @@
      "ecotox": [
       8.24,
       8.415505508612064,
-      8.270927751873197
+      8.203888091723096
      ],
      "land": [
       40.7,
       40.72067556340583,
-      40.72067556340581
+      40.72067556340583
      ],
      "water": [
       0.123,
       0.12383414452611607,
-      0.1237798909967247
+      0.1218171050318903
      ],
      "energy": [
       10.6,
       10.60964740699312,
-      10.609647406993123
+      10.60964740699312
      ],
      "mater": [
       4e-06,
       4.076036027772824e-06,
-      4.076036027772824e-06
+      4.009929435664495e-06
      ],
      "cc_bio": [
       0.44813101,
@@ -9582,7 +9622,7 @@
      "cc_luc": [
       0.072191715,
       0.07221594185836473,
-      0.07221594185836479
+      0.07221594185836477
      ]
     },
     "classes": {
@@ -9663,7 +9703,7 @@
      ],
      "mater": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "cc_bio": [
@@ -9760,7 +9800,7 @@
      ],
      "mater": [
       null,
-      null,
+      "down",
       null
      ],
      "cc_bio": [
@@ -9857,7 +9897,7 @@
      ],
      "mater": [
       null,
-      null,
+      "down, factor 1-1.1",
       null
      ],
      "cc_bio": [
@@ -9914,7 +9954,7 @@
      "ht_nc": [
       1.78e-08,
       1.791298412062367e-08,
-      1.7872389035565578e-08
+      1.7862613846256097e-08
      ],
      "ht_c": [
       5.17e-10,
@@ -9944,17 +9984,17 @@
      "ecotox": [
       8.72,
       8.895584894110437,
-      8.75384199532703
+      8.687149097170511
      ],
      "land": [
       46.4,
       46.49555933649105,
-      46.495559336491006
+      46.49555933649101
      ],
      "water": [
       0.246,
       0.38281856145040943,
-      0.38276537171570424
+      0.24475437318685273
      ],
      "energy": [
       12.2,
@@ -9964,7 +10004,7 @@
      "mater": [
       4.87e-06,
       4.954227855524636e-06,
-      4.954227855524636e-06
+      4.8786570858881755e-06
      ],
      "cc_bio": [
       0.44000791,
@@ -10051,7 +10091,7 @@
      "water": [
       "differs",
       "differs",
-      "differs"
+      "agrees"
      ],
      "energy": [
       "agrees",
@@ -10060,7 +10100,7 @@
      ],
      "mater": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "cc_bio": [
@@ -10148,7 +10188,7 @@
      "water": [
       "up",
       "down",
-      "up"
+      null
      ],
      "energy": [
       null,
@@ -10157,7 +10197,7 @@
      ],
      "mater": [
       null,
-      null,
+      "down",
       null
      ],
      "cc_bio": [
@@ -10244,8 +10284,8 @@
      ],
      "water": [
       "up, factor 1.25-2",
-      "down, factor 1-1.1",
-      "up, factor 1.25-2"
+      "down, factor 1.25-2",
+      null
      ],
      "energy": [
       null,
@@ -10254,7 +10294,7 @@
      ],
      "mater": [
       null,
-      null,
+      "down, factor 1-1.1",
       null
      ],
      "cc_bio": [
@@ -10311,7 +10351,7 @@
      "ht_nc": [
       1.78e-08,
       1.791303232586081e-08,
-      1.787243724032182e-08
+      1.7862662050986557e-08
      ],
      "ht_c": [
       5.17e-10,
@@ -10341,17 +10381,17 @@
      "ecotox": [
       8.72,
       8.895639835470558,
-      8.753896936687152
+      8.687204038359917
      ],
      "land": [
       46.4,
       46.49557320628048,
-      46.49557320628049
+      46.49557320628047
      ],
      "water": [
       0.246,
       0.38281994375033934,
-      0.382766754015634
+      0.24475620147117233
      ],
      "energy": [
       12.2,
@@ -10361,7 +10401,7 @@
      "mater": [
       4.87e-06,
       4.954232284433069e-06,
-      4.95423228443307e-06
+      4.878661452756291e-06
      ],
      "cc_bio": [
       0.44002113,
@@ -10448,7 +10488,7 @@
      "water": [
       "differs",
       "differs",
-      "differs"
+      "agrees"
      ],
      "energy": [
       "agrees",
@@ -10457,7 +10497,7 @@
      ],
      "mater": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "cc_bio": [
@@ -10545,7 +10585,7 @@
      "water": [
       "up",
       "down",
-      "up"
+      null
      ],
      "energy": [
       null,
@@ -10554,7 +10594,7 @@
      ],
      "mater": [
       null,
-      null,
+      "down",
       null
      ],
      "cc_bio": [
@@ -10641,8 +10681,8 @@
      ],
      "water": [
       "up, factor 1.25-2",
-      "down, factor 1-1.1",
-      "up, factor 1.25-2"
+      "down, factor 1.25-2",
+      null
      ],
      "energy": [
       null,
@@ -10651,7 +10691,7 @@
      ],
      "mater": [
       null,
-      null,
+      "down, factor 1-1.1",
       null
      ],
      "cc_bio": [
@@ -10683,7 +10723,7 @@
      "climate": [
       1.28,
       1.284883901422994,
-      1.2848840062054527
+      1.284884006205453
      ],
      "ozone": [
       2.09e-08,
@@ -10693,7 +10733,7 @@
      "radiation": [
       0.231,
       0.23067459033485518,
-      0.23067456301332517
+      0.23067456301332523
      ],
      "photo_ox": [
       0.00312,
@@ -10703,12 +10743,12 @@
      "pm": [
       1.1e-07,
       1.1020788146772412e-07,
-      1.1020788146772408e-07
+      1.1020788146772411e-07
      ],
      "ht_nc": [
       1.93e-08,
       1.9410773604292457e-08,
-      1.936147345262768e-08
+      1.9349738479421115e-08
      ],
      "ht_c": [
       5.04e-10,
@@ -10718,17 +10758,17 @@
      "acid": [
       0.0147,
       0.014741536691190344,
-      0.014741536691190339
+      0.01474153669119034
      ],
      "e_fw": [
       0.000118,
       0.00011813683895278154,
-      0.00011813683895278155
+      0.00011813683895278158
      ],
      "e_m": [
       0.00392,
       0.003922824400357098,
-      0.0039228244003571
+      0.003922824400357101
      ],
      "e_t": [
       0.0626,
@@ -10738,17 +10778,17 @@
      "ecotox": [
       9.6,
       9.814914407972958,
-      9.642774834861717
+      9.56299687739052
      ],
      "land": [
       47.5,
       47.616076797780345,
-      47.61607679778036
+      47.61607679778037
      ],
      "water": [
       0.136,
       0.1376222805805922,
-      0.13755769304560136
+      0.13437787877797838
      ],
      "energy": [
       11.0,
@@ -10758,7 +10798,7 @@
      "mater": [
       4.3e-06,
       4.388132376645471e-06,
-      4.388132376645471e-06
+      4.310482179778148e-06
      ],
      "cc_bio": [
       0.53248081,
@@ -10854,7 +10894,7 @@
      ],
      "mater": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "cc_bio": [
@@ -10951,7 +10991,7 @@
      ],
      "mater": [
       null,
-      null,
+      "down",
       null
      ],
      "cc_bio": [
@@ -11048,7 +11088,7 @@
      ],
      "mater": [
       null,
-      null,
+      "down, factor 1-1.1",
       null
      ],
      "cc_bio": [
@@ -11060,403 +11100,6 @@
       "down, factor over 10",
       null,
       "down, factor over 10"
-     ],
-     "cc_luc": [
-      null,
-      null,
-      null
-     ]
-    },
-    "verdicts": null,
-    "breakdowns": null
-   },
-   {
-    "id": "25141",
-    "name": "White fish with shallots, mussels and white wine sauce",
-    "place": null,
-    "group": "entrées et plats composés",
-    "unit": "kg of product",
-    "values": {
-     "climate": [
-      10.187706,
-      10.083167374464107,
-      10.083167403396168
-     ],
-     "ozone": [
-      4.6368543e-07,
-      4.6528024265400713e-07,
-      4.652803073676427e-07
-     ],
-     "radiation": [
-      0.984399,
-      0.9841319869918497,
-      0.9841319826244218
-     ],
-     "photo_ox": [
-      0.1388036,
-      0.13878207471969403,
-      0.13878207507004464
-     ],
-     "pm": [
-      1.5341049e-06,
-      1.5341332675617045e-06,
-      1.5341332943864648e-06
-     ],
-     "ht_nc": [
-      7.5810783e-08,
-      7.672863504989862e-08,
-      7.632333376640082e-08
-     ],
-     "ht_c": [
-      4.2167139e-09,
-      4.193835489298884e-09,
-      4.132286230140947e-09
-     ],
-     "acid": [
-      0.19314535,
-      0.19363031266782288,
-      0.19363031266782293
-     ],
-     "e_fw": [
-      0.0017715567,
-      0.0017720994201756975,
-      0.0017720994201756975
-     ],
-     "e_m": [
-      0.062234897,
-      0.06208322008547549,
-      0.06208322008547548
-     ],
-     "e_t": [
-      0.54099534,
-      0.5413653713655003,
-      0.5413653713655001
-     ],
-     "ecotox": [
-      58.841307,
-      61.14709451426436,
-      60.1642420547701
-     ],
-     "land": [
-      155.52079,
-      162.79936757412526,
-      162.79936757412528
-     ],
-     "water": [
-      24.324834,
-      1.372922358156534,
-      1.3727133411065275
-     ],
-     "energy": [
-      134.45617,
-      134.5054137169457,
-      134.50541371694567
-     ],
-     "mater": [
-      2.8823402e-05,
-      2.9730563498336766e-05,
-      2.9730563498336752e-05
-     ],
-     "cc_bio": [
-      0.63656111,
-      0.6337123464622986,
-      0.6337123464622986
-     ],
-     "cc_fos": [
-      9.401734,
-      9.298293024716095,
-      9.298293053648155
-     ],
-     "cc_luc": [
-      0.14941086,
-      0.1511620032857137,
-      0.15116200328571372
-     ]
-    },
-    "classes": {
-     "climate": [
-      "agrees",
-      "agrees",
-      "agrees"
-     ],
-     "ozone": [
-      "agrees",
-      "agrees",
-      "agrees"
-     ],
-     "radiation": [
-      "agrees",
-      "agrees",
-      "agrees"
-     ],
-     "photo_ox": [
-      "agrees",
-      "agrees",
-      "agrees"
-     ],
-     "pm": [
-      "agrees",
-      "agrees",
-      "agrees"
-     ],
-     "ht_nc": [
-      "agrees",
-      "differs",
-      "agrees"
-     ],
-     "ht_c": [
-      "agrees",
-      "differs",
-      "agrees"
-     ],
-     "acid": [
-      "agrees",
-      "agrees",
-      "agrees"
-     ],
-     "e_fw": [
-      "agrees",
-      "agrees",
-      "agrees"
-     ],
-     "e_m": [
-      "agrees",
-      "agrees",
-      "agrees"
-     ],
-     "e_t": [
-      "agrees",
-      "agrees",
-      "agrees"
-     ],
-     "ecotox": [
-      "agrees",
-      "differs",
-      "agrees"
-     ],
-     "land": [
-      "agrees",
-      "agrees",
-      "agrees"
-     ],
-     "water": [
-      "beyond 10x",
-      "differs",
-      "beyond 10x"
-     ],
-     "energy": [
-      "agrees",
-      "agrees",
-      "agrees"
-     ],
-     "mater": [
-      "agrees",
-      "agrees",
-      "agrees"
-     ],
-     "cc_bio": [
-      "agrees",
-      "agrees",
-      "agrees"
-     ],
-     "cc_fos": [
-      "agrees",
-      "agrees",
-      "agrees"
-     ],
-     "cc_luc": [
-      "agrees",
-      "agrees",
-      "agrees"
-     ]
-    },
-    "directions": {
-     "climate": [
-      null,
-      null,
-      null
-     ],
-     "ozone": [
-      null,
-      null,
-      null
-     ],
-     "radiation": [
-      null,
-      null,
-      null
-     ],
-     "photo_ox": [
-      null,
-      null,
-      null
-     ],
-     "pm": [
-      null,
-      null,
-      null
-     ],
-     "ht_nc": [
-      null,
-      "down",
-      null
-     ],
-     "ht_c": [
-      null,
-      "down",
-      null
-     ],
-     "acid": [
-      null,
-      null,
-      null
-     ],
-     "e_fw": [
-      null,
-      null,
-      null
-     ],
-     "e_m": [
-      null,
-      null,
-      null
-     ],
-     "e_t": [
-      null,
-      null,
-      null
-     ],
-     "ecotox": [
-      null,
-      "down",
-      null
-     ],
-     "land": [
-      null,
-      null,
-      null
-     ],
-     "water": [
-      "down",
-      "down",
-      "down"
-     ],
-     "energy": [
-      null,
-      null,
-      null
-     ],
-     "mater": [
-      null,
-      null,
-      null
-     ],
-     "cc_bio": [
-      null,
-      null,
-      null
-     ],
-     "cc_fos": [
-      null,
-      null,
-      null
-     ],
-     "cc_luc": [
-      null,
-      null,
-      null
-     ]
-    },
-    "bands": {
-     "climate": [
-      null,
-      null,
-      null
-     ],
-     "ozone": [
-      null,
-      null,
-      null
-     ],
-     "radiation": [
-      null,
-      null,
-      null
-     ],
-     "photo_ox": [
-      null,
-      null,
-      null
-     ],
-     "pm": [
-      null,
-      null,
-      null
-     ],
-     "ht_nc": [
-      null,
-      "down, factor 1-1.1",
-      null
-     ],
-     "ht_c": [
-      null,
-      "down, factor 1-1.1",
-      null
-     ],
-     "acid": [
-      null,
-      null,
-      null
-     ],
-     "e_fw": [
-      null,
-      null,
-      null
-     ],
-     "e_m": [
-      null,
-      null,
-      null
-     ],
-     "e_t": [
-      null,
-      null,
-      null
-     ],
-     "ecotox": [
-      null,
-      "down, factor 1-1.1",
-      null
-     ],
-     "land": [
-      null,
-      null,
-      null
-     ],
-     "water": [
-      "down, factor over 10",
-      "down, factor 1-1.1",
-      "down, factor over 10"
-     ],
-     "energy": [
-      null,
-      null,
-      null
-     ],
-     "mater": [
-      null,
-      null,
-      null
-     ],
-     "cc_bio": [
-      null,
-      null,
-      null
-     ],
-     "cc_fos": [
-      null,
-      null,
-      null
      ],
      "cc_luc": [
       null,
@@ -11477,103 +11120,103 @@
      "climate": [
       10.187706,
       10.083167374464107,
-      10.083167403396168
+      10.083217070540742
      ],
      "ozone": [
       4.6368543e-07,
       4.6528024265400713e-07,
-      4.652803073676427e-07
+      4.6528049694592817e-07
      ],
      "radiation": [
       0.984399,
       0.9841319869918497,
-      0.9841319826244218
+      0.9840962555385165
      ],
      "photo_ox": [
       0.1388036,
       0.13878207471969403,
-      0.13878207507004464
+      0.13878216617816894
      ],
      "pm": [
       1.5341049e-06,
       1.5341332675617045e-06,
-      1.5341332943864648e-06
+      1.5341354348887888e-06
      ],
      "ht_nc": [
       7.5810783e-08,
       7.672863504989862e-08,
-      7.632333376640082e-08
+      7.611024702091309e-08
      ],
      "ht_c": [
       4.2167139e-09,
       4.193835489298884e-09,
-      4.132286230140947e-09
+      4.132364328438402e-09
      ],
      "acid": [
       0.19314535,
       0.19363031266782288,
-      0.19363031266782293
+      0.19363060685808123
      ],
      "e_fw": [
       0.0017715567,
       0.0017720994201756977,
-      0.0017720994201756975
+      0.0017722978924649268
      ],
      "e_m": [
       0.062234897,
       0.06208322008547549,
-      0.06208322008547548
+      0.06208369580077601
      ],
      "e_t": [
       0.54099534,
       0.5413653713655003,
-      0.5413653713655001
+      0.5413662208235237
      ],
      "ecotox": [
       58.841307,
       61.14709451426437,
-      60.1642420547701
+      58.92156642083813
      ],
      "land": [
       155.52079,
       162.79936757412526,
-      162.79936757412528
+      162.79963774316727
      ],
      "water": [
       24.324834,
       1.372922358156534,
-      1.372713341106528
+      24.263873833750672
      ],
      "energy": [
       134.45617,
       134.5054137169457,
-      134.50541371694567
+      134.50497860577295
      ],
      "mater": [
       2.8823402e-05,
       2.973056349833677e-05,
-      2.9730563498336756e-05
+      2.8833078094643016e-05
      ],
      "cc_bio": [
       0.63656111,
       0.6337123464622986,
-      0.6337123464622986
+      0.6337317763746453
      ],
      "cc_fos": [
       9.401734,
       9.298293024716095,
-      9.298293053648155
+      9.298323181681656
      ],
      "cc_luc": [
       0.14941086,
       0.1511620032857137,
-      0.15116200328571372
+      0.15116211248444072
      ]
     },
     "classes": {
      "climate": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "ozone": [
@@ -11583,7 +11226,7 @@
      ],
      "radiation": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "photo_ox": [
@@ -11593,7 +11236,7 @@
      ],
      "pm": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "ht_nc": [
@@ -11608,22 +11251,22 @@
      ],
      "acid": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "e_fw": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "e_m": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "e_t": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "ecotox": [
@@ -11633,32 +11276,32 @@
      ],
      "land": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "water": [
       "beyond 10x",
-      "differs",
-      "beyond 10x"
+      "beyond 10x",
+      "agrees"
      ],
      "energy": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "mater": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "cc_bio": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "cc_fos": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "cc_luc": [
@@ -11670,7 +11313,7 @@
     "directions": {
      "climate": [
       null,
-      null,
+      "up",
       null
      ],
      "ozone": [
@@ -11680,7 +11323,7 @@
      ],
      "radiation": [
       null,
-      null,
+      "down",
       null
      ],
      "photo_ox": [
@@ -11690,7 +11333,7 @@
      ],
      "pm": [
       null,
-      null,
+      "up",
       null
      ],
      "ht_nc": [
@@ -11705,22 +11348,22 @@
      ],
      "acid": [
       null,
-      null,
+      "up",
       null
      ],
      "e_fw": [
       null,
-      null,
+      "up",
       null
      ],
      "e_m": [
       null,
-      null,
+      "up",
       null
      ],
      "e_t": [
       null,
-      null,
+      "up",
       null
      ],
      "ecotox": [
@@ -11730,32 +11373,32 @@
      ],
      "land": [
       null,
-      null,
+      "up",
       null
      ],
      "water": [
       "down",
-      "down",
-      "down"
+      "up",
+      null
      ],
      "energy": [
       null,
-      null,
+      "down",
       null
      ],
      "mater": [
       null,
-      null,
+      "down",
       null
      ],
      "cc_bio": [
       null,
-      null,
+      "up",
       null
      ],
      "cc_fos": [
       null,
-      null,
+      "up",
       null
      ],
      "cc_luc": [
@@ -11767,7 +11410,7 @@
     "bands": {
      "climate": [
       null,
-      null,
+      "up, factor 1-1.1",
       null
      ],
      "ozone": [
@@ -11777,7 +11420,7 @@
      ],
      "radiation": [
       null,
-      null,
+      "down, factor 1-1.1",
       null
      ],
      "photo_ox": [
@@ -11787,7 +11430,7 @@
      ],
      "pm": [
       null,
-      null,
+      "up, factor 1-1.1",
       null
      ],
      "ht_nc": [
@@ -11802,22 +11445,22 @@
      ],
      "acid": [
       null,
-      null,
+      "up, factor 1-1.1",
       null
      ],
      "e_fw": [
       null,
-      null,
+      "up, factor 1-1.1",
       null
      ],
      "e_m": [
       null,
-      null,
+      "up, factor 1-1.1",
       null
      ],
      "e_t": [
       null,
-      null,
+      "up, factor 1-1.1",
       null
      ],
      "ecotox": [
@@ -11827,32 +11470,429 @@
      ],
      "land": [
       null,
-      null,
+      "up, factor 1-1.1",
       null
      ],
      "water": [
       "down, factor over 10",
-      "down, factor 1-1.1",
-      "down, factor over 10"
+      "up, factor over 10",
+      null
      ],
      "energy": [
       null,
-      null,
+      "down, factor 1-1.1",
       null
      ],
      "mater": [
       null,
-      null,
+      "down, factor 1-1.1",
       null
      ],
      "cc_bio": [
       null,
-      null,
+      "up, factor 1-1.1",
       null
      ],
      "cc_fos": [
       null,
+      "up, factor 1-1.1",
+      null
+     ],
+     "cc_luc": [
       null,
+      null,
+      null
+     ]
+    },
+    "verdicts": null,
+    "breakdowns": null
+   },
+   {
+    "id": "25141",
+    "name": "White fish with shallots, mussels and white wine sauce",
+    "place": null,
+    "group": "entrées et plats composés",
+    "unit": "kg of product",
+    "values": {
+     "climate": [
+      10.187706,
+      10.083167374464107,
+      10.083217070540742
+     ],
+     "ozone": [
+      4.6368543e-07,
+      4.6528024265400713e-07,
+      4.6528049694592817e-07
+     ],
+     "radiation": [
+      0.984399,
+      0.9841319869918497,
+      0.9840962555385165
+     ],
+     "photo_ox": [
+      0.1388036,
+      0.13878207471969403,
+      0.13878216617816894
+     ],
+     "pm": [
+      1.5341049e-06,
+      1.5341332675617045e-06,
+      1.5341354348887888e-06
+     ],
+     "ht_nc": [
+      7.5810783e-08,
+      7.672863504989862e-08,
+      7.611024702091309e-08
+     ],
+     "ht_c": [
+      4.2167139e-09,
+      4.193835489298884e-09,
+      4.132364328438402e-09
+     ],
+     "acid": [
+      0.19314535,
+      0.19363031266782288,
+      0.19363060685808123
+     ],
+     "e_fw": [
+      0.0017715567,
+      0.0017720994201756975,
+      0.0017722978924649268
+     ],
+     "e_m": [
+      0.062234897,
+      0.06208322008547549,
+      0.06208369580077601
+     ],
+     "e_t": [
+      0.54099534,
+      0.5413653713655003,
+      0.5413662208235237
+     ],
+     "ecotox": [
+      58.841307,
+      61.14709451426436,
+      58.92156642083813
+     ],
+     "land": [
+      155.52079,
+      162.79936757412526,
+      162.79963774316727
+     ],
+     "water": [
+      24.324834,
+      1.372922358156534,
+      24.263873833750672
+     ],
+     "energy": [
+      134.45617,
+      134.5054137169457,
+      134.50497860577295
+     ],
+     "mater": [
+      2.8823402e-05,
+      2.9730563498336766e-05,
+      2.8833078094643016e-05
+     ],
+     "cc_bio": [
+      0.63656111,
+      0.6337123464622986,
+      0.6337317763746453
+     ],
+     "cc_fos": [
+      9.401734,
+      9.298293024716095,
+      9.298323181681656
+     ],
+     "cc_luc": [
+      0.14941086,
+      0.1511620032857137,
+      0.15116211248444072
+     ]
+    },
+    "classes": {
+     "climate": [
+      "agrees",
+      "differs",
+      "agrees"
+     ],
+     "ozone": [
+      "agrees",
+      "agrees",
+      "agrees"
+     ],
+     "radiation": [
+      "agrees",
+      "differs",
+      "agrees"
+     ],
+     "photo_ox": [
+      "agrees",
+      "agrees",
+      "agrees"
+     ],
+     "pm": [
+      "agrees",
+      "differs",
+      "agrees"
+     ],
+     "ht_nc": [
+      "agrees",
+      "differs",
+      "agrees"
+     ],
+     "ht_c": [
+      "agrees",
+      "differs",
+      "agrees"
+     ],
+     "acid": [
+      "agrees",
+      "differs",
+      "agrees"
+     ],
+     "e_fw": [
+      "agrees",
+      "differs",
+      "agrees"
+     ],
+     "e_m": [
+      "agrees",
+      "differs",
+      "agrees"
+     ],
+     "e_t": [
+      "agrees",
+      "differs",
+      "agrees"
+     ],
+     "ecotox": [
+      "agrees",
+      "differs",
+      "agrees"
+     ],
+     "land": [
+      "agrees",
+      "differs",
+      "agrees"
+     ],
+     "water": [
+      "beyond 10x",
+      "beyond 10x",
+      "agrees"
+     ],
+     "energy": [
+      "agrees",
+      "differs",
+      "agrees"
+     ],
+     "mater": [
+      "agrees",
+      "differs",
+      "agrees"
+     ],
+     "cc_bio": [
+      "agrees",
+      "differs",
+      "agrees"
+     ],
+     "cc_fos": [
+      "agrees",
+      "differs",
+      "agrees"
+     ],
+     "cc_luc": [
+      "agrees",
+      "agrees",
+      "agrees"
+     ]
+    },
+    "directions": {
+     "climate": [
+      null,
+      "up",
+      null
+     ],
+     "ozone": [
+      null,
+      null,
+      null
+     ],
+     "radiation": [
+      null,
+      "down",
+      null
+     ],
+     "photo_ox": [
+      null,
+      null,
+      null
+     ],
+     "pm": [
+      null,
+      "up",
+      null
+     ],
+     "ht_nc": [
+      null,
+      "down",
+      null
+     ],
+     "ht_c": [
+      null,
+      "down",
+      null
+     ],
+     "acid": [
+      null,
+      "up",
+      null
+     ],
+     "e_fw": [
+      null,
+      "up",
+      null
+     ],
+     "e_m": [
+      null,
+      "up",
+      null
+     ],
+     "e_t": [
+      null,
+      "up",
+      null
+     ],
+     "ecotox": [
+      null,
+      "down",
+      null
+     ],
+     "land": [
+      null,
+      "up",
+      null
+     ],
+     "water": [
+      "down",
+      "up",
+      null
+     ],
+     "energy": [
+      null,
+      "down",
+      null
+     ],
+     "mater": [
+      null,
+      "down",
+      null
+     ],
+     "cc_bio": [
+      null,
+      "up",
+      null
+     ],
+     "cc_fos": [
+      null,
+      "up",
+      null
+     ],
+     "cc_luc": [
+      null,
+      null,
+      null
+     ]
+    },
+    "bands": {
+     "climate": [
+      null,
+      "up, factor 1-1.1",
+      null
+     ],
+     "ozone": [
+      null,
+      null,
+      null
+     ],
+     "radiation": [
+      null,
+      "down, factor 1-1.1",
+      null
+     ],
+     "photo_ox": [
+      null,
+      null,
+      null
+     ],
+     "pm": [
+      null,
+      "up, factor 1-1.1",
+      null
+     ],
+     "ht_nc": [
+      null,
+      "down, factor 1-1.1",
+      null
+     ],
+     "ht_c": [
+      null,
+      "down, factor 1-1.1",
+      null
+     ],
+     "acid": [
+      null,
+      "up, factor 1-1.1",
+      null
+     ],
+     "e_fw": [
+      null,
+      "up, factor 1-1.1",
+      null
+     ],
+     "e_m": [
+      null,
+      "up, factor 1-1.1",
+      null
+     ],
+     "e_t": [
+      null,
+      "up, factor 1-1.1",
+      null
+     ],
+     "ecotox": [
+      null,
+      "down, factor 1-1.1",
+      null
+     ],
+     "land": [
+      null,
+      "up, factor 1-1.1",
+      null
+     ],
+     "water": [
+      "down, factor over 10",
+      "up, factor over 10",
+      null
+     ],
+     "energy": [
+      null,
+      "down, factor 1-1.1",
+      null
+     ],
+     "mater": [
+      null,
+      "down, factor 1-1.1",
+      null
+     ],
+     "cc_bio": [
+      null,
+      "up, factor 1-1.1",
+      null
+     ],
+     "cc_fos": [
+      null,
+      "up, factor 1-1.1",
       null
      ],
      "cc_luc": [
@@ -11874,97 +11914,97 @@
      "climate": [
       5.1184211,
       5.00112828174181,
-      5.00112828501123
+      5.001128125961017
      ],
      "ozone": [
       1.7691474e-06,
       1.770711139683021e-06,
-      1.7707111492872288e-06
+      1.7707111431866432e-06
      ],
      "radiation": [
       0.96408017,
       0.9631000429655673,
-      0.9631000422729823
+      0.963099561707302
      ],
      "photo_ox": [
       0.019418692,
       0.019406641641687428,
-      0.0194066417993278
+      0.019406641430057183
      ],
      "pm": [
       3.2698286e-07,
       3.2677633309996763e-07,
-      3.2677636414015686e-07
+      3.2677635951016725e-07
      ],
      "ht_nc": [
       1.7616653e-07,
       1.7651605992845885e-07,
-      1.7611507898824282e-07
+      1.7590047827409062e-07
      ],
      "ht_c": [
       2.6988463e-09,
       2.7830759219544507e-09,
-      2.653179916654341e-09
+      2.653179889198053e-09
      ],
      "acid": [
       0.033793812,
       0.03386824563866033,
-      0.03386824563866033
+      0.03386824519001517
      ],
      "e_fw": [
       0.0020351627,
       0.0020363122836573573,
-      0.0020363122836573573
+      0.0020363122547829376
      ],
      "e_m": [
       0.027624101,
       0.027529622211525127,
-      0.027529622211525134
+      0.027529622090429102
      ],
      "e_t": [
       0.1033547,
       0.1033058632237736,
-      0.10330586322377362
+      0.10330586232936992
      ],
      "ecotox": [
       62.231415,
       64.29466461633504,
-      63.50858513669957
+      62.353383349038495
      ],
      "land": [
       127.57373,
       124.87200887900882,
-      124.87200887900877
+      124.87200983218779
      ],
      "water": [
       28.341199,
       1.7223158228411921,
-      1.722247691546066
+      28.260922105528795
      ],
      "energy": [
       72.396631,
       72.38656705780396,
-      72.38656705780396
+      72.38655321142615
      ],
      "mater": [
       5.2429776e-05,
       5.279163182431414e-05,
-      5.279163182431414e-05
+      5.2430533129002057e-05
      ],
      "cc_bio": [
       0.17650152,
       0.17658492948881882,
-      0.17658492948881882
+      0.17658492953013633
      ],
      "cc_fos": [
       4.7889394,
       4.669603619267818,
-      4.669603622537237
+      4.669603463539797
      ],
      "cc_luc": [
       0.15298014,
       0.15493973298517424,
-      0.15493973298517422
+      0.15493973289108354
      ]
     },
     "classes": {
@@ -12035,8 +12075,8 @@
      ],
      "water": [
       "beyond 10x",
-      "differs",
-      "beyond 10x"
+      "beyond 10x",
+      "agrees"
      ],
      "energy": [
       "agrees",
@@ -12045,7 +12085,7 @@
      ],
      "mater": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "cc_bio": [
@@ -12132,8 +12172,8 @@
      ],
      "water": [
       "down",
-      "down",
-      "down"
+      "up",
+      null
      ],
      "energy": [
       null,
@@ -12142,7 +12182,7 @@
      ],
      "mater": [
       null,
-      null,
+      "down",
       null
      ],
      "cc_bio": [
@@ -12229,8 +12269,8 @@
      ],
      "water": [
       "down, factor over 10",
-      "down, factor 1-1.1",
-      "down, factor over 10"
+      "up, factor over 10",
+      null
      ],
      "energy": [
       null,
@@ -12239,7 +12279,7 @@
      ],
      "mater": [
       null,
-      null,
+      "down, factor 1-1.1",
       null
      ],
      "cc_bio": [
@@ -12286,7 +12326,7 @@
      "photo_ox": [
       0.0035,
       0.0034996888704780195,
-      0.0034997001481780563
+      0.003499700148178056
      ],
      "pm": [
       1.01e-07,
@@ -12296,7 +12336,7 @@
      "ht_nc": [
       2e-08,
       2.019204621677702e-08,
-      2.004943619364522e-08
+      2.0039765748643963e-08
      ],
      "ht_c": [
       5.38e-10,
@@ -12326,7 +12366,7 @@
      "ecotox": [
       9.15,
       9.33100008531025,
-      9.188232716096449
+      9.122496170118534
      ],
      "land": [
       42.9,
@@ -12336,17 +12376,17 @@
      "water": [
       0.151,
       0.1481516663633456,
-      0.14809847661806974
+      0.14930649588126182
      ],
      "energy": [
       16.5,
       16.528621891701025,
-      16.52862189170103
+      16.528621891701025
      ],
      "mater": [
       4.69e-06,
       4.863681292513126e-06,
-      4.863681292513126e-06
+      4.6932667540596395e-06
      ],
      "cc_bio": [
       0.46616636,
@@ -12442,7 +12482,7 @@
      ],
      "mater": [
       "agrees",
-      "agrees",
+      "differs",
       "agrees"
      ],
      "cc_bio": [
@@ -12529,7 +12569,7 @@
      ],
      "water": [
       null,
-      "down",
+      "up",
       null
      ],
      "energy": [
@@ -12539,7 +12579,7 @@
      ],
      "mater": [
       null,
-      null,
+      "down",
       null
      ],
      "cc_bio": [
@@ -12626,7 +12666,7 @@
      ],
      "water": [
       null,
-      "down, factor 1-1.1",
+      "up, factor 1-1.1",
       null
      ],
      "energy": [
@@ -12636,7 +12676,7 @@
      ],
      "mater": [
       null,
-      null,
+      "down, factor 1-1.1",
       null
      ],
      "cc_bio": [
@@ -12661,9 +12701,9 @@
   ],
   "items_count": {
    "all": 2452,
-   "qualifying": 2449,
+   "qualifying": 2451,
    "listed": 24,
-   "not_listed": 2425
+   "not_listed": 2427
   },
   "explanations": [],
   "notes": [
@@ -12677,33 +12717,57 @@
  "tagged": null,
  "releases": [
   {
-   "tag": "agribalyse-4.0-review-2026-12-11",
-   "published": "2026-12-11T11:35:34Z",
-   "url": "https://github.com/mklarmann/sentier-agribalyse/releases/tag/agribalyse-4.0-review-2026-12-11",
+   "tag": "agribalyse-4.0-build-2026-12-11",
+   "published": "2026-12-11T17:33:12Z",
+   "url": "https://github.com/mklarmann/sentier-agribalyse/releases/tag/agribalyse-4.0-build-2026-12-11",
    "assets": [
     {
      "name": "agribalyse-4.0-foreground-exchanges.csv.gz",
-     "size": 7732475,
-     "url": "https://github.com/mklarmann/sentier-agribalyse/releases/download/agribalyse-4.0-review-2026-12-11/agribalyse-4.0-foreground-exchanges.csv.gz",
-     "sha256": "75bf91785a7ba8b406d9ee141fecad7547f3f717366a94fdf67487bca98230cf"
+     "size": 7733254,
+     "url": "https://github.com/mklarmann/sentier-agribalyse/releases/download/agribalyse-4.0-build-2026-12-11/agribalyse-4.0-foreground-exchanges.csv.gz",
+     "sha256": "9cb78b306267c7e4101741c3b502f3bb9fa161895779ab4fb13bd9ea2c85a4f0"
     },
     {
      "name": "agribalyse-4.0-row-names.csv.gz",
-     "size": 1014037,
-     "url": "https://github.com/mklarmann/sentier-agribalyse/releases/download/agribalyse-4.0-review-2026-12-11/agribalyse-4.0-row-names.csv.gz",
-     "sha256": "5896cff0a69eca4e7316d3f8517b750221fd1bcd8093f4efa4f370fc36bccd0c"
+     "size": 1014242,
+     "url": "https://github.com/mklarmann/sentier-agribalyse/releases/download/agribalyse-4.0-build-2026-12-11/agribalyse-4.0-row-names.csv.gz",
+     "sha256": "4825cd67d81a3a55d283601413d52c059188f1b672dc23c4534063e5f629af56"
+    },
+    {
+     "name": "agribalyse-4.0-stripped-ilcd.zip",
+     "size": 68934281,
+     "url": "https://github.com/mklarmann/sentier-agribalyse/releases/download/agribalyse-4.0-build-2026-12-11/agribalyse-4.0-stripped-ilcd.zip",
+     "sha256": "001ccc4cca8bad6f8b249fe4a73c1b32241adae3a35fd1ac8326ea50c2aa6573"
+    },
+    {
+     "name": "agribalyse-4.0-stripped-openlca.zip",
+     "size": 58222598,
+     "url": "https://github.com/mklarmann/sentier-agribalyse/releases/download/agribalyse-4.0-build-2026-12-11/agribalyse-4.0-stripped-openlca.zip",
+     "sha256": "4cd21c96df1c495ef8e6b5d3ec87c7752d36eeb0c18e6c95ad5a2a6e3f7ec732"
+    },
+    {
+     "name": "agribalyse-4.0-stripped-simapro.csv",
+     "size": 55678624,
+     "url": "https://github.com/mklarmann/sentier-agribalyse/releases/download/agribalyse-4.0-build-2026-12-11/agribalyse-4.0-stripped-simapro.csv",
+     "sha256": "3d6f51945ea4670c26a9efef2b22a153d2b6cc9b291b1f7d984971a7d1b63a1d"
+    },
+    {
+     "name": "agribalyse-4.0-stripped.bw2package",
+     "size": 5746405,
+     "url": "https://github.com/mklarmann/sentier-agribalyse/releases/download/agribalyse-4.0-build-2026-12-11/agribalyse-4.0-stripped.bw2package",
+     "sha256": "3b4a95241ab55ff9eb12353a7377d090a4d438df2607c8986cfd9485884f43ce"
     },
     {
      "name": "food-comparison-4.0.csv",
-     "size": 7358145,
-     "url": "https://github.com/mklarmann/sentier-agribalyse/releases/download/agribalyse-4.0-review-2026-12-11/food-comparison-4.0.csv",
-     "sha256": "629bb0b51f29f737b4ca19ecfa82051d3c9b176fd9ee61369e1f0478af103d55"
+     "size": 7358291,
+     "url": "https://github.com/mklarmann/sentier-agribalyse/releases/download/agribalyse-4.0-build-2026-12-11/food-comparison-4.0.csv",
+     "sha256": "b0f299f4647b312f823a50534a75c0f3d4de392176dbbb1c286d0d42c3a31ca3"
     },
     {
      "name": "SHA256SUMS",
-     "size": 504,
-     "url": "https://github.com/mklarmann/sentier-agribalyse/releases/download/agribalyse-4.0-review-2026-12-11/SHA256SUMS",
-     "sha256": "48a34678882159893b32a6f8cc5e06387803a58b71133f2daf65b2af7a20ca22"
+     "size": 701,
+     "url": "https://github.com/mklarmann/sentier-agribalyse/releases/download/agribalyse-4.0-build-2026-12-11/SHA256SUMS",
+     "sha256": "445d788d74d24b245971c5d8b3068ac8237a6d21e8b0bc83ecbe6a9d1dc5e2f2"
     }
    ]
   }
