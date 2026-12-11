@@ -44,7 +44,11 @@ pipeline. The extractor:
    untouched — CFs are per-biosphere-flow (not per-activity), and the
    correction rows for ecoinvent cols are still licence-clean because
    they encode our derived per-activity correction, not ecoinvent's
-   own exchange values.
+   own exchange values. The water-use row is the exception: its value for
+   a column is a sum over that column's water amounts
+   (:class:`~scoring.simapro_water_use.SimaProWaterUse`). A package whose
+   water-use row holds a value for a zeroed column is refused, until a
+   filler can recompute the row from a recipe without amounts.
 7. Writes the AGB skeleton to ``<output_root>/<hash>/`` and emits
    ``ecoinvent_slot_index.parquet`` so the customer-side filler knows
    which col_idx ↔ ecoinvent activity to refill,
@@ -79,7 +83,9 @@ from scipy import sparse as sp
 
 from core.logging import Logging
 from scoring.exchange_frame_builder import ExchangeFrameBuilder
+from scoring.method_slug import MethodSlug
 from scoring.rebuilt_recipe import RebuiltRecipe
+from scoring.scoring_package import ScoringPackageBuilder
 from transforms.adapted_recipes import AdaptedRecipes
 from transforms.unit_copy_rebuilder import UnitCopyRebuilder
 
@@ -162,6 +168,7 @@ class SkeletonExtractor:
                 np.asarray(rebuilt_df["col_idx"].to_numpy(), dtype="int64"),
             ]
         )
+        self._refuse_water_use_row(source_dir / "corrections", zeroed_cols)
         log.info(
             "skeleton.extract.cols_identified",
             n_ecoinvent_cols=len(slot_df),
@@ -226,6 +233,25 @@ class SkeletonExtractor:
         if self.adapted_processes_path is None:
             return AdaptedRecipes()
         return AdaptedRecipes.load(self.adapted_processes_path)
+
+    def _refuse_water_use_row(self, corrections: Path, zeroed_cols: np.ndarray) -> None:
+        """Refuse a water-use correction that has a value for a zeroed column.
+
+        The value is a sum over the column's water amounts, which are
+        ecoinvent's. Leaving it out would not do either: a filled package
+        would then score those columns with the flow-level factors only.
+        """
+        for path in sorted(corrections.glob("*.csr.npz")):
+            method = MethodSlug.decode(path.name.removesuffix(".csr.npz"))
+            if method[1:] != ScoringPackageBuilder.WATER_USE_METHOD[1:]:
+                continue
+            held = np.intersect1d(self._load_csr(path).nonzero()[1], zeroed_cols).size
+            if held:
+                raise ValueError(
+                    f"The water-use correction has a value for {held} columns the skeleton "
+                    "empties. Each is a sum over ecoinvent's water amounts, so the package "
+                    "cannot be stripped. Nothing was written."
+                )
 
     def _refuse_copied_blocks(self, col_id_to_idx: dict[int, int]) -> None:
         if self.stripped_processes_path is None:
